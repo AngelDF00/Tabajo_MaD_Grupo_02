@@ -9,6 +9,32 @@
     <form id="form1" runat="server">
         <main>
             <h1>Mi perfil</h1>
+        <p>&nbsp;</p>
+        <p>Usuario:&nbsp;&nbsp;&nbsp;
+            <asp:Label ID="lblLogin" runat="server" Text="Label"></asp:Label>
+        </p>
+        <p>Nombre:&nbsp;&nbsp;&nbsp;
+            <asp:Label ID="lblNombre" runat="server" Text="Label"></asp:Label>
+        </p>
+        <p>Apellidos:&nbsp;&nbsp;&nbsp;
+            <asp:Label ID="lblApellidos" runat="server" Text="Label"></asp:Label>
+        </p>
+        <p>Correo:&nbsp;&nbsp;&nbsp;
+            <asp:Label ID="lblCorreo" runat="server" Text="Label"></asp:Label>
+        </p>
+        <p>Idioma:&nbsp;&nbsp;&nbsp;
+            <asp:Label ID="lblIdioma" runat="server" Text="Label"></asp:Label>
+        </p>
+        <p>País:&nbsp;&nbsp;&nbsp;
+            <asp:Label ID="lblPais" runat="server" Text="Label"></asp:Label>
+        </p>
+        <p>&nbsp;</p>
+        <p>
+            <a href="EditarPerfil.aspx">Editar perfil</a>
+        </p>
+        <p>
+            <asp:Button ID="btnCerrarSesion" runat="server" Text="Cerrar sesión" OnClick="btnCerrarSesion_Click" />
+        </p>
         </main>
     </form>
 </body>

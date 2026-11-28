@@ -7,6 +7,7 @@
         <asp:Button ID="btnPresentacion" runat="server" OnClick="Button1_Click" Text="Conocer la aplicación" />
         <br />
         <asp:Label ID="lblPresentacion" runat="server"></asp:Label>
+        <p><a href="Pages/Usuarios/MiPerfil.aspx">Mi perfil</a></p>
     </form>
 </body>
 </html>
