@@ -11,11 +11,11 @@ sqllocaldb create MSSQLLocalDB
 sqllocaldb start MSSQLLocalDB
 sqlcmd -S "(localdb)\MSSQLLocalDB" -E -b -i Model\SQL\SqlServerCreateDatabase.sql
 sqlcmd -S "(localdb)\MSSQLLocalDB" -E -b -d MAD -i Model\SQL\SqlServerCreateTables.sql
-sqlcmd -S "(localdb)\MSSQLLocalDB" -E -b -d MAD -i Model\SQL\SqlServerInsertDemoData.sql
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -b -d MAD -f i:65001 -i Model\SQL\SqlServerInsertDemoData.sql
 sqlcmd -S "(localdb)\MSSQLLocalDB" -E -b -i Test\Scripts\SqlServerCreateTables.Test.sql
 ```
 
-Si la instancia `MSSQLLocalDB` ya existe, se omite `sqllocaldb create`. Los scripts no borran datos existentes y pueden ejecutarse de nuevo. El script de pruebas usa `:r`, una directiva de `sqlcmd`; en SSMS hay que activar el modo SQLCMD y resolver la ruta desde la raíz del repositorio. La base de pruebas se llama `PracticaMAD_Grupo02_Test` y queda vacía para que cada prueba cree y limpie sus propios datos. `Test/App.config` apunta solo a esa base mediante autenticación integrada de Windows; no se guardan contraseñas de SQL Server.
+Si la instancia `MSSQLLocalDB` ya existe, se omite `sqllocaldb create`. Los scripts no borran datos existentes y pueden ejecutarse de nuevo. El script de datos de demostración está guardado en UTF-8 sin BOM: `-f i:65001` indica a `sqlcmd` que lo lea como UTF-8. Sin esa opción, las tildes y la ñ pueden quedar mal almacenadas en la base. Si ya ocurrió, ejecuta una vez `sqlcmd -S "(localdb)\MSSQLLocalDB" -E -b -d MAD -i Model\SQL\SqlServerRepairDemoDataEncoding.sql`; solo actualiza las filas de demostración cuyo texto coincida exactamente con el valor mal codificado. El script de pruebas usa `:r`, una directiva de `sqlcmd`; en SSMS hay que activar el modo SQLCMD y resolver la ruta desde la raíz del repositorio. La base de pruebas se llama `PracticaMAD_Grupo02_Test` y queda vacía para que cada prueba cree y limpie sus propios datos. `Test/App.config` apunta solo a esa base mediante autenticación integrada de Windows; no se guardan contraseñas de SQL Server.
 
 ## Tablas y responsables de revisión
 
