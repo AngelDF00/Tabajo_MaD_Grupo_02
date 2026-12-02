@@ -60,6 +60,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
                     servicio.ActualizarPerfil(usuarioId, datos);
                 }
 
+                Session["MensajeCambioPerfil"] = "Los datos del perfil se han actualizado correctamente.";
                 Response.Redirect(ResolveUrl("~/Pages/Usuarios/MiPerfil.aspx"));
             }
             catch (InstanceNotFoundException)

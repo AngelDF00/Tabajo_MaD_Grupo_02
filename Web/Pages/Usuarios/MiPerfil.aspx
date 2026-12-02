@@ -9,8 +9,10 @@
     <form id="form1" runat="server">
         <main>
             <h1>Mi perfil</h1>
-        <p>&nbsp;</p>
-        <p>Usuario:&nbsp;&nbsp;&nbsp;
+        <p>
+            <asp:Label ID="lblCambioExitoso" runat="server" ForeColor="Green" EnableViewState="False"></asp:Label>
+        </p>
+        <p>&nbsp;Usuario:&nbsp;&nbsp;&nbsp;
             <asp:Label ID="lblLogin" runat="server" Text="Label"></asp:Label>
         </p>
         <p>Nombre:&nbsp;&nbsp;&nbsp;
@@ -33,7 +35,10 @@
             <a href="EditarPerfil.aspx">Editar perfil</a>
         </p>
         <p>
-            <asp:Button ID="btnCerrarSesion" runat="server" Text="Cerrar sesión" OnClick="btnCerrarSesion_Click" />
+            <asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="~/Pages/Usuarios/CambiarContrasena.aspx">Cambiar Contraseña</asp:HyperLink>
+        </p>
+        <p>
+            <asp:Button ID="btnCerrarSesion" runat="server" Text="Cerrar sesión" OnClick="btnCerrarSesion_Click" Height="45px" Width="280px" />
         </p>
         </main>
     </form>

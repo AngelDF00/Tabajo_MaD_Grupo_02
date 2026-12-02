@@ -43,6 +43,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
                     lblIdioma.Text = Server.HtmlEncode(perfil.Idioma ?? "No indicado");
                     lblPais.Text = Server.HtmlEncode(perfil.Pais ?? "No indicado");
                 }
+
+                if (Session["MensajeCambioPerfil"] is string mensaje)
+                {
+                    lblCambioExitoso.Text = Server.HtmlEncode(mensaje);
+                    Session.Remove("MensajeCambioPerfil");
+                }
             }
             catch (InstanceNotFoundException)
             {
