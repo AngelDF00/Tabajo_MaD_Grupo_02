@@ -12,12 +12,13 @@
         </main>
         <asp:TextBox ID="txtBuscar" runat="server" />
         <asp:Button ID="btnBuscar" runat="server" Text="🔍" OnClick="btnBuscar_Click" />
+        <br />
         <asp:GridView ID="grvProductos" runat="server" OnSelectedIndexChanged="grvProductos_SelectedIndexChanged1"></asp:GridView>
+        <asp:Button ID="btnLeft" runat="server" Text="<" OnClick="btnLeft_click" />
+        <asp:Button ID="btnRight" runat="server" Text=">" OnClick="btnRight_click" />
+        <asp:Literal ID="litPage" runat="server"></asp:Literal>
     </form>
-    
 
-
-    
     
 </body>
 </html>

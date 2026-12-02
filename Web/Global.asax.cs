@@ -27,16 +27,16 @@ namespace Es.Udc.DotNet.PracticaMAD.Web
             kernel.Bind<DbContext>().ToMethod(_ => ObtenerContextoDePeticion());
 
             kernel.Bind<IUsuarioDao>().To<UsuarioDaoEntityFramework>();
-            kernel.Bind<IUsuarioService>().To<UsuarioService>();
             kernel.Bind<IProductoDao>().To<ProductoDaoEntityFramework>();
-            kernel.Bind<IProductoService>().To<ProductoService>();
             kernel.Bind<IComentarioDao>().To<ComentarioDaoEntityFramework>();
-            kernel.Bind<IComentarioService>().To<ComentarioService>();
             kernel.Bind<IValoracionDao>().To<ValoracionDaoEntityFramework>();
-            kernel.Bind<IValoracionService>().To<ValoracionService>();
             kernel.Bind<IReporteDao>().To<ReporteDaoEntityFramework>();
-            kernel.Bind<IReporteService>().To<ReporteService>();
             kernel.Bind<IEtiquetaDao>().To<EtiquetaDaoEntityFramework>();
+            kernel.Bind<IUsuarioService>().To<UsuarioService>();
+            kernel.Bind<IProductoService>().To<ProductoService>();
+            kernel.Bind<IComentarioService>().To<ComentarioService>();
+            kernel.Bind<IValoracionService>().To<ValoracionService>();
+            kernel.Bind<IReporteService>().To<ReporteService>();
             kernel.Bind<IEtiquetaService>().To<EtiquetaService>();
         }
 
