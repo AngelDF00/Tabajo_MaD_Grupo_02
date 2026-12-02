@@ -35,5 +35,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService
             return new Block<Producto>(existMoreItems, items);
         }
 
+        public IList<Producto> findAll ()
+        {
+
+            return productoDao.GetAllElements();
+            
+        }
+
     }
 }
