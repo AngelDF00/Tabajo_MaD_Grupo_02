@@ -1,14 +1,16 @@
 using System;
 using System.Web.Security;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
-using Es.Udc.DotNet.PracticaMAD.Model.Entities;
-using Es.Udc.DotNet.PracticaMAD.Model.UsuarioDao;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
+using Ninject;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 {
     public partial class MiPerfil : System.Web.UI.Page
     {
+        [Inject]
+        public IUsuarioService UsuarioService { get; set; }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             Response.Cache.SetCacheability(System.Web.HttpCacheability.NoCache);
@@ -26,23 +28,14 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 
             try
             {
-                using (MarketplaceEntities contexto = new MarketplaceEntities())
-                {
-                    IUsuarioDao usuarioDao =
-                        new UsuarioDaoEntityFramework { Context = contexto };
+                PerfilUsuario perfil = UsuarioService.ObtenerPerfil(usuarioId);
 
-                    IUsuarioService servicio =
-                        new UsuarioService(usuarioDao, contexto);
-
-                    PerfilUsuario perfil = servicio.ObtenerPerfil(usuarioId);
-
-                    lblLogin.Text = Server.HtmlEncode(perfil.Login);
-                    lblNombre.Text = Server.HtmlEncode(perfil.Nombre);
-                    lblApellidos.Text = Server.HtmlEncode(perfil.Apellidos);
-                    lblCorreo.Text = Server.HtmlEncode(perfil.Correo);
-                    lblIdioma.Text = Server.HtmlEncode(perfil.Idioma ?? "No indicado");
-                    lblPais.Text = Server.HtmlEncode(perfil.Pais ?? "No indicado");
-                }
+                lblLogin.Text = Server.HtmlEncode(perfil.Login);
+                lblNombre.Text = Server.HtmlEncode(perfil.Nombre);
+                lblApellidos.Text = Server.HtmlEncode(perfil.Apellidos);
+                lblCorreo.Text = Server.HtmlEncode(perfil.Correo);
+                lblIdioma.Text = Server.HtmlEncode(perfil.Idioma ?? "No indicado");
+                lblPais.Text = Server.HtmlEncode(perfil.Pais ?? "No indicado");
 
                 if (Session["MensajeCambioPerfil"] is string mensaje)
                 {

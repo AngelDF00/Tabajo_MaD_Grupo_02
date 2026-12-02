@@ -1,14 +1,10 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="EditarPerfil.aspx.cs" Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios.EditarPerfil" %>
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <meta charset="utf-8" />
-    <title>Editar perfil</title>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <main>
-            <h1>Editar perfil</h1>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="EditarPerfil.aspx.cs"
+    Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios.EditarPerfil"
+    MasterPageFile="~/Site.Master" Title="Editar perfil | MaD Marketplace" %>
+
+<asp:Content ID="ContenidoEditarPerfil" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <main>
+        <h1>Editar perfil</h1>
         <p>&nbsp;</p>
         <p>Nombre:</p>
         <p>
@@ -36,7 +32,5 @@
         <p>
             <asp:Button ID="BtnGuardarDatos" runat="server" OnClick="Button1_Click" Text="Guardar" Width="260px" />
         </p>
-        </main>
-    </form>
-</body>
-</html>
+    </main>
+</asp:Content>

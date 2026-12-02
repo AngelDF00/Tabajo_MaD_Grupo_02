@@ -1,14 +1,16 @@
 using System;
 using System.Web.Security;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
-using Es.Udc.DotNet.PracticaMAD.Model.Entities;
-using Es.Udc.DotNet.PracticaMAD.Model.UsuarioDao;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
+using Ninject;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 {
     public partial class CambiarContrasena : System.Web.UI.Page
     {
+        [Inject]
+        public IUsuarioService UsuarioService { get; set; }
+
         protected void BtnGuardarContrasena_Click(object sender, EventArgs e)
         {
             LblErrorContrasena.Text = string.Empty;
@@ -53,16 +55,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 
             try
             {
-                using (MarketplaceEntities contexto = new MarketplaceEntities())
-                {
-                    IUsuarioDao usuarioDao =
-                        new UsuarioDaoEntityFramework { Context = contexto };
-
-                    IUsuarioService servicio =
-                        new UsuarioService(usuarioDao, contexto);
-
-                    servicio.CambiarContrasena(usuarioId, actual, nueva);
-                }
+                UsuarioService.CambiarContrasena(usuarioId, actual, nueva);
             }
             catch (ContrasenaActualIncorrectaException)
             {

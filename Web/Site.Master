@@ -21,11 +21,13 @@
                 <asp:LoginView ID="lvMenu" runat="server">
                     <AnonymousTemplate>
                         <asp:HyperLink ID="lnkMenuAcceso" runat="server"
+                            OnPreRender="OcultarEnlacePaginaActual"
                             NavigateUrl="~/Pages/Usuarios/Acceso.aspx" Text="Acceder" />
                     </AnonymousTemplate>
 
                     <LoggedInTemplate>
                         <asp:HyperLink ID="lnkMenuPerfil" runat="server"
+                            OnPreRender="OcultarEnlacePaginaActual"
                             NavigateUrl="~/Pages/Usuarios/MiPerfil.aspx" Text="Mi perfil" />
                     </LoggedInTemplate>
                 </asp:LoginView>

@@ -1,13 +1,15 @@
 using System;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
-using Es.Udc.DotNet.PracticaMAD.Model.Entities;
-using Es.Udc.DotNet.PracticaMAD.Model.UsuarioDao;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
+using Ninject;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 {
     public partial class Registro : System.Web.UI.Page
     {
+        [Inject]
+        public IUsuarioService UsuarioService { get; set; }
+
         protected void btnRegistrarse_Click(object sender, EventArgs e)
         {
             lblErrorReg.Text = string.Empty;
@@ -44,16 +46,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 
             try
             {
-                using (MarketplaceEntities contexto = new MarketplaceEntities())
-                {
-                    UsuarioDaoEntityFramework usuarioDao =
-                        new UsuarioDaoEntityFramework { Context = contexto };
-
-                    IUsuarioService servicio =
-                        new UsuarioService(usuarioDao, contexto);
-
-                    servicio.RegistrarUsuario(login, contrasena, datos);
-                }
+                UsuarioService.RegistrarUsuario(login, contrasena, datos);
             }
             catch (DuplicateInstanceException)
             {

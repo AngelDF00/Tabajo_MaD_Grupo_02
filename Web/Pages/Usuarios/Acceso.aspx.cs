@@ -1,14 +1,16 @@
 using System;
 using System.Globalization;
 using System.Web.Security;
-using Es.Udc.DotNet.PracticaMAD.Model.Entities;
-using Es.Udc.DotNet.PracticaMAD.Model.UsuarioDao;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
+using Ninject;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 {
     public partial class Acceso : System.Web.UI.Page
     {
+        [Inject]
+        public IUsuarioService UsuarioService { get; set; }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack && Session["RegistroCorrecto"] != null)
@@ -47,16 +49,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 
             try
             {
-                using (MarketplaceEntities contexto = new MarketplaceEntities())
-                {
-                    UsuarioDaoEntityFramework usuarioDao =
-                        new UsuarioDaoEntityFramework { Context = contexto };
-
-                    IUsuarioService servicio =
-                        new UsuarioService(usuarioDao, contexto);
-
-                    usuarioId = servicio.Autenticar(login, contrasena);
-                }
+                usuarioId = UsuarioService.Autenticar(login, contrasena);
             }
             catch (ArgumentException)
             {
