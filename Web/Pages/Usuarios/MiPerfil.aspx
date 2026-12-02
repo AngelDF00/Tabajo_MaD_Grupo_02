@@ -1,14 +1,10 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="MiPerfil.aspx.cs" Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios.MiPerfil" %>
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <meta charset="utf-8" />
-    <title>Mi perfil</title>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <main>
-            <h1>Mi perfil</h1>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="MiPerfil.aspx.cs"
+    Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios.MiPerfil"
+    MasterPageFile="~/Site.Master" Title="Mi perfil | MaD Marketplace" %>
+
+<asp:Content ID="ContenidoMiPerfil" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <main>
+        <h1>Mi perfil</h1>
         <p>
             <asp:Label ID="lblCambioExitoso" runat="server" ForeColor="Green" EnableViewState="False"></asp:Label>
         </p>
@@ -40,7 +36,5 @@
         <p>
             <asp:Button ID="btnCerrarSesion" runat="server" Text="Cerrar sesión" OnClick="btnCerrarSesion_Click" Height="45px" Width="280px" />
         </p>
-        </main>
-    </form>
-</body>
-</html>
+    </main>
+</asp:Content>

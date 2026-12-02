@@ -1,9 +1,8 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Acceso.aspx.cs" Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios.Acceso" %>
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <meta charset="utf-8" />
-    <title>Acceso</title>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Acceso.aspx.cs"
+    Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios.Acceso"
+    MasterPageFile="~/Site.Master" Title="Acceso | MaD Marketplace" %>
+
+<asp:Content ID="CabeceraAcceso" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript">
         function alternarContrasena(boton) {
             const campo = document.getElementById("txtContrasena");
@@ -12,11 +11,11 @@
             boton.value = mostrar ? "Ocultar contraseña" : "Ver contraseña";
         }
     </script>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <main>
-            <h1>Acceso</h1>
+</asp:Content>
+
+<asp:Content ID="ContenidoAcceso" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <main>
+        <h1>Acceso</h1>
         <p>
             <asp:Label ID="lblReg" runat="server" ForeColor="Green"></asp:Label>
         </p>
@@ -45,7 +44,5 @@
         <p>
             ¿No estás registrado?&nbsp;&nbsp;&nbsp; <asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="~/Pages/Usuarios/Registro.aspx">Registrarse</asp:HyperLink>
         </p>
-        </main>
-    </form>
-</body>
-</html>
+    </main>
+</asp:Content>
