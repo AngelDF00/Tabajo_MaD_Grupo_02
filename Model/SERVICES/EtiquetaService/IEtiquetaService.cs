@@ -11,5 +11,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.EtiquetaService
     {
         IDictionary<string, int> ObtenerNubeEtiquetas();
         List<Etiqueta> ObtenerEtiquetasPorComentario(long comentarioId);
+        List<Etiqueta> ObtenerEtiquetasPorProducto(long productoId);
+        Block<Comentario> ObtenerComentariosPorEtiqueta(string nombreEtiqueta, int page, int count);
     }
 }

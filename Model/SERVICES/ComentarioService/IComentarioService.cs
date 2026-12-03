@@ -13,7 +13,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
         /// <exception cref="System.Collections.Generic.KeyNotFoundException">Se produce cuando no se encuentra el comentario.</exception>
         /// <exception cref="Exceptions.ComentarioEnRevisionException">Se produce cuando el comentario está en revisión.</exception>
         /// <exception cref="System.UnauthorizedAccessException">Se produce cuando el usuario no es el autor del comentario.</exception>
-        void UpdateComentario(long userId, string nuevoTexto, long comentarioId);
+        void UpdateComentario(long userId, string nuevoTexto, long comentarioId, List<string> nombresEtiquetas = null);
 
         Block<Comentario> FindComentariosByProducto(long productoId, int page, int count);
     }

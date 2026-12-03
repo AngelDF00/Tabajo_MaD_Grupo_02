@@ -45,5 +45,29 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.DAO.EtiquetaDao
 
             return comentario.Etiqueta.ToList();
         }
+
+        public List<Etiqueta> FindByProductoId(long productoId)
+        {
+            return Context.Set<Comentario>()
+                .Where(c => c.ProductoId == productoId)
+                .SelectMany(c => c.Etiqueta)
+                .Distinct()
+                .OrderBy(e => e.Nombre)
+                .ToList();
+        }
+
+        public List<Comentario> FindComentariosByEtiqueta(string nombreEtiqueta, int startIndex, int count)
+        {
+            string nombreLimpio = (nombreEtiqueta ?? string.Empty).Trim().ToLower();
+
+            return Context.Set<Comentario>()
+                .Include("Usuario")
+                .Include("Producto")
+                .Where(c => c.Etiqueta.Any(e => e.Nombre == nombreLimpio))
+                .OrderByDescending(c => c.FechaCreacion)
+                .Skip(startIndex)
+                .Take(count)
+                .ToList();
+        }
     }
 }

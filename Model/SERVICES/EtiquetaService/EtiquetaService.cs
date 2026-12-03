@@ -30,5 +30,29 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.EtiquetaService
 
             return etiquetas;
         }
+
+        public List<Etiqueta> ObtenerEtiquetasPorProducto(long productoId)
+        {
+            return etiquetaDao.FindByProductoId(productoId);
+        }
+
+        public Block<Comentario> ObtenerComentariosPorEtiqueta(string nombreEtiqueta, int page, int count)
+        {
+            if (string.IsNullOrWhiteSpace(nombreEtiqueta))
+            {
+                return new Block<Comentario>(false, new List<Comentario>());
+            }
+
+            int startIndex = (page - 1) * count;
+            List<Comentario> items = etiquetaDao.FindComentariosByEtiqueta(nombreEtiqueta, startIndex, count + 1);
+
+            bool existMoreItems = items.Count > count;
+            if (existMoreItems)
+            {
+                items.RemoveAt(count);
+            }
+
+            return new Block<Comentario>(existMoreItems, items);
+        }
     }
 }

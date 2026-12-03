@@ -13,5 +13,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.DAO.EtiquetaDao
         Etiqueta FindByName(string nombre);
         IDictionary<string, int> GetNubeEtiquetas();
         List<Etiqueta> FindByComentarioId(long comentarioId);
+        List<Etiqueta> FindByProductoId(long productoId);
+        List<Comentario> FindComentariosByEtiqueta(string nombreEtiqueta, int startIndex, int count);
     }
 }
