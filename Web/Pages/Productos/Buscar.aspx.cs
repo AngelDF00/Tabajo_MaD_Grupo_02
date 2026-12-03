@@ -15,35 +15,27 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
 
         public const int PAGE_SIZE = 2;
 
-        private int page = 1;
-
-        private Boolean existMoreItems;
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
                 grvProductos.DataSource = null;
                 grvProductos.DataBind();
+                ViewState["page"] = 1;
+                ViewState["keyword"] = "";
+                ViewState["existMoreItems"] = false;
+                litPage.Text = "Pagina: " + ViewState["page"];
             }
-
-            litPage.Text = "Pagina: " + page + " " + existMoreItems;
-        }
-        protected void txtBuscar_TextChanged(object sender, System.EventArgs e)
-        {
-
-        }
-
-        protected void grvProductos_SelectedIndexChanged(object sender, System.EventArgs e)
-        {
-
         }
 
         protected void btnBuscar_Click(object sender, EventArgs e)
         {
-            page = 1;
+            ViewState["page"] = 1;
+            int page = 1;
+            ViewState["keyword"] = txtBuscar.Text;
 
-            Block<Producto> pageBlock = productoService.FindProductosByKeyword(txtBuscar.Text, page, PAGE_SIZE);
-            existMoreItems = pageBlock.existMoreItems;
+            Block<Producto> pageBlock = productoService.FindProductosByKeyword((string)ViewState["keyword"], page, PAGE_SIZE);
+            ViewState["existMoreItems"] = pageBlock.existMoreItems;
 
             grvProductos.DataSource = pageBlock.items;
             grvProductos.DataBind();
@@ -51,30 +43,32 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
 
         protected void btnLeft_click(object sender, EventArgs e)
         {  
-            if (page > 1)
+            if ((int)ViewState["page"] > 1)
             {
-                page -= 1;
+                ViewState["page"] = (int)ViewState["page"] - 1;
 
-                grvProductos.DataSource = (List<Producto>)productoService.FindProductosByKeyword(txtBuscar.Text, page, PAGE_SIZE).items;
+                Block<Producto> pageBlock = productoService.FindProductosByKeyword((string)ViewState["keyword"], (int)ViewState["page"], PAGE_SIZE);
+                ViewState["existMoreItems"] = pageBlock.existMoreItems;
+
+                grvProductos.DataSource = (List<Producto>)pageBlock.items;
                 grvProductos.DataBind();
+                litPage.Text = "Pagina: " + ViewState["page"];
             }
         }
 
         protected void btnRight_click(object sender, EventArgs e)
         {
-            if (existMoreItems)
+            if ((bool)ViewState["existMoreItems"])
             {
-                page += 1;
+                ViewState["page"] = (int)ViewState["page"] + 1;
 
-                grvProductos.DataSource = (List<Producto>)productoService.FindProductosByKeyword(txtBuscar.Text, page, PAGE_SIZE).items;
+                Block<Producto> pageBlock = productoService.FindProductosByKeyword((string)ViewState["keyword"], (int)ViewState["page"], PAGE_SIZE);
+                ViewState["existMoreItems"] = pageBlock.existMoreItems;
+
+                grvProductos.DataSource = (List<Producto>)pageBlock.items;
                 grvProductos.DataBind();
+                litPage.Text = "Pagina: " + ViewState["page"];
             }
-        }
-
-
-        protected void grvProductos_SelectedIndexChanged1(object sender, EventArgs e)
-        {
-
         }
     }
 }
