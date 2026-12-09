@@ -32,6 +32,16 @@ IF NOT EXISTS (SELECT 1 FROM dbo.Producto WHERE VendedorId = @Angel AND Nombre =
 IF NOT EXISTS (SELECT 1 FROM dbo.Producto WHERE VendedorId = @Diego AND Nombre = N'Teclado mecánico (demo)')
     INSERT dbo.Producto (Nombre, VendedorId, CategoriaId) VALUES (N'Teclado mecánico (demo)', @Diego, @Electronica);
 
+-- Productos adicionales de demostracion.
+IF NOT EXISTS (SELECT 1 FROM dbo.Producto WHERE VendedorId = @Angel AND Nombre = N'Bomba de aire para bicicleta (demo)')
+    INSERT dbo.Producto (Nombre, VendedorId, CategoriaId) VALUES (N'Bomba de aire para bicicleta (demo)', @Angel, @Deporte);
+IF NOT EXISTS (SELECT 1 FROM dbo.Producto WHERE VendedorId = @Diego AND Nombre = N'Auriculares inalámbricos (demo)')
+    INSERT dbo.Producto (Nombre, VendedorId, CategoriaId) VALUES (N'Auriculares inalámbricos (demo)', @Diego, @Electronica);
+IF NOT EXISTS (SELECT 1 FROM dbo.Producto WHERE VendedorId = @Marcos AND Nombre = N'Balón de baloncesto (demo)')
+    INSERT dbo.Producto (Nombre, VendedorId, CategoriaId) VALUES (N'Balón de baloncesto (demo)', @Marcos, @Deporte);
+IF NOT EXISTS (SELECT 1 FROM dbo.Producto WHERE VendedorId = @Marcos AND Nombre = N'Ratón inalámbrico (demo)')
+    INSERT dbo.Producto (Nombre, VendedorId, CategoriaId) VALUES (N'Ratón inalámbrico (demo)', @Marcos, @Electronica);
+
 DECLARE @Bicicleta BIGINT = (SELECT TOP (1) ProductoId FROM dbo.Producto WHERE VendedorId = @Angel AND Nombre = N'Bicicleta urbana (demo)' ORDER BY ProductoId);
 DECLARE @Teclado BIGINT = (SELECT TOP (1) ProductoId FROM dbo.Producto WHERE VendedorId = @Diego AND Nombre = N'Teclado mecánico (demo)' ORDER BY ProductoId);
 
