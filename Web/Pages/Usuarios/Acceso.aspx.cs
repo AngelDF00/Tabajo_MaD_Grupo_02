@@ -16,6 +16,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
             Title = (string)GetGlobalResourceObject("TextosWeb", "AccesoTituloPagina");
             btnVerContrasena.Attributes["data-texto-mostrar"] = (string)GetGlobalResourceObject("TextosWeb", "VerContrasena");
             btnVerContrasena.Attributes["data-texto-ocultar"] = (string)GetGlobalResourceObject("TextosWeb", "OcultarContrasena");
+            btnVerContrasena.Attributes["aria-label"] = btnVerContrasena.Attributes["data-texto-mostrar"];
+            btnVerContrasena.ToolTip = btnVerContrasena.Attributes["data-texto-mostrar"];
 
             if (!IsPostBack && Session["RegistroCorrecto"] != null)
             {

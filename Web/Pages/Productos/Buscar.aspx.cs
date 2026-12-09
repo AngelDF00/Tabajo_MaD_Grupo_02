@@ -22,17 +22,29 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
                 grvProductos.DataSource = null;
                 grvProductos.DataBind();
                 ViewState["page"] = 1;
-                ViewState["keyword"] = "";
                 ViewState["existMoreItems"] = false;
-                litPage.Text = "Pagina: " + ViewState["page"];
             }
+        }
+
+        protected override void OnPreRender(EventArgs e)
+        {
+            bool busquedaRealizada = ViewState["keyword"] is string;
+            bool hayResultados = grvProductos.Rows.Count > 0;
+
+            lblSinResultados.Visible = busquedaRealizada && !hayResultados;
+            btnLeft.Visible = hayResultados && (int)ViewState["page"] > 1;
+            btnRight.Visible = hayResultados && (bool)ViewState["existMoreItems"];
+            litPage.Visible = hayResultados;
+            litPage.Text = "Página: " + ViewState["page"];
+
+            base.OnPreRender(e);
         }
 
         protected void btnBuscar_Click(object sender, EventArgs e)
         {
             ViewState["page"] = 1;
             int page = 1;
-            ViewState["keyword"] = txtBuscar.Text;
+            ViewState["keyword"] = txtBuscar.Text.Trim();
 
             Block<Producto> pageBlock = productoService.FindProductosByKeyword((string)ViewState["keyword"], page, PAGE_SIZE);
             ViewState["existMoreItems"] = pageBlock.existMoreItems;
@@ -42,7 +54,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
         }
 
         protected void btnLeft_click(object sender, EventArgs e)
-        {  
+        {
             if ((int)ViewState["page"] > 1)
             {
                 ViewState["page"] = (int)ViewState["page"] - 1;
@@ -52,7 +64,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
 
                 grvProductos.DataSource = (List<Producto>)pageBlock.items;
                 grvProductos.DataBind();
-                litPage.Text = "Pagina: " + ViewState["page"];
             }
         }
 
@@ -67,7 +78,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
 
                 grvProductos.DataSource = (List<Producto>)pageBlock.items;
                 grvProductos.DataBind();
-                litPage.Text = "Pagina: " + ViewState["page"];
             }
         }
     }

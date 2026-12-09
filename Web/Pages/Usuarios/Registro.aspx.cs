@@ -22,6 +22,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
             {
                 boton.Attributes["data-texto-mostrar"] = textoMostrar;
                 boton.Attributes["data-texto-ocultar"] = textoOcultar;
+                boton.Attributes["aria-label"] = boton.Attributes["data-texto-mostrar"];
+                boton.ToolTip = boton.Attributes["data-texto-mostrar"];
             }
         }
 

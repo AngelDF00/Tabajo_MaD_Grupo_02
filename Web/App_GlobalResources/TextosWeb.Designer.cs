@@ -61,6 +61,15 @@ namespace Resources {
         }
 
         /// <summary>
+        ///   Busca una cadena traducida similar a Introduce el usuario y la contraseña..
+        /// </summary>
+        internal static string AccesoCamposObligatorios {
+            get {
+                return ResourceManager.GetString("AccesoCamposObligatorios", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Busca una cadena traducida similar a El usuario o la contraseña no son válidos..
         /// </summary>
         internal static string AccesoCredencialesInvalidas {
@@ -70,11 +79,272 @@ namespace Resources {
         }
 
         /// <summary>
+        ///   Busca una cadena traducida similar a Acceso.
+        /// </summary>
+        internal static string AccesoEncabezado {
+            get {
+                return ResourceManager.GetString("AccesoEncabezado", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a ¿No estás registrado?.
+        /// </summary>
+        internal static string AccesoPreguntaRegistro {
+            get {
+                return ResourceManager.GetString("AccesoPreguntaRegistro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Recuérdame.
+        /// </summary>
+        internal static string AccesoRecuerdame {
+            get {
+                return ResourceManager.GetString("AccesoRecuerdame", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Registro completado. Ya puedes iniciar sesión..
+        /// </summary>
+        internal static string AccesoRegistroCorrecto {
+            get {
+                return ResourceManager.GetString("AccesoRegistroCorrecto", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Acceso | MaD Marketplace.
+        /// </summary>
+        internal static string AccesoTituloPagina {
+            get {
+                return ResourceManager.GetString("AccesoTituloPagina", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Apellidos.
+        /// </summary>
+        internal static string Apellidos {
+            get {
+                return ResourceManager.GetString("Apellidos", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Cambiar contraseña.
+        /// </summary>
+        internal static string CambiarContrasena {
+            get {
+                return ResourceManager.GetString("CambiarContrasena", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Cambiar contraseña | MaD Marketplace.
+        /// </summary>
+        internal static string CambiarContrasenaTituloPagina {
+            get {
+                return ResourceManager.GetString("CambiarContrasenaTituloPagina", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Completa los tres campos..
+        /// </summary>
+        internal static string CambioCamposObligatorios {
+            get {
+                return ResourceManager.GetString("CambioCamposObligatorios", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a La contraseña actual es incorrecta..
+        /// </summary>
+        internal static string CambioContrasenaActualIncorrecta {
+            get {
+                return ResourceManager.GetString("CambioContrasenaActualIncorrecta", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a La contraseña se ha cambiado correctamente..
+        /// </summary>
+        internal static string CambioContrasenaCorrecto {
+            get {
+                return ResourceManager.GetString("CambioContrasenaCorrecto", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a La nueva contraseña admite hasta 30 caracteres..
+        /// </summary>
+        internal static string CambioContrasenaLarga {
+            get {
+                return ResourceManager.GetString("CambioContrasenaLarga", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a La nueva contraseña debe ser distinta de la actual..
+        /// </summary>
+        internal static string CambioContrasenaRepetida {
+            get {
+                return ResourceManager.GetString("CambioContrasenaRepetida", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Las contraseñas nuevas no coinciden..
+        /// </summary>
+        internal static string CambioContrasenasDistintas {
+            get {
+                return ResourceManager.GetString("CambioContrasenasDistintas", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Cerrar sesión.
+        /// </summary>
+        internal static string CerrarSesion {
+            get {
+                return ResourceManager.GetString("CerrarSesion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Confirmar contraseña.
+        /// </summary>
+        internal static string ConfirmarContrasena {
+            get {
+                return ResourceManager.GetString("ConfirmarContrasena", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Contraseña.
+        /// </summary>
+        internal static string Contrasena {
+            get {
+                return ResourceManager.GetString("Contrasena", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Contraseña actual.
+        /// </summary>
+        internal static string ContrasenaActual {
+            get {
+                return ResourceManager.GetString("ContrasenaActual", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Nueva contraseña.
+        /// </summary>
+        internal static string ContrasenaNueva {
+            get {
+                return ResourceManager.GetString("ContrasenaNueva", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Correo.
+        /// </summary>
+        internal static string Correo {
+            get {
+                return ResourceManager.GetString("Correo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Correo electrónico.
+        /// </summary>
+        internal static string CorreoElectronico {
+            get {
+                return ResourceManager.GetString("CorreoElectronico", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Revisa los datos y su longitud..
+        /// </summary>
+        internal static string DatosInvalidos {
+            get {
+                return ResourceManager.GetString("DatosInvalidos", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Editar perfil.
+        /// </summary>
+        internal static string EditarPerfil {
+            get {
+                return ResourceManager.GetString("EditarPerfil", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Los datos del perfil se han actualizado correctamente..
+        /// </summary>
+        internal static string EditarPerfilCorrecto {
+            get {
+                return ResourceManager.GetString("EditarPerfilCorrecto", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Escribe al menos un dato para actualizar..
+        /// </summary>
+        internal static string EditarPerfilSinCambios {
+            get {
+                return ResourceManager.GetString("EditarPerfilSinCambios", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Editar perfil | MaD Marketplace.
+        /// </summary>
+        internal static string EditarPerfilTituloPagina {
+            get {
+                return ResourceManager.GetString("EditarPerfilTituloPagina", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Guardar.
+        /// </summary>
+        internal static string Guardar {
+            get {
+                return ResourceManager.GetString("Guardar", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Idioma.
+        /// </summary>
+        internal static string Idioma {
+            get {
+                return ResourceManager.GetString("Idioma", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Busca una cadena traducida similar a Acceder.
         /// </summary>
         internal static string MenuAcceder {
             get {
                 return ResourceManager.GetString("MenuAcceder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Buscar productos.
+        /// </summary>
+        internal static string MenuBuscarProductos {
+            get {
+                return ResourceManager.GetString("MenuBuscarProductos", resourceCulture);
             }
         }
 
@@ -93,6 +363,150 @@ namespace Resources {
         internal static string MenuMiPerfil {
             get {
                 return ResourceManager.GetString("MenuMiPerfil", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Nombre.
+        /// </summary>
+        internal static string Nombre {
+            get {
+                return ResourceManager.GetString("Nombre", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Nombre de usuario.
+        /// </summary>
+        internal static string NombreUsuario {
+            get {
+                return ResourceManager.GetString("NombreUsuario", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ocultar contraseña.
+        /// </summary>
+        internal static string OcultarContrasena {
+            get {
+                return ResourceManager.GetString("OcultarContrasena", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a País.
+        /// </summary>
+        internal static string Pais {
+            get {
+                return ResourceManager.GetString("Pais", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a No indicado.
+        /// </summary>
+        internal static string PerfilNoIndicado {
+            get {
+                return ResourceManager.GetString("PerfilNoIndicado", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Mi perfil | MaD Marketplace.
+        /// </summary>
+        internal static string PerfilTituloPagina {
+            get {
+                return ResourceManager.GetString("PerfilTituloPagina", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Registrarse.
+        /// </summary>
+        internal static string Registrarse {
+            get {
+                return ResourceManager.GetString("Registrarse", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Completa todos los campos obligatorios..
+        /// </summary>
+        internal static string RegistroCamposObligatorios {
+            get {
+                return ResourceManager.GetString("RegistroCamposObligatorios", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Las contraseñas no coinciden..
+        /// </summary>
+        internal static string RegistroContrasenasDistintas {
+            get {
+                return ResourceManager.GetString("RegistroContrasenasDistintas", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Regístrate.
+        /// </summary>
+        internal static string RegistroEncabezado {
+            get {
+                return ResourceManager.GetString("RegistroEncabezado", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Inicia sesión.
+        /// </summary>
+        internal static string RegistroEnlaceAcceso {
+            get {
+                return ResourceManager.GetString("RegistroEnlaceAcceso", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a ¿Ya estás registrado?.
+        /// </summary>
+        internal static string RegistroPreguntaAcceso {
+            get {
+                return ResourceManager.GetString("RegistroPreguntaAcceso", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Registro | MaD Marketplace.
+        /// </summary>
+        internal static string RegistroTituloPagina {
+            get {
+                return ResourceManager.GetString("RegistroTituloPagina", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ese nombre de usuario ya existe..
+        /// </summary>
+        internal static string RegistroUsuarioDuplicado {
+            get {
+                return ResourceManager.GetString("RegistroUsuarioDuplicado", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Usuario.
+        /// </summary>
+        internal static string Usuario {
+            get {
+                return ResourceManager.GetString("Usuario", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ver contraseña.
+        /// </summary>
+        internal static string VerContrasena {
+            get {
+                return ResourceManager.GetString("VerContrasena", resourceCulture);
             }
         }
     }

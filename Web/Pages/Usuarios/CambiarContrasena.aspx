@@ -8,7 +8,10 @@
             const campo = document.getElementById(idCampo);
             const mostrar = campo.type === "password";
             campo.type = mostrar ? "text" : "password";
-            boton.value = mostrar ? boton.dataset.textoOcultar : boton.dataset.textoMostrar;
+            boton.style.backgroundColor = mostrar ? "#2563eb" : "";
+            const etiqueta = mostrar ? boton.dataset.textoOcultar : boton.dataset.textoMostrar;
+            boton.setAttribute("aria-label", etiqueta);
+            boton.title = etiqueta;
             return false;
         }
     </script>
@@ -23,7 +26,7 @@
         </p>
         <p>
         <asp:TextBox ID="TxtContrasenaActual" runat="server" Height="30px" style="margin-bottom: 0px" ClientIDMode="Static" TextMode="Password" Width="280px"></asp:TextBox>
-        <asp:Button ID="btnVerContrasena1" runat="server" CausesValidation="False" Height="41px" OnClientClick="return alternarContrasena(this, 'TxtContrasenaActual');" Text="<%$ Resources:TextosWeb, VerContrasena %>" UseSubmitBehavior="False" Width="150px" />
+        <asp:Button ID="btnVerContrasena1" runat="server" CausesValidation="False" Height="60px" OnClientClick="return alternarContrasena(this, 'TxtContrasenaActual');" Text="👁️" UseSubmitBehavior="False" Width="60px" Font-Names="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji" />
         </p>
         <p>&nbsp;</p>
         <p>
@@ -31,14 +34,14 @@
         </p>
         <p>
         <asp:TextBox ID="TxtContrasenaNueva" runat="server" Height="30px" MaxLength="30" style="margin-bottom: 0px" ClientIDMode="Static" TextMode="Password" Width="280px"></asp:TextBox>
-        <asp:Button ID="btnVerContrasena0" runat="server" CausesValidation="False" Height="41px" OnClientClick="return alternarContrasena(this, 'TxtContrasenaNueva');" Text="<%$ Resources:TextosWeb, VerContrasena %>" UseSubmitBehavior="False" Width="150px" />
+        <asp:Button ID="btnVerContrasena0" runat="server" CausesValidation="False" Height="60px" OnClientClick="return alternarContrasena(this, 'TxtContrasenaNueva');" Text="👁️" UseSubmitBehavior="False" Width="60px" Font-Names="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji" />
         </p>
         <p>
         <asp:Label ID="Label3" runat="server" Text="<%$ Resources:TextosWeb, ConfirmarContrasena %>"></asp:Label>
         </p>
         <p>
         <asp:TextBox ID="TxtConfirmarContrasena" runat="server" Height="30px" MaxLength="30" ClientIDMode="Static" TextMode="Password" Width="280px"></asp:TextBox>
-        <asp:Button ID="btnVerContrasena" runat="server" CausesValidation="False" Height="41px" OnClientClick="return alternarContrasena(this, 'TxtConfirmarContrasena');" Text="<%$ Resources:TextosWeb, VerContrasena %>" UseSubmitBehavior="False" Width="150px" />
+        <asp:Button ID="btnVerContrasena" runat="server" CausesValidation="False" Height="60px" OnClientClick="return alternarContrasena(this, 'TxtConfirmarContrasena');" Text="👁️" UseSubmitBehavior="False" Width="60px" Font-Names="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji" />
         </p>
         <p>&nbsp;</p>
         <p>
