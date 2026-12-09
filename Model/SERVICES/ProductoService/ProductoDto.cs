@@ -1,0 +1,17 @@
+using System;
+
+namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService
+{
+    public class ProductoDto
+    {
+        public long ProductoId { get; set; }
+
+        public string Nombre { get; set; }
+
+        public string CategoriaNombre { get; set; }
+
+        public DateTime FechaAlta { get; set; }
+
+        public string SeudonimoVendedor { get; set; }
+    }
+}

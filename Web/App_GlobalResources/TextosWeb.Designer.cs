@@ -214,6 +214,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Categoria.
+        /// </summary>
+        internal static string Categoria {
+            get {
+                return ResourceManager.GetString("Categoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Cerrar sesión.
         /// </summary>
         internal static string CerrarSesion {
@@ -354,6 +363,15 @@ namespace Resources {
         internal static string Etiquetas {
             get {
                 return ResourceManager.GetString("Etiquetas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Fecha de alta.
+        /// </summary>
+        internal static string FechaAlta {
+            get {
+                return ResourceManager.GetString("FechaAlta", resourceCulture);
             }
         }
         
@@ -543,6 +561,15 @@ namespace Resources {
         internal static string Usuario {
             get {
                 return ResourceManager.GetString("Usuario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Vendedor.
+        /// </summary>
+        internal static string Vendedor {
+            get {
+                return ResourceManager.GetString("Vendedor", resourceCulture);
             }
         }
         

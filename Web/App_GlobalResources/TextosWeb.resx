@@ -282,4 +282,13 @@
   <data name="ComentarioCreado" xml:space="preserve">
     <value>El producto ha sido comentado</value>
   </data>
+  <data name="Categoria" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="FechaAlta" xml:space="preserve">
+    <value>Fecha de alta</value>
+  </data>
+  <data name="Vendedor" xml:space="preserve">
+    <value>Vendedor</value>
+  </data>
 </root>

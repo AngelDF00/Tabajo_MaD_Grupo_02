@@ -1,10 +1,8 @@
 ﻿using Es.Udc.DotNet.PracticaMAD.Model.DAO;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService
 {
@@ -16,31 +14,52 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService
         {
             this.productoDao = productoDao;
         }
-        public Producto FindById (long productoId)
+
+        public Producto FindById(long productoId)
         {
             return productoDao.Find(productoId);
         }
 
-        public Block<Producto> FindProductosByKeyword (String keyword, int page, int count)
+        public Block<ProductoDto> FindProductosByKeyword(
+            String keyword,
+            int page,
+            int count)
         {
             int startIndex = (page - 1) * count;
-            IList<Producto> items = productoDao.FindByKeyword(keyword, startIndex, count + 1);
+            IList<Producto> productos =
+                productoDao.FindByKeyword(keyword, startIndex, count + 1);
 
-            Boolean existMoreItems;
-            if (existMoreItems = (items.Count > count))
+            bool existMoreItems = productos.Count > count;
+
+            if (existMoreItems)
             {
-                items.RemoveAt(count);
+                productos.RemoveAt(count);
             }
 
-            return new Block<Producto>(existMoreItems, items);
+            IList<ProductoDto> productosDto = new List<ProductoDto>();
+
+            foreach (Producto producto in productos)
+            {
+                productosDto.Add(new ProductoDto
+                {
+                    ProductoId = producto.ProductoId,
+                    Nombre = producto.Nombre,
+                    CategoriaNombre = producto.Categoria == null
+                        ? null
+                        : producto.Categoria.Nombre,
+                    FechaAlta = producto.FechaAlta,
+                    SeudonimoVendedor = producto.Usuario == null
+                        ? null
+                        : producto.Usuario.Login
+                });
+            }
+
+            return new Block<ProductoDto>(existMoreItems, productosDto);
         }
 
-        public IList<Producto> findAll ()
+        public IList<Producto> findAll()
         {
-
             return productoDao.GetAllElements();
-            
         }
-
     }
 }

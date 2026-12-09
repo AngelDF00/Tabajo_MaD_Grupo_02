@@ -61,27 +61,22 @@
 
                 <Columns>
                     <asp:BoundField
-                        DataField="ProductoId"
-                        HeaderText="Id" />
-
-                    <asp:BoundField
                         DataField="Nombre"
-                        HeaderText="Nombre" />
+                        HeaderText="<%$ Resources:TextosWeb, Nombre %>" />
 
                     <asp:BoundField
                         DataField="FechaAlta"
-                        HeaderText="Fecha de alta" />
+                        HeaderText="<%$ Resources:TextosWeb, FechaAlta %>" />
 
                     <asp:BoundField
-                        DataField="VendedorId"
-                        HeaderText="Vendedor" />
+                        DataField="SeudonimoVendedor"
+                        HeaderText="<%$ Resources:TextosWeb, Vendedor %>" />
 
                     <asp:BoundField
-                        DataField="CategoriaId"
-                        HeaderText="Categoría" />
+                        DataField="CategoriaNombre"
+                        HeaderText="<%$ Resources:TextosWeb, Categoria %>" />
 
                     <asp:TemplateField
-                        HeaderText="Comentar"
                         HeaderStyle-HorizontalAlign="Right"
                         ItemStyle-HorizontalAlign="Right">
                         <ItemTemplate>
@@ -95,7 +90,6 @@
                     </asp:TemplateField>
 
                     <asp:TemplateField
-                        HeaderText="Comentarios"
                         HeaderStyle-HorizontalAlign="Right"
                         ItemStyle-HorizontalAlign="Right">
                         <ItemTemplate>

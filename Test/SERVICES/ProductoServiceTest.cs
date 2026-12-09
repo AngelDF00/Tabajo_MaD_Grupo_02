@@ -63,7 +63,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Test.SERVICES
                     contexto.Set<Producto>().Add(producto);
                     contexto.SaveChanges();
 
-                    Block<Producto> productosEncontrados =
+                    Block<ProductoDto> productosEncontrados =
                         productoService.FindProductosByKeyword(
                             palabraClave,
                             1,
