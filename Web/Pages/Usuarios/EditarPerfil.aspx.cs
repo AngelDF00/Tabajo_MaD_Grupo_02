@@ -11,6 +11,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
         [Inject]
         public IUsuarioService UsuarioService { get; set; }
 
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            Title = (string)GetGlobalResourceObject("TextosWeb", "EditarPerfilTituloPagina");
+        }
+
         protected void Button1_Click(object sender, EventArgs e)
         {
             lblErrorDatos.Text = string.Empty;
@@ -27,7 +32,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
                 idioma.Length == 0 &&
                 pais.Length == 0)
             {
-                lblErrorDatos.Text = "Escribe al menos un dato para actualizar.";
+                lblErrorDatos.Text = (string)GetGlobalResourceObject("TextosWeb", "EditarPerfilSinCambios");
                 return;
             }
 
@@ -53,7 +58,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 
                 UsuarioService.ActualizarPerfil(usuarioId, datos);
 
-                Session["MensajeCambioPerfil"] = "Los datos del perfil se han actualizado correctamente.";
+                Session["MensajeCambioPerfil"] = (string)GetGlobalResourceObject("TextosWeb", "EditarPerfilCorrecto");
                 Response.Redirect(ResolveUrl("~/Pages/Usuarios/MiPerfil.aspx"));
             }
             catch (InstanceNotFoundException)
@@ -63,7 +68,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
             }
             catch (ArgumentException)
             {
-                lblErrorDatos.Text = "Revisa los datos y su longitud.";
+                lblErrorDatos.Text = (string)GetGlobalResourceObject("TextosWeb", "DatosInvalidos");
             }
         }
     }

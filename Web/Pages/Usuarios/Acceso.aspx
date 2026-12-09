@@ -1,6 +1,6 @@
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Acceso.aspx.cs"
     Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios.Acceso"
-    MasterPageFile="~/Site.Master" Title="Acceso | MaD Marketplace" %>
+    MasterPageFile="~/Site.Master" %>
 
 <asp:Content ID="CabeceraAcceso" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript">
@@ -8,41 +8,41 @@
             const campo = document.getElementById("txtContrasena");
             const mostrar = campo.type === "password";
             campo.type = mostrar ? "text" : "password";
-            boton.value = mostrar ? "Ocultar contraseña" : "Ver contraseña";
+            boton.value = mostrar ? boton.dataset.textoOcultar : boton.dataset.textoMostrar;
         }
     </script>
 </asp:Content>
 
 <asp:Content ID="ContenidoAcceso" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <main>
-        <h1>Acceso</h1>
+        <h1><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, AccesoEncabezado %>" /></h1>
         <p>
             <asp:Label ID="lblReg" runat="server" ForeColor="Green"></asp:Label>
         </p>
         <p>
-            <asp:Label ID="Label3" runat="server" Text="Usuario"></asp:Label>
+            <asp:Label ID="Label3" runat="server" Text="<%$ Resources:TextosWeb, Usuario %>"></asp:Label>
         </p>
         <p>
             <asp:TextBox ID="txtLogin" runat="server" Height="37px" OnTextChanged="txtLogin_TextChanged" Width="346px"></asp:TextBox>
         </p>
         <p>
-            <asp:Label ID="Label2" runat="server" Text="Contraseña"></asp:Label>
+            <asp:Label ID="Label2" runat="server" Text="<%$ Resources:TextosWeb, Contrasena %>"></asp:Label>
         </p>
         <p>
             <asp:TextBox ID="txtContrasena" runat="server" Height="37px" TextMode="Password" Width="345px" ClientIDMode="Static"></asp:TextBox>
-            <asp:Button ID="btnVerContrasena" runat="server" CausesValidation="False" Height="41px" OnClientClick="alternarContrasena(this); return false;" Text="Ver contraseña" UseSubmitBehavior="False" Width="150px" />
+            <asp:Button ID="btnVerContrasena" runat="server" CausesValidation="False" Height="41px" OnClientClick="alternarContrasena(this); return false;" Text="<%$ Resources:TextosWeb, VerContrasena %>" UseSubmitBehavior="False" Width="150px" />
         </p>
         <p>
-            <asp:CheckBox ID="Recuerdame" runat="server" OnCheckedChanged="CheckBox1_CheckedChanged" Text="Recuerdame" />
+            <asp:CheckBox ID="Recuerdame" runat="server" OnCheckedChanged="CheckBox1_CheckedChanged" Text="<%$ Resources:TextosWeb, AccesoRecuerdame %>" />
         </p>
         <p>
             <asp:Label ID="lblError" runat="server" ForeColor="Red"></asp:Label>
         </p>
         <p>
-            <asp:Button ID="btnAcceder" runat="server" Height="58px" Text="Acceder" Width="215px" OnClick="btnAcceder_Click" />
+            <asp:Button ID="btnAcceder" runat="server" Height="58px" Text="<%$ Resources:TextosWeb, MenuAcceder %>" Width="215px" OnClick="btnAcceder_Click" />
         </p>
         <p>
-            ¿No estás registrado?&nbsp;&nbsp;&nbsp; <asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="~/Pages/Usuarios/Registro.aspx">Registrarse</asp:HyperLink>
+            <asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, AccesoPreguntaRegistro %>" />&nbsp;&nbsp;&nbsp; <asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="~/Pages/Usuarios/Registro.aspx" Text="<%$ Resources:TextosWeb, Registrarse %>" />
         </p>
     </main>
 </asp:Content>

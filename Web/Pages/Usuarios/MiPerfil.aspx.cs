@@ -13,6 +13,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            Title = (string)GetGlobalResourceObject("TextosWeb", "PerfilTituloPagina");
+
             Response.Cache.SetCacheability(System.Web.HttpCacheability.NoCache);
             Response.Cache.SetNoStore();
 
@@ -34,8 +36,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
                 lblNombre.Text = Server.HtmlEncode(perfil.Nombre);
                 lblApellidos.Text = Server.HtmlEncode(perfil.Apellidos);
                 lblCorreo.Text = Server.HtmlEncode(perfil.Correo);
-                lblIdioma.Text = Server.HtmlEncode(perfil.Idioma ?? "No indicado");
-                lblPais.Text = Server.HtmlEncode(perfil.Pais ?? "No indicado");
+                lblIdioma.Text = Server.HtmlEncode(perfil.Idioma ?? (string)GetGlobalResourceObject("TextosWeb", "PerfilNoIndicado"));
+                lblPais.Text = Server.HtmlEncode(perfil.Pais ?? (string)GetGlobalResourceObject("TextosWeb", "PerfilNoIndicado"));
 
                 if (Session["MensajeCambioPerfil"] is string mensaje)
                 {

@@ -13,10 +13,14 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            Title = (string)GetGlobalResourceObject("TextosWeb", "AccesoTituloPagina");
+            btnVerContrasena.Attributes["data-texto-mostrar"] = (string)GetGlobalResourceObject("TextosWeb", "VerContrasena");
+            btnVerContrasena.Attributes["data-texto-ocultar"] = (string)GetGlobalResourceObject("TextosWeb", "OcultarContrasena");
+
             if (!IsPostBack && Session["RegistroCorrecto"] != null)
             {
                 Session.Remove("RegistroCorrecto");
-                lblReg.Text = "Registro completado. Ya puedes iniciar sesión.";
+                lblReg.Text = (string)GetGlobalResourceObject("TextosWeb", "AccesoRegistroCorrecto");
             }
         }
 
@@ -41,7 +45,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
             if (string.IsNullOrWhiteSpace(login) ||
                 string.IsNullOrWhiteSpace(contrasena))
             {
-                lblError.Text = "Introduce el usuario y la contraseña.";
+                lblError.Text = (string)GetGlobalResourceObject("TextosWeb", "AccesoCamposObligatorios");
                 return;
             }
 
@@ -53,13 +57,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
             }
             catch (ArgumentException)
             {
-                lblError.Text = "El usuario o la contraseña no son válidos.";
+                lblError.Text = (string)GetGlobalResourceObject("TextosWeb", "AccesoCredencialesInvalidas");
                 return;
             }
 
             if (!usuarioId.HasValue)
             {
-                lblError.Text = "El usuario o la contraseña no son válidos.";
+                lblError.Text = (string)GetGlobalResourceObject("TextosWeb", "AccesoCredencialesInvalidas");
                 return;
             }
 
