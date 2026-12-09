@@ -104,6 +104,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="ComentariosProducto.aspx" />
+    <Content Include="Pages\Comentarios\ComentariosProducto.aspx" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -128,6 +129,13 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="ComentariosProducto.aspx.designer.cs">
+      <DependentUpon>ComentariosProducto.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Comentarios\ComentariosProducto.aspx.cs">
+      <DependentUpon>ComentariosProducto.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Comentarios\ComentariosProducto.aspx.designer.cs">
       <DependentUpon>ComentariosProducto.aspx</DependentUpon>
     </Compile>
     <Compile Include="Site.Master.cs">
@@ -235,7 +243,6 @@
   <ItemGroup>
     <Folder Include="App_LocalResources\" />
     <Folder Include="Css\" />
-    <Folder Include="Pages\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Global.asax" />

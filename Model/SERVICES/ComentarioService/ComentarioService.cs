@@ -13,12 +13,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
         private readonly IComentarioDao comentarioDao;
         private readonly IEtiquetaDao etiquetaDao;
 
-        public ComentarioService(IComentarioDao comentarioDao)
-        {
-            this.comentarioDao = comentarioDao;
-        }
 
-        [Inject]
         public ComentarioService(IComentarioDao comentarioDao, IEtiquetaDao etiquetaDao)
         {
             this.comentarioDao = comentarioDao;
