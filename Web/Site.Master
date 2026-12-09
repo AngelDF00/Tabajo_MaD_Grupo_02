@@ -1,4 +1,5 @@
 ﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Es.Udc.DotNet.PracticaMAD.Web.Site" %>
+<%@ Register Src="~/NubeEtiquetas/NubeEtiquetas.ascx" TagPrefix="uc" TagName="NubeEtiquetas" %>
 
 <!DOCTYPE html>
 
@@ -35,6 +36,8 @@
 
             <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
             </asp:ContentPlaceHolder>
+
+            <uc:NubeEtiquetas ID="ucNubeEtiquetas" runat="server" />
         </div>
     </form>
 </body>

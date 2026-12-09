@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37824.6 d17.14
+VisualStudioVersion = 17.14.37824.6
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Model", "Model\Model.csproj", "{400C9E1C-A244-4AEB-996A-0491A306249A}"
 EndProject
@@ -22,6 +22,7 @@ Global
 		{400C9E1C-A244-4AEB-996A-0491A306249A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{400C9E1C-A244-4AEB-996A-0491A306249A}.Release|Any CPU.Build.0 = Release|Any CPU
 		{8F3E98D6-99FD-47E9-8FC1-1065A59713B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F3E98D6-99FD-47E9-8FC1-1065A59713B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8F3E98D6-99FD-47E9-8FC1-1065A59713B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{07ED599A-A11E-4C64-975D-1139428E2DFA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{07ED599A-A11E-4C64-975D-1139428E2DFA}.Debug|Any CPU.Build.0 = Debug|Any CPU
@@ -32,8 +33,8 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Logging.6.0.1304.0\lib\NET45;rary.Common.6.0.1304.0\lib\NET45;rary.Logging.6.0.1304.0\lib\NET45;mmon.6.0.1304.0\lib\NET45;gging.6.0.1304.0\lib\NET45
 		SolutionGuid = {9617647C-FC9E-494B-AC43-FB56779ACD77}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Logging.6.0.1304.0\lib\NET45;rary.Common.6.0.1304.0\lib\NET45;rary.Logging.6.0.1304.0\lib\NET45;mmon.6.0.1304.0\lib\NET45;gging.6.0.1304.0\lib\NET45
 	EndGlobalSection
 	GlobalSection(SubversionScc) = preSolution
 		Svn-Managed = True
