@@ -8,7 +8,10 @@
             const campo = document.getElementById("txtContrasena");
             const mostrar = campo.type === "password";
             campo.type = mostrar ? "text" : "password";
-            boton.value = mostrar ? boton.dataset.textoOcultar : boton.dataset.textoMostrar;
+            boton.style.backgroundColor = mostrar ? "#2563eb" : "";
+            const etiqueta = mostrar ? boton.dataset.textoOcultar : boton.dataset.textoMostrar;
+            boton.setAttribute("aria-label", etiqueta);
+            boton.title = etiqueta;
         }
     </script>
 </asp:Content>
@@ -30,7 +33,7 @@
         </p>
         <p>
             <asp:TextBox ID="txtContrasena" runat="server" Height="37px" TextMode="Password" Width="345px" ClientIDMode="Static"></asp:TextBox>
-            <asp:Button ID="btnVerContrasena" runat="server" CausesValidation="False" Height="41px" OnClientClick="alternarContrasena(this); return false;" Text="<%$ Resources:TextosWeb, VerContrasena %>" UseSubmitBehavior="False" Width="150px" />
+            <asp:Button ID="btnVerContrasena" runat="server" CausesValidation="False" Height="60px" OnClientClick="alternarContrasena(this); return false;" Text="👁️" UseSubmitBehavior="False" Width="60px" Font-Names="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji" />
         </p>
         <p>
             <asp:CheckBox ID="Recuerdame" runat="server" OnCheckedChanged="CheckBox1_CheckedChanged" Text="<%$ Resources:TextosWeb, AccesoRecuerdame %>" />

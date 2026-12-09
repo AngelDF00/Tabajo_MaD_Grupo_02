@@ -8,7 +8,10 @@
             const campo = document.getElementById(idCampo);
             const mostrar = campo.type === "password";
             campo.type = mostrar ? "text" : "password";
-            boton.value = mostrar ? boton.dataset.textoOcultar : boton.dataset.textoMostrar;
+            boton.style.backgroundColor = mostrar ? "#2563eb" : "";
+            const etiqueta = mostrar ? boton.dataset.textoOcultar : boton.dataset.textoMostrar;
+            boton.setAttribute("aria-label", etiqueta);
+            boton.title = etiqueta;
         }
     </script>
 </asp:Content>
@@ -48,14 +51,14 @@
         </p>
         <p>
             <asp:TextBox ID="txtContrasenaReg1" runat="server" Height="37px" TextMode="Password" Width="345px" ClientIDMode="Static"></asp:TextBox>
-            <asp:Button ID="btnVerContrasenaReg" runat="server" CausesValidation="False" Height="41px" OnClientClick="alternarContrasena(this, 'txtContrasenaReg1'); return false;" Text="<%$ Resources:TextosWeb, VerContrasena %>" UseSubmitBehavior="False" Width="150px" />
+            <asp:Button ID="btnVerContrasenaReg" runat="server" CausesValidation="False" Height="60px" OnClientClick="alternarContrasena(this, 'txtContrasenaReg1'); return false;" Text="👁️" UseSubmitBehavior="False" Width="60px" Font-Names="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji" />
         </p>
         <p>
             <asp:Label ID="Label7" runat="server" Text="<%$ Resources:TextosWeb, ConfirmarContrasena %>"></asp:Label>
         </p>
         <p>
             <asp:TextBox ID="txtContrasenaReg2" runat="server" Height="37px" TextMode="Password" Width="345px" ClientIDMode="Static"></asp:TextBox>
-            <asp:Button ID="btnVerContrasenaReg0" runat="server" CausesValidation="False" Height="41px" OnClientClick="alternarContrasena(this, 'txtContrasenaReg2'); return false;" Text="<%$ Resources:TextosWeb, VerContrasena %>" UseSubmitBehavior="False" Width="150px" />
+            <asp:Button ID="btnVerContrasenaReg0" runat="server" CausesValidation="False" Height="60px" OnClientClick="alternarContrasena(this, 'txtContrasenaReg2'); return false;" Text="👁️" UseSubmitBehavior="False" Width="60px" Font-Names="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji" />
         </p>
         <p>
             &nbsp;</p>
