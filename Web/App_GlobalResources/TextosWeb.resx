@@ -264,4 +264,7 @@
   <data name="CambioContrasenaCorrecto" xml:space="preserve">
     <value>La contraseña se ha cambiado correctamente.</value>
   </data>
+  <data name="MenuBuscarProductos" xml:space="preserve">
+    <value>Buscar productos</value>
+  </data>
 </root>

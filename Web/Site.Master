@@ -19,9 +19,15 @@
 
                 &nbsp;&nbsp;&nbsp;
 
+                <asp:HyperLink ID="lnkMenuBuscarProductos" runat="server"
+                    NavigateUrl="~/Pages/Productos/Buscar.aspx"
+                    Text="<%$ Resources:TextosWeb, MenuBuscarProductos %>" />
+
+                &nbsp;&nbsp;&nbsp;
+
                 <asp:LoginView ID="lvMenu" runat="server">
                     <AnonymousTemplate>
-                        <asp:HyperLink ID="lnkMenuAcceso" runat="server"
+                        &nbsp;<asp:HyperLink ID="lnkMenuAcceso" runat="server"
                             OnPreRender="OcultarEnlacePaginaActual"
                             NavigateUrl="~/Pages/Usuarios/Acceso.aspx" Text="<%$ Resources:TextosWeb, MenuAcceder %>" />
                     </AnonymousTemplate>
