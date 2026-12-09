@@ -104,7 +104,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="ComentariosProducto.aspx" />
+<<<<<<< HEAD
     <Content Include="Pages\Comentarios\ComentariosProducto.aspx" />
+=======
+    <Content Include="NubeEtiquetas\NubeEtiquetas.ascx" />
+>>>>>>> d326ebc39e1f57dfd0f8284780b6cb9ddd748ac9
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -131,12 +135,21 @@
     <Compile Include="ComentariosProducto.aspx.designer.cs">
       <DependentUpon>ComentariosProducto.aspx</DependentUpon>
     </Compile>
+<<<<<<< HEAD
     <Compile Include="Pages\Comentarios\ComentariosProducto.aspx.cs">
       <DependentUpon>ComentariosProducto.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Pages\Comentarios\ComentariosProducto.aspx.designer.cs">
       <DependentUpon>ComentariosProducto.aspx</DependentUpon>
+=======
+    <Compile Include="NubeEtiquetas\NubeEtiquetas.ascx.cs">
+      <DependentUpon>NubeEtiquetas.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NubeEtiquetas\NubeEtiquetas.ascx.designer.cs">
+      <DependentUpon>NubeEtiquetas.ascx</DependentUpon>
+>>>>>>> d326ebc39e1f57dfd0f8284780b6cb9ddd748ac9
     </Compile>
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
