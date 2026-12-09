@@ -1,6 +1,6 @@
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Registro.aspx.cs"
     Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios.Registro"
-    MasterPageFile="~/Site.Master" Title="Registro | MaD Marketplace" %>
+    MasterPageFile="~/Site.Master" %>
 
 <asp:Content ID="CabeceraRegistro" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript">
@@ -8,35 +8,35 @@
             const campo = document.getElementById(idCampo);
             const mostrar = campo.type === "password";
             campo.type = mostrar ? "text" : "password";
-            boton.value = mostrar ? "Ocultar contraseña" : "Ver contraseña";
+            boton.value = mostrar ? boton.dataset.textoOcultar : boton.dataset.textoMostrar;
         }
     </script>
 </asp:Content>
 
 <asp:Content ID="ContenidoRegistro" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <main>
-        <h1>Regístrate</h1>
+        <h1><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, RegistroEncabezado %>" /></h1>
         <p>
             &nbsp;</p>
         <p>
-            <asp:Label ID="Label3" runat="server" Text="Nombre"></asp:Label>
+            <asp:Label ID="Label3" runat="server" Text="<%$ Resources:TextosWeb, Nombre %>"></asp:Label>
         </p>
         <p>
             <asp:TextBox ID="txtNombreReg" runat="server" Height="37px" Width="346px"></asp:TextBox>
         </p>
         <p>
-            <asp:Label ID="Label4" runat="server" Text="Apellido/s"></asp:Label>
+            <asp:Label ID="Label4" runat="server" Text="<%$ Resources:TextosWeb, Apellidos %>"></asp:Label>
         </p>
         <p>
             <asp:TextBox ID="txtApellidoReg" runat="server" Height="37px" Width="346px"></asp:TextBox>
         </p>
         <p>
-            Correo Electrónico</p>
+            <asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, CorreoElectronico %>" /></p>
         <p>
             <asp:TextBox ID="txtCorreoReg" runat="server" Height="37px" Width="346px"></asp:TextBox>
         </p>
         <p>
-            <asp:Label ID="Label6" runat="server" Text="Nombre de Usuario"></asp:Label>
+            <asp:Label ID="Label6" runat="server" Text="<%$ Resources:TextosWeb, NombreUsuario %>"></asp:Label>
         </p>
         <p>
             <asp:TextBox ID="txtUserReg" runat="server" Height="37px" Width="346px"></asp:TextBox>
@@ -44,18 +44,18 @@
         <p>
             &nbsp;</p>
         <p>
-            <asp:Label ID="Label2" runat="server" Text="Contraseña"></asp:Label>
+            <asp:Label ID="Label2" runat="server" Text="<%$ Resources:TextosWeb, Contrasena %>"></asp:Label>
         </p>
         <p>
             <asp:TextBox ID="txtContrasenaReg1" runat="server" Height="37px" TextMode="Password" Width="345px" ClientIDMode="Static"></asp:TextBox>
-            <asp:Button ID="btnVerContrasenaReg" runat="server" CausesValidation="False" Height="41px" OnClientClick="alternarContrasena(this, 'txtContrasenaReg1'); return false;" Text="Ver contraseña" UseSubmitBehavior="False" Width="150px" />
+            <asp:Button ID="btnVerContrasenaReg" runat="server" CausesValidation="False" Height="41px" OnClientClick="alternarContrasena(this, 'txtContrasenaReg1'); return false;" Text="<%$ Resources:TextosWeb, VerContrasena %>" UseSubmitBehavior="False" Width="150px" />
         </p>
         <p>
-            <asp:Label ID="Label7" runat="server" Text="Confirmar Contraseña"></asp:Label>
+            <asp:Label ID="Label7" runat="server" Text="<%$ Resources:TextosWeb, ConfirmarContrasena %>"></asp:Label>
         </p>
         <p>
             <asp:TextBox ID="txtContrasenaReg2" runat="server" Height="37px" TextMode="Password" Width="345px" ClientIDMode="Static"></asp:TextBox>
-            <asp:Button ID="btnVerContrasenaReg0" runat="server" CausesValidation="False" Height="41px" OnClientClick="alternarContrasena(this, 'txtContrasenaReg2'); return false;" Text="Ver contraseña" UseSubmitBehavior="False" Width="150px" />
+            <asp:Button ID="btnVerContrasenaReg0" runat="server" CausesValidation="False" Height="41px" OnClientClick="alternarContrasena(this, 'txtContrasenaReg2'); return false;" Text="<%$ Resources:TextosWeb, VerContrasena %>" UseSubmitBehavior="False" Width="150px" />
         </p>
         <p>
             &nbsp;</p>
@@ -65,12 +65,12 @@
             <asp:Label ID="lblErrorReg" runat="server" ForeColor="Red"></asp:Label>
         </p>
         <p>
-            <asp:Button ID="btnRegistarse" runat="server" Height="58px" Text="Registrarse" Width="215px" OnClick="btnRegistrarse_Click" />
+            <asp:Button ID="btnRegistarse" runat="server" Height="58px" Text="<%$ Resources:TextosWeb, Registrarse %>" Width="215px" OnClick="btnRegistrarse_Click" />
         </p>
         <p>
             &nbsp;</p>
         <p>
-            ¿Ya estás registrado? <asp:HyperLink ID="LinkAcceso" runat="server" NavigateUrl="~/Pages/Usuarios/Acceso.aspx">Inicia Sesión</asp:HyperLink>
+            <asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, RegistroPreguntaAcceso %>" /> <asp:HyperLink ID="LinkAcceso" runat="server" NavigateUrl="~/Pages/Usuarios/Acceso.aspx" Text="<%$ Resources:TextosWeb, RegistroEnlaceAcceso %>" />
         </p>
         <p>
             &nbsp;</p>

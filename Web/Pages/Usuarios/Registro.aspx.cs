@@ -1,4 +1,5 @@
 using System;
+using System.Web.UI.WebControls;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
 using Ninject;
@@ -9,6 +10,20 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
     {
         [Inject]
         public IUsuarioService UsuarioService { get; set; }
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            Title = (string)GetGlobalResourceObject("TextosWeb", "RegistroTituloPagina");
+
+            string textoMostrar = (string)GetGlobalResourceObject("TextosWeb", "VerContrasena");
+            string textoOcultar = (string)GetGlobalResourceObject("TextosWeb", "OcultarContrasena");
+
+            foreach (Button boton in new[] { btnVerContrasenaReg, btnVerContrasenaReg0 })
+            {
+                boton.Attributes["data-texto-mostrar"] = textoMostrar;
+                boton.Attributes["data-texto-ocultar"] = textoOcultar;
+            }
+        }
 
         protected void btnRegistrarse_Click(object sender, EventArgs e)
         {
@@ -27,13 +42,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
                 string.IsNullOrWhiteSpace(login) ||
                 string.IsNullOrWhiteSpace(contrasena))
             {
-                lblErrorReg.Text = "Completa todos los campos obligatorios.";
+                lblErrorReg.Text = (string)GetGlobalResourceObject("TextosWeb", "RegistroCamposObligatorios");
                 return;
             }
 
             if (contrasena != confirmacion)
             {
-                lblErrorReg.Text = "Las contraseñas no coinciden.";
+                lblErrorReg.Text = (string)GetGlobalResourceObject("TextosWeb", "RegistroContrasenasDistintas");
                 return;
             }
 
@@ -50,12 +65,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
             }
             catch (DuplicateInstanceException)
             {
-                lblErrorReg.Text = "Ese nombre de usuario ya existe.";
+                lblErrorReg.Text = (string)GetGlobalResourceObject("TextosWeb", "RegistroUsuarioDuplicado");
                 return;
             }
             catch (ArgumentException)
             {
-                lblErrorReg.Text = "Revisa los datos y su longitud.";
+                lblErrorReg.Text = (string)GetGlobalResourceObject("TextosWeb", "DatosInvalidos");
                 return;
             }
 

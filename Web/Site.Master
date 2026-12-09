@@ -15,7 +15,7 @@
         <div>
             <nav aria-label="Navegación principal" style="margin-bottom: 24px;">
                 <asp:HyperLink ID="lnkMenuInicio" runat="server"
-                    NavigateUrl="~/Inicio.aspx" Text="Inicio" />
+                    NavigateUrl="~/Inicio.aspx" Text="<%$ Resources:TextosWeb, MenuInicio %>" />
 
                 &nbsp;&nbsp;&nbsp;
 
@@ -23,13 +23,13 @@
                     <AnonymousTemplate>
                         <asp:HyperLink ID="lnkMenuAcceso" runat="server"
                             OnPreRender="OcultarEnlacePaginaActual"
-                            NavigateUrl="~/Pages/Usuarios/Acceso.aspx" Text="Acceder" />
+                            NavigateUrl="~/Pages/Usuarios/Acceso.aspx" Text="<%$ Resources:TextosWeb, MenuAcceder %>" />
                     </AnonymousTemplate>
 
                     <LoggedInTemplate>
                         <asp:HyperLink ID="lnkMenuPerfil" runat="server"
                             OnPreRender="OcultarEnlacePaginaActual"
-                            NavigateUrl="~/Pages/Usuarios/MiPerfil.aspx" Text="Mi perfil" />
+                            NavigateUrl="~/Pages/Usuarios/MiPerfil.aspx" Text="<%$ Resources:TextosWeb, MenuMiPerfil %>" />
                     </LoggedInTemplate>
                 </asp:LoginView>
             </nav>

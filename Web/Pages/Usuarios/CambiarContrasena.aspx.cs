@@ -1,4 +1,5 @@
 using System;
+using System.Web.UI.WebControls;
 using System.Web.Security;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
@@ -10,6 +11,20 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
     {
         [Inject]
         public IUsuarioService UsuarioService { get; set; }
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            Title = (string)GetGlobalResourceObject("TextosWeb", "CambiarContrasenaTituloPagina");
+
+            string textoMostrar = (string)GetGlobalResourceObject("TextosWeb", "VerContrasena");
+            string textoOcultar = (string)GetGlobalResourceObject("TextosWeb", "OcultarContrasena");
+
+            foreach (Button boton in new[] { btnVerContrasena1, btnVerContrasena0, btnVerContrasena })
+            {
+                boton.Attributes["data-texto-mostrar"] = textoMostrar;
+                boton.Attributes["data-texto-ocultar"] = textoOcultar;
+            }
+        }
 
         protected void BtnGuardarContrasena_Click(object sender, EventArgs e)
         {
@@ -23,25 +38,25 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
                 string.IsNullOrWhiteSpace(nueva) ||
                 string.IsNullOrWhiteSpace(confirmacion))
             {
-                LblErrorContrasena.Text = "Completa los tres campos.";
+                LblErrorContrasena.Text = (string)GetGlobalResourceObject("TextosWeb", "CambioCamposObligatorios");
                 return;
             }
 
             if (nueva != confirmacion)
             {
-                LblErrorContrasena.Text = "Las contraseñas nuevas no coinciden.";
+                LblErrorContrasena.Text = (string)GetGlobalResourceObject("TextosWeb", "CambioContrasenasDistintas");
                 return;
             }
 
             if (nueva == actual)
             {
-                LblErrorContrasena.Text = "La nueva contraseña debe ser distinta de la actual.";
+                LblErrorContrasena.Text = (string)GetGlobalResourceObject("TextosWeb", "CambioContrasenaRepetida");
                 return;
             }
 
             if (nueva.Length > 30)
             {
-                LblErrorContrasena.Text = "La nueva contraseña admite hasta 30 caracteres.";
+                LblErrorContrasena.Text = (string)GetGlobalResourceObject("TextosWeb", "CambioContrasenaLarga");
                 return;
             }
 
@@ -59,7 +74,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
             }
             catch (ContrasenaActualIncorrectaException)
             {
-                LblErrorContrasena.Text = "La contraseña actual es incorrecta.";
+                LblErrorContrasena.Text = (string)GetGlobalResourceObject("TextosWeb", "CambioContrasenaActualIncorrecta");
                 return;
             }
             catch (InstanceNotFoundException)
@@ -69,7 +84,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
                 return;
             }
 
-            Session["MensajeCambioPerfil"] = "La contraseña se ha cambiado correctamente.";
+            Session["MensajeCambioPerfil"] = (string)GetGlobalResourceObject("TextosWeb", "CambioContrasenaCorrecto");
             Response.Redirect(ResolveUrl("~/Pages/Usuarios/MiPerfil.aspx"));
         }
     }
