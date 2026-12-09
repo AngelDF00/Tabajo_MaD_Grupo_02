@@ -10,8 +10,8 @@
 
 namespace Resources {
     using System;
-
-
+    
+    
     /// <summary>
     ///   Clase de recurso fuertemente tipado, para buscar cadenas traducidas, etc.
     /// </summary>
@@ -19,19 +19,19 @@ namespace Resources {
     // a través de una herramienta como ResGen o Visual Studio.
     // Para agregar o quitar un miembro, edite el archivo .ResX y, a continuación, vuelva a ejecutar ResGen
     // con la opción /str o recompile el proyecto de Visual Studio.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Web.Application.StronglyTypedResourceProxyBuilder", "18.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Web.Application.StronglyTypedResourceProxyBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class TextosWeb {
-
+        
         private static global::System.Resources.ResourceManager resourceMan;
-
+        
         private static global::System.Globalization.CultureInfo resourceCulture;
-
+        
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
         internal TextosWeb() {
         }
-
+        
         /// <summary>
         ///   Devuelve la instancia de ResourceManager almacenada en caché utilizada por esta clase.
         /// </summary>
@@ -45,7 +45,7 @@ namespace Resources {
                 return resourceMan;
             }
         }
-
+        
         /// <summary>
         ///   Reemplaza la propiedad CurrentUICulture del subproceso actual para todas las
         ///   búsquedas de recursos mediante esta clase de recurso fuertemente tipado.
@@ -59,7 +59,7 @@ namespace Resources {
                 resourceCulture = value;
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Introduce el usuario y la contraseña..
         /// </summary>
@@ -68,7 +68,7 @@ namespace Resources {
                 return ResourceManager.GetString("AccesoCamposObligatorios", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a El usuario o la contraseña no son válidos..
         /// </summary>
@@ -77,7 +77,7 @@ namespace Resources {
                 return ResourceManager.GetString("AccesoCredencialesInvalidas", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Acceso.
         /// </summary>
@@ -86,7 +86,7 @@ namespace Resources {
                 return ResourceManager.GetString("AccesoEncabezado", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a ¿No estás registrado?.
         /// </summary>
@@ -95,7 +95,7 @@ namespace Resources {
                 return ResourceManager.GetString("AccesoPreguntaRegistro", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Recuérdame.
         /// </summary>
@@ -104,7 +104,7 @@ namespace Resources {
                 return ResourceManager.GetString("AccesoRecuerdame", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Registro completado. Ya puedes iniciar sesión..
         /// </summary>
@@ -113,7 +113,7 @@ namespace Resources {
                 return ResourceManager.GetString("AccesoRegistroCorrecto", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Acceso | MaD Marketplace.
         /// </summary>
@@ -122,7 +122,7 @@ namespace Resources {
                 return ResourceManager.GetString("AccesoTituloPagina", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Apellidos.
         /// </summary>
@@ -131,7 +131,16 @@ namespace Resources {
                 return ResourceManager.GetString("Apellidos", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a No se encontraron productos para esta búsqueda..
+        /// </summary>
+        internal static string BuscarSinResultados {
+            get {
+                return ResourceManager.GetString("BuscarSinResultados", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Cambiar contraseña.
         /// </summary>
@@ -140,7 +149,7 @@ namespace Resources {
                 return ResourceManager.GetString("CambiarContrasena", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Cambiar contraseña | MaD Marketplace.
         /// </summary>
@@ -149,7 +158,7 @@ namespace Resources {
                 return ResourceManager.GetString("CambiarContrasenaTituloPagina", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Completa los tres campos..
         /// </summary>
@@ -158,7 +167,7 @@ namespace Resources {
                 return ResourceManager.GetString("CambioCamposObligatorios", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a La contraseña actual es incorrecta..
         /// </summary>
@@ -167,7 +176,7 @@ namespace Resources {
                 return ResourceManager.GetString("CambioContrasenaActualIncorrecta", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a La contraseña se ha cambiado correctamente..
         /// </summary>
@@ -176,7 +185,7 @@ namespace Resources {
                 return ResourceManager.GetString("CambioContrasenaCorrecto", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a La nueva contraseña admite hasta 30 caracteres..
         /// </summary>
@@ -185,7 +194,7 @@ namespace Resources {
                 return ResourceManager.GetString("CambioContrasenaLarga", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a La nueva contraseña debe ser distinta de la actual..
         /// </summary>
@@ -194,7 +203,7 @@ namespace Resources {
                 return ResourceManager.GetString("CambioContrasenaRepetida", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Las contraseñas nuevas no coinciden..
         /// </summary>
@@ -203,7 +212,7 @@ namespace Resources {
                 return ResourceManager.GetString("CambioContrasenasDistintas", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Cerrar sesión.
         /// </summary>
@@ -212,7 +221,34 @@ namespace Resources {
                 return ResourceManager.GetString("CerrarSesion", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Comentar.
+        /// </summary>
+        internal static string Comentar {
+            get {
+                return ResourceManager.GetString("Comentar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Comentario.
+        /// </summary>
+        internal static string Comentario {
+            get {
+                return ResourceManager.GetString("Comentario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a El producto ha sido comentado.
+        /// </summary>
+        internal static string ComentarioCreado {
+            get {
+                return ResourceManager.GetString("ComentarioCreado", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Confirmar contraseña.
         /// </summary>
@@ -221,7 +257,7 @@ namespace Resources {
                 return ResourceManager.GetString("ConfirmarContrasena", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Contraseña.
         /// </summary>
@@ -230,7 +266,7 @@ namespace Resources {
                 return ResourceManager.GetString("Contrasena", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Contraseña actual.
         /// </summary>
@@ -239,7 +275,7 @@ namespace Resources {
                 return ResourceManager.GetString("ContrasenaActual", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Nueva contraseña.
         /// </summary>
@@ -248,7 +284,7 @@ namespace Resources {
                 return ResourceManager.GetString("ContrasenaNueva", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Correo.
         /// </summary>
@@ -257,7 +293,7 @@ namespace Resources {
                 return ResourceManager.GetString("Correo", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Correo electrónico.
         /// </summary>
@@ -266,7 +302,7 @@ namespace Resources {
                 return ResourceManager.GetString("CorreoElectronico", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Revisa los datos y su longitud..
         /// </summary>
@@ -275,7 +311,7 @@ namespace Resources {
                 return ResourceManager.GetString("DatosInvalidos", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Editar perfil.
         /// </summary>
@@ -284,7 +320,7 @@ namespace Resources {
                 return ResourceManager.GetString("EditarPerfil", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Los datos del perfil se han actualizado correctamente..
         /// </summary>
@@ -293,7 +329,7 @@ namespace Resources {
                 return ResourceManager.GetString("EditarPerfilCorrecto", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Escribe al menos un dato para actualizar..
         /// </summary>
@@ -302,7 +338,7 @@ namespace Resources {
                 return ResourceManager.GetString("EditarPerfilSinCambios", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Editar perfil | MaD Marketplace.
         /// </summary>
@@ -311,7 +347,16 @@ namespace Resources {
                 return ResourceManager.GetString("EditarPerfilTituloPagina", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Etiquetas.
+        /// </summary>
+        internal static string Etiquetas {
+            get {
+                return ResourceManager.GetString("Etiquetas", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Guardar.
         /// </summary>
@@ -320,7 +365,7 @@ namespace Resources {
                 return ResourceManager.GetString("Guardar", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Idioma.
         /// </summary>
@@ -329,7 +374,7 @@ namespace Resources {
                 return ResourceManager.GetString("Idioma", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Acceder.
         /// </summary>
@@ -338,7 +383,7 @@ namespace Resources {
                 return ResourceManager.GetString("MenuAcceder", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Buscar productos.
         /// </summary>
@@ -347,7 +392,7 @@ namespace Resources {
                 return ResourceManager.GetString("MenuBuscarProductos", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Inicio.
         /// </summary>
@@ -356,7 +401,7 @@ namespace Resources {
                 return ResourceManager.GetString("MenuInicio", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Mi Perfil.
         /// </summary>
@@ -365,7 +410,7 @@ namespace Resources {
                 return ResourceManager.GetString("MenuMiPerfil", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Nombre.
         /// </summary>
@@ -374,7 +419,7 @@ namespace Resources {
                 return ResourceManager.GetString("Nombre", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Nombre de usuario.
         /// </summary>
@@ -383,7 +428,7 @@ namespace Resources {
                 return ResourceManager.GetString("NombreUsuario", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Ocultar contraseña.
         /// </summary>
@@ -392,7 +437,7 @@ namespace Resources {
                 return ResourceManager.GetString("OcultarContrasena", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a País.
         /// </summary>
@@ -401,7 +446,7 @@ namespace Resources {
                 return ResourceManager.GetString("Pais", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a No indicado.
         /// </summary>
@@ -410,7 +455,7 @@ namespace Resources {
                 return ResourceManager.GetString("PerfilNoIndicado", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Mi perfil | MaD Marketplace.
         /// </summary>
@@ -419,7 +464,7 @@ namespace Resources {
                 return ResourceManager.GetString("PerfilTituloPagina", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Registrarse.
         /// </summary>
@@ -428,7 +473,7 @@ namespace Resources {
                 return ResourceManager.GetString("Registrarse", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Completa todos los campos obligatorios..
         /// </summary>
@@ -437,7 +482,7 @@ namespace Resources {
                 return ResourceManager.GetString("RegistroCamposObligatorios", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Las contraseñas no coinciden..
         /// </summary>
@@ -446,7 +491,7 @@ namespace Resources {
                 return ResourceManager.GetString("RegistroContrasenasDistintas", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Regístrate.
         /// </summary>
@@ -455,7 +500,7 @@ namespace Resources {
                 return ResourceManager.GetString("RegistroEncabezado", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Inicia sesión.
         /// </summary>
@@ -464,7 +509,7 @@ namespace Resources {
                 return ResourceManager.GetString("RegistroEnlaceAcceso", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a ¿Ya estás registrado?.
         /// </summary>
@@ -473,7 +518,7 @@ namespace Resources {
                 return ResourceManager.GetString("RegistroPreguntaAcceso", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Registro | MaD Marketplace.
         /// </summary>
@@ -482,7 +527,7 @@ namespace Resources {
                 return ResourceManager.GetString("RegistroTituloPagina", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Ese nombre de usuario ya existe..
         /// </summary>
@@ -491,7 +536,7 @@ namespace Resources {
                 return ResourceManager.GetString("RegistroUsuarioDuplicado", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Usuario.
         /// </summary>
@@ -500,7 +545,7 @@ namespace Resources {
                 return ResourceManager.GetString("Usuario", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Busca una cadena traducida similar a Ver contraseña.
         /// </summary>

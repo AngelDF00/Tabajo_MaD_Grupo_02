@@ -1,8 +1,8 @@
-using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService;
 using Ninject;
 using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using System.Web.Security;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
@@ -12,7 +12,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         [Inject]
         public IComentarioService comentarioService { get; set; }
 
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!Request.IsAuthenticated)
@@ -20,14 +19,30 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
                 FormsAuthentication.RedirectToLoginPage();
             }
         }
+
         protected void btnCreate_click(object sender, EventArgs e)
         {
             long idUsuario = long.Parse(User.Identity.Name);
             long productoId = long.Parse(Request.QueryString["productoId"]);
-            List<String> etiquetas = new List<String>();
-            comentarioService.CreateComentario(idUsuario, productoId, txtComent.Text, etiquetas);
-        }
+            List<string> etiquetas = new List<string>();
 
-        
+            string etiquetasString = txtEtiquetas.Text;
+
+            if (!string.IsNullOrWhiteSpace(etiquetasString))
+            {
+                MatchCollection palabras = Regex.Matches(
+                    etiquetasString,
+                    @"[\p{L}\p{N}]+");
+
+                foreach (Match palabra in palabras)
+                {
+                    etiquetas.Add(palabra.Value);
+                }
+            }
+
+            comentarioService.CreateComentario(idUsuario, productoId, txtComent.Text, etiquetas);
+
+            litCreado.Text = (string)GetGlobalResourceObject("TextosWeb", "ComentarioCreado");
+        }
     }
 }
