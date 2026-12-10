@@ -105,6 +105,7 @@
   <ItemGroup>
     <Content Include="ComentariosProducto.aspx" />
     <Content Include="NubeEtiquetas\NubeEtiquetas.ascx" />
+    <Content Include="Pages\Comentarios\PorEtiqueta.aspx" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -142,6 +143,13 @@
     </Compile>
     <Compile Include="NubeEtiquetas\NubeEtiquetas.ascx.designer.cs">
       <DependentUpon>NubeEtiquetas.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Comentarios\PorEtiqueta.aspx.cs">
+      <DependentUpon>PorEtiqueta.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Comentarios\PorEtiqueta.aspx.designer.cs">
+      <DependentUpon>PorEtiqueta.aspx</DependentUpon>
     </Compile>
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
