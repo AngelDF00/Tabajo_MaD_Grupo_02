@@ -33,28 +33,101 @@
         <main>
             <h2>Buscar productos</h2>
         </main>
+
         <asp:TextBox ID="txtBuscar" runat="server" />
-        <asp:Button ID="btnBuscar" runat="server" Text="🔍" OnClick="btnBuscar_Click" Width="40px" />
+        <asp:Button
+            ID="btnBuscar"
+            runat="server"
+            Text="🔍"
+            OnClick="btnBuscar_Click"
+            Width="40px" />
+
         <br />
         <br />
-        <asp:Label ID="lblSinResultados" runat="server" Visible="false" ForeColor="Red"
-            role="status" Text="<%$ Resources:TextosWeb, BuscarSinResultados %>" />
+
+        <asp:Label
+            ID="lblSinResultados"
+            runat="server"
+            Visible="false"
+            ForeColor="Red"
+            role="status"
+            Text="<%$ Resources:TextosWeb, BuscarSinResultados %>" />
+
         <div class="resultados-busqueda">
-            <asp:GridView ID="grvProductos" runat="server" />
+            <asp:GridView
+                ID="grvProductos"
+                runat="server"
+                AutoGenerateColumns="false">
+
+                <Columns>
+                    <asp:BoundField
+                        DataField="Nombre"
+                        HeaderText="<%$ Resources:TextosWeb, Nombre %>" />
+
+                    <asp:BoundField
+                        DataField="FechaAlta"
+                        HeaderText="<%$ Resources:TextosWeb, FechaAlta %>" />
+
+                    <asp:BoundField
+                        DataField="SeudonimoVendedor"
+                        HeaderText="<%$ Resources:TextosWeb, Vendedor %>" />
+
+                    <asp:BoundField
+                        DataField="CategoriaNombre"
+                        HeaderText="<%$ Resources:TextosWeb, Categoria %>" />
+
+                    <asp:TemplateField
+                        HeaderStyle-HorizontalAlign="Right"
+                        ItemStyle-HorizontalAlign="Right">
+                        <ItemTemplate>
+                            <asp:Button
+                                ID="btnComentar"
+                                runat="server"
+                                Text="Comentar"
+                                CausesValidation="false"
+                                PostBackUrl='<%# "~/Pages/Comentarios/Nuevo.aspx?productoId=" + Eval("ProductoId") %>' />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+
+                    <asp:TemplateField
+                        HeaderStyle-HorizontalAlign="Right"
+                        ItemStyle-HorizontalAlign="Right">
+                        <ItemTemplate>
+                            <asp:Button
+                                ID="btnVerComentarios"
+                                runat="server"
+                                Text="Ver comentarios"
+                                CausesValidation="false"
+                                PostBackUrl='<%# "~/ComentariosProducto.aspx?productoId=" + Eval("ProductoId") %>' />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                </Columns>
+            </asp:GridView>
+
             <div class="paginacion-productos">
                 <div>
-                    <asp:Button ID="btnLeft" runat="server" Text="<" OnClick="btnLeft_click" />
+                    <asp:Button
+                        ID="btnLeft"
+                        runat="server"
+                        Text="<"
+                        OnClick="btnLeft_click" />
                 </div>
+
                 <div>
-                    <asp:Literal ID="litPage" runat="server" />
+                    <asp:Literal
+                        ID="litPage"
+                        runat="server" />
                 </div>
+
                 <div>
-                    <asp:Button ID="btnRight" runat="server" Text=">" OnClick="btnRight_click" />
+                    <asp:Button
+                        ID="btnRight"
+                        runat="server"
+                        Text=">"
+                        OnClick="btnRight_click" />
                 </div>
             </div>
         </div>
     </form>
-
-    
 </body>
 </html>

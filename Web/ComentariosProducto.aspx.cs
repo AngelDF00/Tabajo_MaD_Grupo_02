@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Es.Udc.DotNet.PracticaMAD.Model.DAO;
+using Es.Udc.DotNet.PracticaMAD.Model.DAO.EtiquetaDao;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService;
@@ -29,8 +30,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web
                 ComentarioDaoEntityFramework comentarioDao =
                     new ComentarioDaoEntityFramework { Context = contexto };
 
+                EtiquetaDaoEntityFramework etiquetaDao =
+                    new EtiquetaDaoEntityFramework { Context = contexto };
+
                 IComentarioService servicio =
-                    new ComentarioService(comentarioDao);
+                    new ComentarioService(comentarioDao, etiquetaDao);
 
                 Block<Comentario> resultado =
                     servicio.FindComentariosByProducto(productoId, 1, 5);

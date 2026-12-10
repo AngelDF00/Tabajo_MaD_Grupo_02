@@ -104,6 +104,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="ComentariosProducto.aspx" />
+    <Content Include="Pages\Comentarios\ComentariosProducto.aspx" />
     <Content Include="NubeEtiquetas\NubeEtiquetas.ascx" />
     <Content Include="Pages\Comentarios\PorEtiqueta.aspx" />
     <Content Include="Web.config">
@@ -136,6 +137,11 @@
     </Compile>
     <Compile Include="ComentariosProducto.aspx.designer.cs">
       <DependentUpon>ComentariosProducto.aspx</DependentUpon>
+    </Compile>
+
+    <Compile Include="Pages\Comentarios\ComentariosProducto.aspx.cs">
+      <DependentUpon>ComentariosProducto.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="NubeEtiquetas\NubeEtiquetas.ascx.cs">
       <DependentUpon>NubeEtiquetas.ascx</DependentUpon>

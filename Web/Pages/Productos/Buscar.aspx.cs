@@ -5,6 +5,7 @@ using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService;
 using Ninject;
 using System;
 using System.Collections.Generic;
+using System.Web.UI;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
 {
@@ -46,7 +47,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
             int page = 1;
             ViewState["keyword"] = txtBuscar.Text.Trim();
 
-            Block<Producto> pageBlock = productoService.FindProductosByKeyword((string)ViewState["keyword"], page, PAGE_SIZE);
+            Block<ProductoDto> pageBlock =
+                productoService.FindProductosByKeyword(
+                    (string)ViewState["keyword"],
+                    page,
+                    PAGE_SIZE);
+
             ViewState["existMoreItems"] = pageBlock.existMoreItems;
 
             grvProductos.DataSource = pageBlock.items;
@@ -59,10 +65,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
             {
                 ViewState["page"] = (int)ViewState["page"] - 1;
 
-                Block<Producto> pageBlock = productoService.FindProductosByKeyword((string)ViewState["keyword"], (int)ViewState["page"], PAGE_SIZE);
+                Block<ProductoDto> pageBlock =
+                productoService.FindProductosByKeyword(
+                    (string)ViewState["keyword"],
+                    (int)ViewState["page"],
+                    PAGE_SIZE);
+
                 ViewState["existMoreItems"] = pageBlock.existMoreItems;
 
-                grvProductos.DataSource = (List<Producto>)pageBlock.items;
+                grvProductos.DataSource = (List<ProductoDto>)pageBlock.items;
                 grvProductos.DataBind();
             }
         }
@@ -73,10 +84,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
             {
                 ViewState["page"] = (int)ViewState["page"] + 1;
 
-                Block<Producto> pageBlock = productoService.FindProductosByKeyword((string)ViewState["keyword"], (int)ViewState["page"], PAGE_SIZE);
+                Block<ProductoDto> pageBlock =
+                productoService.FindProductosByKeyword(
+                    (string)ViewState["keyword"],
+                    (int)ViewState["page"],
+                    PAGE_SIZE);
+
                 ViewState["existMoreItems"] = pageBlock.existMoreItems;
 
-                grvProductos.DataSource = (List<Producto>)pageBlock.items;
+                grvProductos.DataSource = (List<ProductoDto>)pageBlock.items;
                 grvProductos.DataBind();
             }
         }
