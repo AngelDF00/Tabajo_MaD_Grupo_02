@@ -14,7 +14,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
         [Inject]
         public IProductoService productoService { get; set; }
 
-        public const int PAGE_SIZE = 2;
+        public const int PAGE_SIZE = 3;
 
         protected void Page_Load(object sender, EventArgs e)
         {
