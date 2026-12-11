@@ -45,6 +45,41 @@ namespace Es.Udc.DotNet.PracticaMAD.Web
             if (Context.CurrentHandler is Page pagina)
             {
                 kernel.Inject(pagina);
+                pagina.Load += Pagina_Load;
+            }
+        }
+
+        private void Pagina_Load(object sender, EventArgs e)
+        {
+            if (sender is Page pagina && pagina.Master != null)
+            {
+                kernel.Inject(pagina.Master);
+            }
+        }
+
+        private void Pagina_PreRender(object sender, EventArgs e)
+        {
+            if (sender is Page pagina)
+            {
+                if (pagina.Master != null)
+                {
+                    kernel.Inject(pagina.Master);
+                    InyectarControlesRecursivo(pagina.Master);
+                }
+
+                InyectarControlesRecursivo(pagina);
+            }
+        }
+
+        private static void InyectarControlesRecursivo(Control raiz)
+        {
+            foreach (Control control in raiz.Controls)
+            {
+                kernel.Inject(control);
+                if (control.HasControls())
+                {
+                    InyectarControlesRecursivo(control);
+                }
             }
         }
 

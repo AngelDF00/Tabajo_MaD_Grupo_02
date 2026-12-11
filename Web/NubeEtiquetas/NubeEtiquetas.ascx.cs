@@ -26,6 +26,21 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.NubeEtiquetas
                 return;
             }
 
+            //CargarNube();
+        }
+
+        protected override void OnPreRender(EventArgs e)
+        {
+            base.OnPreRender(e);
+
+            if (!IsPostBack)
+            {
+                CargarNube();
+            }
+        }
+
+        public void CargarNube()
+        {
             if (EtiquetaService == null)
             {
                 lblSinEtiquetas.Visible = true;
