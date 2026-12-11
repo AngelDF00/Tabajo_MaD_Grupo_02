@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Web;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ValoracionService;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
@@ -16,16 +15,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         [Inject]
         public IUsuarioService UsuarioService { get; set; }
 
-        private long ProductoId
-        {
-            get
-            {
-                long id;
-                return long.TryParse(Request.QueryString["productoId"], out id) && id > 0 ? id : 0;
-            }
-        }
-
-        private long VendedorId
+        protected long VendedorId
         {
             get
             {
@@ -34,50 +24,49 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             }
         }
 
+        protected long ProductoId
+        {
+            get
+            {
+                long id;
+                return long.TryParse(Request.QueryString["productoId"], out id) && id > 0 ? id : 0;
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (ProductoId <= 0)
-            {
-                MostrarErrorFatal("No se ha especificado un producto válido para realizar la valoración.");
-                return;
-            }
-
-            long? usuarioId = ObtenerUsuarioAutenticadoId();
-            if (!usuarioId.HasValue)
-            {
-                string returnUrl = Server.UrlEncode(Request.RawUrl);
-                Response.Redirect("~/Pages/Usuarios/Acceso.aspx?ReturnUrl=" + returnUrl, true);
-                return;
-            }
-
             if (IsPostBack)
             {
                 return;
             }
 
-            lblProductoId.Text = ProductoId.ToString();
-
-            if (VendedorId > 0)
+            if (VendedorId <= 0 || ProductoId <= 0)
             {
-                lnkVolverPerfil.NavigateUrl = string.Format(
-                    "~/Pages/Vendedores/Perfil.aspx?vendedorId={0}&productoId={1}",
-                    VendedorId,
-                    ProductoId);
-
-                try
-                {
-                    PerfilUsuario vendedor = UsuarioService.ObtenerPerfil(VendedorId);
-                    lblLoginVendedor.Text = Server.HtmlEncode(vendedor.Login);
-                }
-                catch (InstanceNotFoundException)
-                {
-                    lblLoginVendedor.Text = "Vendedor #" + VendedorId;
-                }
+                pnlFormularioValoracion.Visible = false;
+                MostrarError("Debe especificarse un vendedor y un producto válidos para realizar la valoración.");
+                return;
             }
-            else
+
+            lnkVolverPerfil.NavigateUrl = string.Format(
+                "~/Pages/Vendedores/Perfil.aspx?vendedorId={0}&productoId={1}",
+                VendedorId,
+                ProductoId);
+
+            try
             {
-                lblLoginVendedor.Text = "Vendedor del producto #" + ProductoId;
-                lnkVolverPerfil.Visible = false;
+                PerfilUsuario vendedor = UsuarioService.ObtenerPerfil(VendedorId);
+                lblLoginVendedor.Text = Server.HtmlEncode(vendedor.Login);
+                lblProductoId.Text = ProductoId.ToString();
+            }
+            catch (InstanceNotFoundException)
+            {
+                pnlFormularioValoracion.Visible = false;
+                MostrarError("El vendedor indicado no existe.");
+            }
+            catch (Exception)
+            {
+                pnlFormularioValoracion.Visible = false;
+                MostrarError("Ha ocurrido un error al cargar los datos de la valoración.");
             }
         }
 
@@ -88,24 +77,16 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 return;
             }
 
-            long? usuarioId = ObtenerUsuarioAutenticadoId();
-            if (!usuarioId.HasValue)
+            if (VendedorId <= 0 || ProductoId <= 0)
             {
-                string returnUrl = Server.UrlEncode(Request.RawUrl);
-                Response.Redirect("~/Pages/Usuarios/Acceso.aspx?ReturnUrl=" + returnUrl, true);
-                return;
-            }
-
-            if (ProductoId <= 0)
-            {
-                MostrarErrorFatal("No se ha especificado un producto válido.");
+                MostrarError("Parámetros de valoración no válidos.");
                 return;
             }
 
             int voto;
             if (!int.TryParse(ddlVoto.SelectedValue, out voto) || voto < 1 || voto > 5)
             {
-                MostrarErrorMensaje("El voto debe estar comprendido entre 1 y 5.");
+                MostrarError("Debes seleccionar un voto entre 1 y 5.");
                 return;
             }
 
@@ -115,76 +96,56 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
 
             try
             {
-                ValoracionService.ValorarVendedor(usuarioId.Value, ProductoId, voto, comentario);
+                long autorId = ObtenerUsuarioActualId();
 
-                lblError.Visible = false;
-                lblExito.Text = "Tu valoración se ha registrado correctamente.";
-                lblExito.Visible = true;
-                pnlFormularioValoracion.Visible = false;
+                ValoracionService.ValorarVendedor(autorId, ProductoId, voto, comentario);
 
-                if (VendedorId > 0)
-                {
-                    Response.Redirect(string.Format("~/Pages/Vendedores/Perfil.aspx?vendedorId={0}", VendedorId), false);
-                    Context.ApplicationInstance.CompleteRequest();
-                }
+                Response.Redirect(
+                    string.Format("~/Pages/Vendedores/Perfil.aspx?vendedorId={0}&productoId={1}#valoraciones",
+                        VendedorId, ProductoId),
+                    endResponse: false);
+                Context.ApplicationInstance.CompleteRequest();
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MostrarError(ex.Message);
             }
             catch (ArgumentException ex)
             {
-                MostrarErrorMensaje("Datos de valoración no válidos: " + ex.Message);
+                MostrarError(ex.Message);
             }
-            catch (KeyNotFoundException)
+            catch (KeyNotFoundException ex)
             {
-                MostrarErrorMensaje("No se ha encontrado el producto o el usuario indicado.");
+                MostrarError(ex.Message);
             }
-            catch (InvalidOperationException)
+            catch (InvalidOperationException ex)
             {
-                MostrarErrorMensaje("Ya has registrado una valoración para este producto.");
+                MostrarError(ex.Message);
             }
             catch (Exception)
             {
-                MostrarErrorMensaje("Ha ocurrido un error al guardar la valoración.");
+                MostrarError("No se ha podido registrar la valoración.");
             }
         }
 
-        private long? ObtenerUsuarioAutenticadoId()
+        private long ObtenerUsuarioActualId()
         {
-            if (User != null && User.Identity != null && User.Identity.IsAuthenticated)
+            if (User != null &&
+                User.Identity != null &&
+                User.Identity.IsAuthenticated &&
+                long.TryParse(User.Identity.Name, out long usuarioId) &&
+                usuarioId > 0)
             {
-                long idDesdeIdentity;
-                if (long.TryParse(User.Identity.Name, out idDesdeIdentity) && idDesdeIdentity > 0)
-                {
-                    return idDesdeIdentity;
-                }
+                return usuarioId;
             }
 
-            if (Session != null && Session["UsuarioId"] != null)
-            {
-                if (Session["UsuarioId"] is long idLong && idLong > 0)
-                {
-                    return idLong;
-                }
-
-                long idDesdeSession;
-                if (long.TryParse(Session["UsuarioId"].ToString(), out idDesdeSession) && idDesdeSession > 0)
-                {
-                    return idDesdeSession;
-                }
-            }
-
-            return null;
+            throw new UnauthorizedAccessException("Debes iniciar sesión para valorar a un vendedor.");
         }
 
-        private void MostrarErrorMensaje(string mensaje)
+        private void MostrarError(string mensaje)
         {
-            lblExito.Visible = false;
             lblError.Text = Server.HtmlEncode(mensaje);
             lblError.Visible = true;
-        }
-
-        private void MostrarErrorFatal(string mensaje)
-        {
-            pnlFormularioValoracion.Visible = false;
-            MostrarErrorMensaje(mensaje);
         }
     }
 }

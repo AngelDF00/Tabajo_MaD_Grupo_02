@@ -60,9 +60,15 @@
                 AutoGenerateColumns="false">
 
                 <Columns>
-                    <asp:BoundField
-                        DataField="Nombre"
-                        HeaderText="<%$ Resources:TextosWeb, Nombre %>" />
+                    <asp:TemplateField HeaderText="<%$ Resources:TextosWeb, Nombre %>">
+                        <ItemTemplate>
+                            <asp:HyperLink
+                                ID="lnkDetalleProducto"
+                                runat="server"
+                                Text='<%# Server.HtmlEncode(Convert.ToString(Eval("Nombre"))) %>'
+                                NavigateUrl='<%# "~/Pages/Productos/Detalle.aspx?productoId=" + Eval("ProductoId") %>' />
+                        </ItemTemplate>
+                    </asp:TemplateField>
 
                     <asp:BoundField
                         DataField="FechaAlta"
