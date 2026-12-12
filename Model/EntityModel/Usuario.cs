@@ -26,6 +26,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.Entities
         public long UsuarioId { get; set; }
         public string Login { get; set; }
         public string HashContrasena { get; set; }
+        public string GoogleSubject { get; set; }
         public string Nombre { get; set; }
         public string Apellidos { get; set; }
         public string Correo { get; set; }

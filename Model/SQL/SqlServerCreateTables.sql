@@ -6,7 +6,8 @@ BEGIN
     CREATE TABLE dbo.Usuario (
         UsuarioId BIGINT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Usuario PRIMARY KEY,
         Login NVARCHAR(30) NOT NULL,
-        HashContrasena NVARCHAR(200) NOT NULL,
+        HashContrasena NVARCHAR(200) NULL,
+        GoogleSubject VARCHAR(255) COLLATE Latin1_General_100_BIN2 NULL,
         Nombre NVARCHAR(50) NOT NULL,
         Apellidos NVARCHAR(100) NOT NULL,
         Correo NVARCHAR(254) NOT NULL,
@@ -62,8 +63,50 @@ END;
 GO
 
 -- Tambien se aplican sobre una base creada con una version anterior del script.
-IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE parent_object_id = OBJECT_ID(N'dbo.Usuario') AND name = N'CK_Usuario_HashNoVacio')
-    ALTER TABLE dbo.Usuario WITH CHECK ADD CONSTRAINT CK_Usuario_HashNoVacio CHECK (LEN(LTRIM(RTRIM(HashContrasena))) > 0);
+SET ANSI_NULLS ON;
+SET ANSI_PADDING ON;
+SET ANSI_WARNINGS ON;
+SET ARITHABORT ON;
+SET CONCAT_NULL_YIELDS_NULL ON;
+SET QUOTED_IDENTIFIER ON;
+SET NUMERIC_ROUNDABORT OFF;
+SET XACT_ABORT ON;
+
+BEGIN TRANSACTION;
+
+IF COL_LENGTH(N'dbo.Usuario', N'GoogleSubject') IS NULL
+    ALTER TABLE dbo.Usuario ADD GoogleSubject VARCHAR(255) COLLATE Latin1_General_100_BIN2 NULL;
+
+IF OBJECT_ID(N'dbo.CK_Usuario_HashNoVacio', N'C') IS NOT NULL
+    ALTER TABLE dbo.Usuario DROP CONSTRAINT CK_Usuario_HashNoVacio;
+
+IF EXISTS (
+    SELECT 1 FROM sys.columns
+    WHERE object_id = OBJECT_ID(N'dbo.Usuario')
+      AND name = N'HashContrasena'
+      AND is_nullable = 0
+)
+    ALTER TABLE dbo.Usuario ALTER COLUMN HashContrasena NVARCHAR(200) NULL;
+
+IF OBJECT_ID(N'dbo.CK_Usuario_Credenciales', N'C') IS NULL
+    EXEC (N'ALTER TABLE dbo.Usuario WITH CHECK ADD CONSTRAINT CK_Usuario_Credenciales
+        CHECK (
+            (GoogleSubject IS NULL OR LEN(LTRIM(RTRIM(GoogleSubject))) > 0)
+            AND (
+                (HashContrasena IS NOT NULL AND LEN(LTRIM(RTRIM(HashContrasena))) > 0)
+                OR (HashContrasena IS NULL AND GoogleSubject IS NOT NULL)
+            )
+        );');
+
+IF NOT EXISTS (
+    SELECT 1 FROM sys.indexes
+    WHERE object_id = OBJECT_ID(N'dbo.Usuario')
+      AND name = N'UX_Usuario_GoogleSubject'
+)
+    EXEC (N'CREATE UNIQUE INDEX UX_Usuario_GoogleSubject ON dbo.Usuario (GoogleSubject)
+        WHERE GoogleSubject IS NOT NULL;');
+
+COMMIT TRANSACTION;
 IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE parent_object_id = OBJECT_ID(N'dbo.Usuario') AND name = N'CK_Usuario_NombreNoVacio')
     ALTER TABLE dbo.Usuario WITH CHECK ADD CONSTRAINT CK_Usuario_NombreNoVacio CHECK (LEN(LTRIM(RTRIM(Nombre))) > 0);
 IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE parent_object_id = OBJECT_ID(N'dbo.Usuario') AND name = N'CK_Usuario_ApellidosNoVacios')

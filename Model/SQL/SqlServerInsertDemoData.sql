@@ -1,6 +1,7 @@
 -- Datos ficticios para una demostracion. Ejecutar sobre MAD, no sobre la base de pruebas.
 -- Los hashes corresponden a la clave publica de demostracion Demo1234!; nunca usarla en produccion.
 -- Formato propuesto: PBKDF2-SHA256$iteraciones$salBase64$hashBase64.
+SET QUOTED_IDENTIFIER ON;
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 
