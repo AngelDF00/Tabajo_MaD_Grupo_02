@@ -156,6 +156,12 @@
   <data name="AccesoRegistroCorrecto" xml:space="preserve">
     <value>Registro completado. Ya puedes iniciar sesión.</value>
   </data>
+  <data name="AccesoGoogleInvalido" xml:space="preserve">
+    <value>No se pudo verificar la cuenta de Google. Inténtalo de nuevo.</value>
+  </data>
+  <data name="AccesoGoogleSinCuenta" xml:space="preserve">
+    <value>Esta cuenta de Google aún no está registrada en MaD. Pulsa Registrarse para crearla.</value>
+  </data>
   <data name="VerContrasena" xml:space="preserve">
     <value>Ver contraseña</value>
   </data>

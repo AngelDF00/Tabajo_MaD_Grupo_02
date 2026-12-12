@@ -1,7 +1,11 @@
 using System;
 using System.Globalization;
+using System.Threading.Tasks;
 using System.Web.Security;
+using System.Web.UI;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
+using Google.Apis.Auth;
+using Newtonsoft.Json;
 using Ninject;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
@@ -10,6 +14,23 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
     {
         [Inject]
         public IUsuarioService UsuarioService { get; set; }
+
+        private const string ClaveNonceGoogle = "Acceso.GoogleNonce";
+        private const string ClaveFormulario = "Acceso.ClaveFormulario";
+
+        protected string GoogleClientId => IdentidadGoogle.ClientId;
+
+        protected string ObtenerNonceGoogle() =>
+            IdentidadGoogle.ObtenerNonce(Session, ClaveNonceGoogle);
+
+        protected override void OnInit(EventArgs e)
+        {
+            if (Session[ClaveFormulario] == null)
+                Session[ClaveFormulario] = Guid.NewGuid().ToString("N");
+
+            ViewStateUserKey = (string)Session[ClaveFormulario];
+            base.OnInit(e);
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -41,6 +62,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
             lblReg.Text = string.Empty;
             lblError.Text = string.Empty;
 
+            string tokenGoogle = Request.Form["googleCredential"];
+            if (!string.IsNullOrWhiteSpace(tokenGoogle))
+            {
+                RegisterAsyncTask(new PageAsyncTask(() => AccederConGoogleAsync(tokenGoogle)));
+                return;
+            }
+
             string login = txtLogin.Text.Trim();
             string contrasena = txtContrasena.Text;
 
@@ -69,9 +97,42 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
                 return;
             }
 
+            AbrirSesion(usuarioId.Value);
+        }
+
+        private async Task AccederConGoogleAsync(string token)
+        {
+            GoogleJsonWebSignature.Payload identidad;
+            try
+            {
+                identidad = await IdentidadGoogle.VerificarAsync(Session, ClaveNonceGoogle, token);
+            }
+            catch (Exception ex) when (ex is InvalidJwtException || ex is FormatException ||
+                                       ex is JsonException || ex is System.Net.Http.HttpRequestException)
+            {
+                identidad = null;
+            }
+
+            if (identidad == null)
+            {
+                lblError.Text = (string)GetGlobalResourceObject("TextosWeb", "AccesoGoogleInvalido");
+                return;
+            }
+
+            long? usuarioId = UsuarioService.EncontrarUsuarioPorGoogle(identidad.Subject);
+            if (!usuarioId.HasValue)
+            {
+                lblError.Text = (string)GetGlobalResourceObject("TextosWeb", "AccesoGoogleSinCuenta");
+                return;
+            }
+
+            AbrirSesion(usuarioId.Value);
+        }
+
+        private void AbrirSesion(long usuarioId)
+        {
             FormsAuthentication.RedirectFromLoginPage(
-                usuarioId.Value.ToString(CultureInfo.InvariantCulture),
-                Recuerdame.Checked);
+                usuarioId.ToString(CultureInfo.InvariantCulture), Recuerdame.Checked);
         }
 
     }
