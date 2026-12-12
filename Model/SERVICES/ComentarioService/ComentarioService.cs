@@ -101,7 +101,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
             {
                 itemsDto.Add(new ComentarioDto
                 {
-                    Usuario = item.Usuario.Login,
+                    NombreAutor = item.Usuario.Login,
                     FechaCreacion = item.FechaCreacion,
                     Texto = item.Texto
                 });

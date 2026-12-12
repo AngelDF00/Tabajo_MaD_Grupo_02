@@ -1,9 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ComentariosProducto.aspx.cs" Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios.ComentariosProducto" MasterPageFile="~/Site.Master" Title="<%$ Resources:TextosWeb, ComentariosTituloPagina %>" %>
 
-
-<!DOCTYPE html>
-
-
 <asp:Content ID="ContenidoPagina" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <main>
         <p>
@@ -24,6 +20,7 @@
             EmptyDataText="<%$ Resources:TextosWeb, ComentariosSinResultados %>">
             <Columns>
                 <asp:BoundField DataField="Texto" HeaderText="<%$ Resources:TextosWeb, Comentario %>" />
+                <asp:BoundField DataField="NombreAutor" HeaderText="<%$ Resources:TextosWeb, Autor %>" />
                 <asp:BoundField DataField="FechaCreacion" HeaderText="<%$ Resources:TextosWeb, Fecha %>"
                     DataFormatString="{0:g}" />
             </Columns>

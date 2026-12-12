@@ -43,7 +43,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
             if (Session[ClaveComentarioCreado] is long productoComentado && productoComentado == productoId)
             {
                 Session.Remove(ClaveComentarioCreado);
-                lblComentarioCreado.Visible = true
+                lblComentarioCreado.Visible = true;
             }
         }
     }
