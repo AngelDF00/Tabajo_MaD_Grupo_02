@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService;
@@ -21,24 +21,24 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
             long productoId;
             if (!long.TryParse(Request.QueryString["productoId"], out productoId) || productoId <= 0)
             {
-                MostrarError("No se ha especificado un producto válido.");
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ProductoInvalido"));
                 return;
             }
 
             try
             {
-                // Ajusta el nombre del método si en tu IProductoService se llama distinto
+                // Ajusta el nombre del mÃ©todo si en tu IProductoService se llama distinto
                 Producto producto = ProductoService.FindById(productoId);
 
                 lblNombreProducto.Text = Server.HtmlEncode(producto.Nombre);
                 lblCategoria.Text = producto.Categoria != null
                     ? Server.HtmlEncode(producto.Categoria.Nombre)
-                    : "Sin categoría";
-                lblFechaAlta.Text = producto.FechaAlta.ToString("dd/MM/yyyy HH:mm");
+                    : (string)GetGlobalResourceObject("TextosWeb", "ProductoSinCategoria");
+                lblFechaAlta.Text = producto.FechaAlta.ToString("g");
 
                 string loginVendedor = producto.Usuario != null
                     ? producto.Usuario.Login
-                    : "Vendedor #" + producto.VendedorId;
+                    : string.Format((string)GetGlobalResourceObject("TextosWeb", "ProductoVendedorAlternativo"), producto.VendedorId);
 
                 lnkVendedor.Text = Server.HtmlEncode(loginVendedor);
                 lnkVendedor.NavigateUrl = string.Format(
@@ -52,11 +52,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
             }
             catch (InstanceNotFoundException)
             {
-                MostrarError("El producto solicitado no existe.");
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ProductoNoExiste"));
             }
             catch (Exception)
             {
-                MostrarError("Ha ocurrido un error al cargar el detalle del producto.");
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ProductoErrorCarga"));
             }
         }
 

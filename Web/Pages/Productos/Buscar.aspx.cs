@@ -36,7 +36,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
             btnLeft.Visible = hayResultados && (int)ViewState["page"] > 1;
             btnRight.Visible = hayResultados && (bool)ViewState["existMoreItems"];
             litPage.Visible = hayResultados;
-            litPage.Text = "Página: " + ViewState["page"];
+            litPage.Text = string.Format((string)GetGlobalResourceObject("TextosWeb", "BuscarPagina"), ViewState["page"]);
 
             base.OnPreRender(e);
         }

@@ -97,7 +97,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.NubeEtiquetas
             int cantidad = item.Value;
 
             lnkEtiqueta.Text = string.Format("{0} ({1})", Server.HtmlEncode(nombreEtiqueta), cantidad);
-            lnkEtiqueta.ToolTip = string.Format("{0} comentario(s) con '{1}'", cantidad, nombreEtiqueta);
+            string clave = cantidad == 1 ? "NubeEtiquetaUnComentario" : "NubeEtiquetaVariosComentarios";
+            lnkEtiqueta.ToolTip = string.Format((string)GetGlobalResourceObject("TextosWeb", clave), cantidad, nombreEtiqueta);
             lnkEtiqueta.NavigateUrl = "~/Pages/Comentarios/PorEtiqueta.aspx?etiqueta=" + Server.UrlEncode(nombreEtiqueta);
 
             double tamanoEm = CalcularTamanoFuenteEm(cantidad, minCount, maxCount);

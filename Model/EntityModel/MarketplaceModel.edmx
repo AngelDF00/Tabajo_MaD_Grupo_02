@@ -62,7 +62,8 @@
           </Key>
           <Property Name="UsuarioId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Login" Type="nvarchar" MaxLength="30" Nullable="false" />
-          <Property Name="HashContrasena" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="HashContrasena" Type="nvarchar" MaxLength="200" />
+          <Property Name="GoogleSubject" Type="varchar" MaxLength="255" />
           <Property Name="Nombre" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="Apellidos" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="Correo" Type="nvarchar" MaxLength="254" Nullable="false" />
@@ -355,7 +356,8 @@
           </Key>
           <Property Name="UsuarioId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Login" Type="String" Nullable="false" MaxLength="30" Unicode="true" FixedLength="false" />
-          <Property Name="HashContrasena" Type="String" Nullable="false" MaxLength="200" Unicode="true" FixedLength="false" />
+          <Property Name="HashContrasena" Type="String" MaxLength="200" Unicode="true" FixedLength="false" />
+          <Property Name="GoogleSubject" Type="String" MaxLength="255" Unicode="false" FixedLength="false" />
           <Property Name="Nombre" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
           <Property Name="Apellidos" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false" />
           <Property Name="Correo" Type="String" Nullable="false" MaxLength="254" Unicode="true" FixedLength="false" />
@@ -540,6 +542,7 @@
                 <ScalarProperty Name="UsuarioId" ColumnName="UsuarioId" />
                 <ScalarProperty Name="Login" ColumnName="Login" />
                 <ScalarProperty Name="HashContrasena" ColumnName="HashContrasena" />
+                <ScalarProperty Name="GoogleSubject" ColumnName="GoogleSubject" />
                 <ScalarProperty Name="Nombre" ColumnName="Nombre" />
                 <ScalarProperty Name="Apellidos" ColumnName="Apellidos" />
                 <ScalarProperty Name="Correo" ColumnName="Correo" />

@@ -12,5 +12,17 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.UsuarioDao
             return Context.Set<Usuario>()
                 .SingleOrDefault(usuario => usuario.Login == login);
         }
+        public Usuario FindByGoogleSubject(string googleSubject)
+        {
+            return Context.Set<Usuario>()
+                .SingleOrDefault(usuario => usuario.GoogleSubject == googleSubject);
+        }
+
+        public bool ExisteCorreo(string correo)
+        {
+            string correoNormalizado = correo.ToUpperInvariant();
+            return Context.Set<Usuario>()
+                .Any(usuario => usuario.Correo.ToUpper() == correoNormalizado);
+        }
     }
 }

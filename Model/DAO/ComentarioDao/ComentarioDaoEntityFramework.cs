@@ -17,7 +17,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.DAO
 
             List<Comentario> result = (from c in comentarios
                           where c.ProductoId == productoId
-                          orderby c.FechaCreacion descending
+                          orderby c.FechaCreacion descending, c.ComentarioId descending
                           select c).Skip(startIndex).Take(count).ToList();
 
             return result;

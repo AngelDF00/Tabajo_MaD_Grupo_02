@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ValoracionService;
@@ -35,6 +35,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            foreach (System.Web.UI.WebControls.ListItem opcion in ddlVoto.Items)
+            {
+                string clave = string.IsNullOrEmpty(opcion.Value) ? "ValorarElegirVoto" : "ValorarVoto" + opcion.Value;
+                opcion.Text = (string)GetGlobalResourceObject("TextosWeb", clave);
+            }
+
             if (IsPostBack)
             {
                 return;
@@ -43,7 +49,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             if (VendedorId <= 0 || ProductoId <= 0)
             {
                 pnlFormularioValoracion.Visible = false;
-                MostrarError("Debe especificarse un vendedor y un producto válidos para realizar la valoración.");
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarDatosInvalidos"));
                 return;
             }
 
@@ -61,12 +67,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             catch (InstanceNotFoundException)
             {
                 pnlFormularioValoracion.Visible = false;
-                MostrarError("El vendedor indicado no existe.");
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "VendedorNoExiste"));
             }
             catch (Exception)
             {
                 pnlFormularioValoracion.Visible = false;
-                MostrarError("Ha ocurrido un error al cargar los datos de la valoración.");
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarErrorCarga"));
             }
         }
 
@@ -79,14 +85,14 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
 
             if (VendedorId <= 0 || ProductoId <= 0)
             {
-                MostrarError("Parámetros de valoración no válidos.");
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarParametrosInvalidos"));
                 return;
             }
 
             int voto;
             if (!int.TryParse(ddlVoto.SelectedValue, out voto) || voto < 1 || voto > 5)
             {
-                MostrarError("Debes seleccionar un voto entre 1 y 5.");
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarVotoInvalido"));
                 return;
             }
 
@@ -106,25 +112,25 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                     endResponse: false);
                 Context.ApplicationInstance.CompleteRequest();
             }
-            catch (UnauthorizedAccessException ex)
+            catch (UnauthorizedAccessException)
             {
-                MostrarError(ex.Message);
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarRequiereAcceso"));
             }
-            catch (ArgumentException ex)
+            catch (ArgumentException)
             {
-                MostrarError(ex.Message);
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarVotoInvalido"));
             }
-            catch (KeyNotFoundException ex)
+            catch (KeyNotFoundException)
             {
-                MostrarError(ex.Message);
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarDatosNoDisponibles"));
             }
-            catch (InvalidOperationException ex)
+            catch (InvalidOperationException)
             {
-                MostrarError(ex.Message);
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarDuplicada"));
             }
             catch (Exception)
             {
-                MostrarError("No se ha podido registrar la valoración.");
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarErrorRegistro"));
             }
         }
 
@@ -139,7 +145,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 return usuarioId;
             }
 
-            throw new UnauthorizedAccessException("Debes iniciar sesión para valorar a un vendedor.");
+            throw new UnauthorizedAccessException();
         }
 
         private void MostrarError(string mensaje)

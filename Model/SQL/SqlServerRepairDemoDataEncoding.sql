@@ -1,5 +1,6 @@
 -- Corrige solo los textos de demostracion insertados con una pagina de codigos incorrecta.
 -- NCHAR evita depender de la codificacion con la que se ejecute este archivo.
+SET QUOTED_IDENTIFIER ON;
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 

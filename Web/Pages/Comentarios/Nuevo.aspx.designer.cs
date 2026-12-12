@@ -14,14 +14,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
     public partial class Nuevo
     {
 
-        /// <summary>
-        /// Control form1.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm form1;
 
         /// <summary>
         /// Control lblComent.
@@ -69,12 +61,14 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         protected global::System.Web.UI.WebControls.Button btnCreate;
 
         /// <summary>
-        /// Control litCreado.
+        /// Control litError.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litCreado;
+        protected global::System.Web.UI.WebControls.Literal litError;
+
+        protected global::System.Web.UI.WebControls.HyperLink lnkVolverComentarios;
     }
 }

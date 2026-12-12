@@ -1,6 +1,6 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Perfil.aspx.cs"
+ï»¿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Perfil.aspx.cs"
     Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores.Perfil"
-    MasterPageFile="~/Site.Master" Title="Perfil del vendedor | MaD Marketplace" %>
+    MasterPageFile="~/Site.Master" Title="<%$ Resources:TextosWeb, VendedorPerfilTituloPagina %>" %>
 
 <asp:Content ID="ContenidoPerfil" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <main>
@@ -8,31 +8,29 @@
 
         <asp:Panel ID="pnlPerfil" runat="server">
             <h1>
-                Perfil de <asp:Label ID="lblLoginVendedor" runat="server" />
+                <asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, VendedorPerfilDe %>" /> <asp:Label ID="lblLoginVendedor" runat="server" />
             </h1>
 
             <section>
-                <h2>Resumen de valoraciones</h2>
+                <h2><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, VendedorResumen %>" /></h2>
                 <p>
-                    <strong>Total de valoraciones:</strong>
+                    <strong><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, VendedorTotalValoraciones %>" />:</strong>
                     <asp:Label ID="lblTotalValoraciones" runat="server" />
                 </p>
                 <p>
-                    <strong>Media:</strong>
+                    <strong><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, VendedorMedia %>" />:</strong>
                     <asp:Label ID="lblMediaValoraciones" runat="server" />
                 </p>
                 <p>
-                    <asp:HyperLink ID="lnkValorarProducto" runat="server" Visible="false">
-                        Valorar este vendedor
-                    </asp:HyperLink>
+                    <asp:HyperLink ID="lnkValorarProducto" runat="server" Visible="false" Text="<%$ Resources:TextosWeb, VendedorValorarEste %>" />
                 </p>
             </section>
 
             <section id="valoraciones">
-                <h2>Valoraciones recibidas</h2>
+                <h2><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, VendedorValoracionesRecibidas %>" /></h2>
 
                 <asp:Label ID="lblSinValoraciones" runat="server" Visible="false"
-                    Text="Este vendedor todavía no tiene valoraciones." />
+                    Text="<%$ Resources:TextosWeb, VendedorSinValoraciones %>" />
 
                 <asp:Repeater ID="rptValoraciones" runat="server">
                     <HeaderTemplate>
@@ -41,12 +39,12 @@
                     <ItemTemplate>
                         <li>
                             <div>
-                                <strong>Autor:</strong> <%# Eval("Usuario.Login") %> |
-                                <strong>Voto:</strong> <%# Eval("Voto") %> / 5 |
-                                <strong>Fecha:</strong> <%# Eval("FechaCreacion", "{0:dd/MM/yyyy HH:mm}") %>
+                                <strong><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, Autor %>" />:</strong> <%#: Eval("Usuario.Login") %> |
+                                <strong><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, Voto %>" />:</strong> <%#: Eval("Voto") %> / 5 |
+                                <strong><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, Fecha %>" />:</strong> <%#: Eval("FechaCreacion", "{0:g}") %>
                             </div>
                             <p>
-                                <%# Eval("Comentario") %>
+                                <%#: Eval("Comentario") %>
                             </p>
                         </li>
                     </ItemTemplate>
@@ -56,13 +54,9 @@
                 </asp:Repeater>
 
                 <div>
-                    <asp:HyperLink ID="lnkPaginaAnterior" runat="server" Visible="false">
-                        &laquo; Anterior
-                    </asp:HyperLink>
+                    <asp:HyperLink ID="lnkPaginaAnterior" runat="server" Visible="false" Text="<%$ Resources:TextosWeb, Anterior %>" />
                     &nbsp;
-                    <asp:HyperLink ID="lnkPaginaSiguiente" runat="server" Visible="false">
-                        Siguiente &raquo;
-                    </asp:HyperLink>
+                    <asp:HyperLink ID="lnkPaginaSiguiente" runat="server" Visible="false" Text="<%$ Resources:TextosWeb, Siguiente %>" />
                 </div>
             </section>
         </asp:Panel>

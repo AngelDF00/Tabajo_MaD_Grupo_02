@@ -17,14 +17,33 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.UsuarioService
             this.contexto = contexto;
         }
 
-        public long RegistrarUsuario(
-            string login, string contrasena, DatosPerfilUsuario datos)
+        public long RegistrarUsuario(string login, string contrasena, DatosPerfilUsuario datos)
+        {
+            return Registrar(login, contrasena, null, datos);
+        }
+
+        public long RegistrarUsuarioGoogle(string googleSubject, string login, DatosPerfilUsuario datos)
+        {
+            ValidarGoogleSubject(googleSubject);
+            return Registrar(login, null, googleSubject, datos);
+        }
+
+        public long? EncontrarUsuarioPorGoogle(string googleSubject)
+        {
+            ValidarGoogleSubject(googleSubject);
+            return usuarioDao.FindByGoogleSubject(googleSubject)?.UsuarioId;
+        }
+
+        private long Registrar(string login, string contrasena, string googleSubject, DatosPerfilUsuario datos)
         {
             if (datos == null)
                 throw new ArgumentNullException(nameof(datos));
 
             ValidarRequerido(login, 30, nameof(login));
-            ValidarRequerido(contrasena, 30, nameof(contrasena));
+
+            if (googleSubject == null)
+                ValidarRequerido(contrasena, 30, nameof(contrasena));
+
             ValidarRequerido(datos.Nombre, 50, nameof(datos.Nombre));
             ValidarRequerido(datos.Apellidos, 100, nameof(datos.Apellidos));
             ValidarRequerido(datos.Correo, 254, nameof(datos.Correo));
@@ -36,17 +55,28 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.UsuarioService
                 throw new ArgumentException("País demasiado largo.", nameof(datos));
 
             string loginNormalizado = login.Trim().ToLowerInvariant();
+            string correo = datos.Correo.Trim();
 
             if (usuarioDao.FindByLogin(loginNormalizado) != null)
                 throw new DuplicateInstanceException(loginNormalizado, "Usuario");
 
+            if (googleSubject != null)
+            {
+                if (usuarioDao.FindByGoogleSubject(googleSubject) != null)
+                    throw new DuplicateInstanceException(googleSubject, "Cuenta de Google");
+
+                if (usuarioDao.ExisteCorreo(correo))
+                    throw new DuplicateInstanceException(correo, "Correo");
+            }
+
             Usuario usuario = new Usuario
             {
                 Login = loginNormalizado,
-                HashContrasena = ContrasenaHash.Crear(contrasena),
+                HashContrasena = googleSubject == null ? ContrasenaHash.Crear(contrasena) : null,
+                GoogleSubject = googleSubject,
                 Nombre = datos.Nombre.Trim(),
                 Apellidos = datos.Apellidos.Trim(),
-                Correo = datos.Correo.Trim(),
+                Correo = correo,
                 Idioma = datos.Idioma,
                 Pais = datos.Pais
             };
@@ -57,6 +87,16 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.UsuarioService
             return usuario.UsuarioId;
         }
 
+        private static void ValidarGoogleSubject(string googleSubject)
+        {
+            ValidarRequerido(googleSubject, 255, nameof(googleSubject));
+
+            foreach (char caracter in googleSubject)
+            {
+                if (caracter < '!' || caracter > '~')
+                    throw new ArgumentException("Identificador de Google inválido.", nameof(googleSubject));
+            }
+        }
         private static void ValidarRequerido(
             string valor, int longitudMaxima, string nombreParametro)
         {

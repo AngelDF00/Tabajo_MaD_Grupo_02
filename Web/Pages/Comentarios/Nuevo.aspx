@@ -1,37 +1,25 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Nuevo.aspx.cs" Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios.Nuevo" %>
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <meta charset="utf-8" />
-    <title>Crear comentario</title>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <main>
-            <h2>Crear comentario</h2>
-        </main>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Nuevo.aspx.cs" Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios.Nuevo" MasterPageFile="~/Site.Master" Title="<%$ Resources:TextosWeb, ComentarioCrearTituloPagina %>" %>
 
-        <asp:Label ID="lblComent" runat="server" for="txtComent" Text="<%$ Resources:TextosWeb, Comentario %>"></asp:Label><br />
-        <asp:TextBox ID="txtComent" runat="server" height="150px" Width="300px" TextMode="MultiLine" /><br />
+<asp:Content ID="ContenidoPagina" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <main>
+        <p>
+            <asp:HyperLink ID="lnkVolverComentarios" runat="server" Visible="false"
+                Text="<%$ Resources:TextosWeb, VolverAComentarios %>" />
+        </p>
+        <h2><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, ComentarioCrear %>" /></h2>
+    </main>
 
-        <asp:Label ID="lblEtiquetas" runat="server" for="txtEtiquetas" Text="<%$ Resources:TextosWeb, Etiquetas %>"></asp:Label><br />
-        <asp:TextBox ID="txtEtiquetas" runat="server" height="50px" Width="300px" TextMode="MultiLine" /><br />
+    <asp:Label ID="lblComent" runat="server" AssociatedControlID="txtComent" Text="<%$ Resources:TextosWeb, Comentario %>"></asp:Label><br />
+    <asp:TextBox ID="txtComent" runat="server" height="150px" Width="300px" TextMode="MultiLine" /><br />
 
-        <asp:Button ID="btnCreate" runat="server" Text="<%$ Resources:TextosWeb, Comentar %>" OnClick="btnCreate_click" />
+    <asp:Label ID="lblEtiquetas" runat="server" AssociatedControlID="txtEtiquetas" Text="<%$ Resources:TextosWeb, Etiquetas %>"></asp:Label><br />
+    <asp:TextBox ID="txtEtiquetas" runat="server" height="50px" Width="300px" TextMode="MultiLine" /><br />
 
-        <br /><br />
+    <asp:Button ID="btnCreate" runat="server" Text="<%$ Resources:TextosWeb, Comentar %>" OnClick="btnCreate_click" />
 
-        <span style="color: Green;">
-            <asp:Literal ID="litCreado" runat="server"></asp:Literal>
-        </span>
+    <br /><br />
 
-    </form>
-</body>
-</html>
-
-
-
-
-
-
-
+    <span style="color: red;" role="alert">
+        <asp:Literal ID="litError" runat="server" Mode="Encode" />
+    </span>
+</asp:Content>

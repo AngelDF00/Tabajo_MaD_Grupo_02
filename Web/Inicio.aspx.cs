@@ -16,7 +16,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web
 
         protected void Button1_Click(object sender, EventArgs e)
         {
-            lblPresentacion.Text = "Aquí podrás consultar productos, comentarios y valoraciones.";
+            lblPresentacion.Text = (string)GetGlobalResourceObject("TextosWeb", "InicioPresentacion");
         }
     }
 }

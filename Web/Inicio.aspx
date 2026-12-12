@@ -1,6 +1,6 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Inicio.aspx.cs"
     Inherits="Es.Udc.DotNet.PracticaMAD.Web.WebForm1"
-    MasterPageFile="~/Site.Master" Title="Inicio | MaD Marketplace" %>
+    MasterPageFile="~/Site.Master" Title="<%$ Resources:TextosWeb, InicioTituloPagina %>" %>
 
 <asp:Content ID="ContenidoInicio" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <main>
@@ -9,7 +9,7 @@
         <br />
 
         <asp:Button ID="btnPresentacion" runat="server"
-            OnClick="Button1_Click" Text="Conocer la aplicación" />
+            OnClick="Button1_Click" Text="<%$ Resources:TextosWeb, InicioConocerAplicacion %>" />
 
         <br />
 
