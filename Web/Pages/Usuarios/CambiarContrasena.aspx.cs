@@ -16,6 +16,24 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
         {
             Title = (string)GetGlobalResourceObject("TextosWeb", "CambiarContrasenaTituloPagina");
 
+            if (!IsPostBack && long.TryParse(User.Identity.Name, out long usuarioId))
+            {
+                try
+                {
+                    if (!UsuarioService.ObtenerPerfil(usuarioId).TieneContrasenaLocal)
+                    {
+                        Response.Redirect(ResolveUrl("~/Pages/Usuarios/MiPerfil.aspx"));
+                        return;
+                    }
+                }
+                catch (InstanceNotFoundException)
+                {
+                    FormsAuthentication.SignOut();
+                    Response.Redirect(ResolveUrl("~/Pages/Usuarios/Acceso.aspx"));
+                    return;
+                }
+            }
+
             string textoMostrar = (string)GetGlobalResourceObject("TextosWeb", "VerContrasena");
             string textoOcultar = (string)GetGlobalResourceObject("TextosWeb", "OcultarContrasena");
 

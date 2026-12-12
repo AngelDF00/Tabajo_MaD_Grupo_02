@@ -46,6 +46,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
                     Assert.IsNotNull(guardado);
                     Assert.IsTrue(usuarioId > 0);
                     Assert.AreEqual(login, guardado.Login);
+                    Assert.IsTrue(servicio.ObtenerPerfil(usuarioId).TieneContrasenaLocal);
                     Assert.AreEqual(datos.Nombre, guardado.Nombre);
                     Assert.AreEqual(datos.Correo, guardado.Correo);
                     Assert.AreNotEqual(contrasena, guardado.HashContrasena);
@@ -65,6 +66,49 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
                     }
 
                     Assert.IsTrue(duplicadoDetectado);
+                    transaccion.Rollback();
+                }
+            }
+            finally
+            {
+                TestManager.ClearNInjectKernel(kernel);
+            }
+        }
+
+        [TestMethod]
+        public void RegistrarUsuarioGoogleGuardaIdentidadYPermiteEncontrarElPerfil()
+        {
+            IKernel kernel = TestManager.ConfigureNInjectKernel();
+
+            try
+            {
+                DbContext contexto = kernel.Get<DbContext>();
+                IUsuarioService servicio = kernel.Get<IUsuarioService>();
+                string sufijo = Guid.NewGuid().ToString("N").Substring(0, 12);
+                string googleSubject = "google-sub-" + sufijo;
+                string login = "google_" + sufijo;
+                DatosPerfilUsuario datos = new DatosPerfilUsuario
+                {
+                    Nombre = "Prueba",
+                    Apellidos = "Google",
+                    Correo = login + "@example.invalid"
+                };
+
+                using (DbContextTransaction transaccion = contexto.Database.BeginTransaction())
+                {
+                    Assert.IsNull(servicio.EncontrarUsuarioPorGoogle(googleSubject));
+
+                    long usuarioId = servicio.RegistrarUsuarioGoogle(googleSubject, login, datos);
+
+                    Usuario guardado = contexto.Set<Usuario>().AsNoTracking()
+                        .Single(u => u.UsuarioId == usuarioId);
+                    Assert.AreEqual(googleSubject, guardado.GoogleSubject);
+                    Assert.AreEqual(datos.Correo, guardado.Correo);
+                    Assert.IsNull(guardado.HashContrasena);
+                    Assert.AreEqual((long?)usuarioId, servicio.EncontrarUsuarioPorGoogle(googleSubject));
+                    Assert.IsFalse(servicio.ObtenerPerfil(usuarioId).TieneContrasenaLocal);
+                    Assert.IsNull(servicio.Autenticar(login, "Clave123!"));
+
                     transaccion.Rollback();
                 }
             }

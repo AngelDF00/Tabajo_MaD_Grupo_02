@@ -1,61 +1,36 @@
+# MaD Marketplace · Grupo 02
 
-# Plantilla 
+Aplicación ASP.NET Web Forms para consultar un catálogo, comentar productos y valorar vendedores. La solución `MAD-Template.sln` contiene `Web`, `Model` y `Test`.
 
-Esta es la solución base y plantilla inicial para la realización de la práctica de la asignatura. El repositorio contiene una estructura preconfigurada con los proyectos necesarios y las referencias extenas configuradas para que puedas centrarte en la implementación de la lógica de negocio y las pruebas.
+## Puesta en marcha
 
-Se trata de una plantilla de uso OPCIONAL para facilitar los primeros pasos, pero es perfectamente válido (incluso recomendable) comenzar el desarrollo desde cero.
+1. Abre la solución en Visual Studio con la carga de trabajo **Desarrollo de ASP.NET y web**, IIS Express y el paquete de destino de .NET Framework 4.8. Restaura los paquetes NuGet.
+2. Inicia `localhost\SQLEXPRESS`. Desde la raíz del repositorio, ejecuta en este orden.
 
----
+   ```powershell
+   sqlcmd -S "localhost\SQLEXPRESS" -E -C -b -i Model\SQL\SqlServerCreateDatabase.sql
+   sqlcmd -S "localhost\SQLEXPRESS" -E -C -b -d MAD -i Model\SQL\SqlServerCreateTables.sql
+   sqlcmd -S "localhost\SQLEXPRESS" -E -C -b -d MAD -f i:65001 -i Model\SQL\SqlServerInsertDemoData.sql
+   sqlcmd -S "localhost\SQLEXPRESS" -E -C -b -i Test\Scripts\SqlServerCreateTables.Test.sql
+   ```
 
-## 📂 Estructura de la Solución
+   La web usa `MAD` y las pruebas usan `PracticaMAD_Grupo02_Test`. En bases existentes, vuelve a ejecutar los scripts de tablas para aplicar los cambios del esquema, incluida `GoogleSubject`. La [guía de SQL](Model/SQL/README.md) explica también el modo SQLCMD en SSMS y la codificación de los datos de demostración.
+3. Compila en `Debug` o `Release`. Selecciona `Web` como proyecto de inicio, ejecuta con IIS Express y abre `/Inicio.aspx` en el puerto asignado por Visual Studio.
+4. Abre **Prueba → Ejecutar todas las pruebas** en Visual Studio. Ejecuta el script de pruebas desde la raíz para que su directiva `:r` encuentre el esquema.
 
-La solución de Visual Studio (`.sln`) está compuesta por tres proyectos principales:
+La cuenta local de demostración `demo_angel` usa la contraseña pública de desarrollo `Demo1234!`.
 
-1. **`Model` (Capa Modelo):**
+## Registro y acceso con Google
 
-* Contiene las entidades del dominio, la lógica de negocio y los servicios necesarios.
-* Configurada como proyecto de librería para que genere una .dll que pueda ser llamada desde el proyecto Web. En los pasos inciales puede configurarse como proyecto de consola para que genere un .exe con el que sea más sencillo visualizar por pantalla el estado de ejecución (si no se usa el proyecto de test)
-* **Estado actual:** La base de datos y el modelo de entidades generado desde SQL Server están preparados. Faltan los DAO y los servicios de los casos de uso.
+1. En [Clientes de Google Auth Platform](https://console.cloud.google.com/auth/clients), crea un cliente de tipo **Aplicación web**. Si la consola limita el acceso a un público de prueba, comprueba los usuarios autorizados en la configuración del proyecto.
+2. En **Orígenes autorizados de JavaScript**, añade `http://localhost` y el origen exacto de IIS Express, por ejemplo, `http://localhost:8082`. Usa el esquema y el puerto reales. La ventana de Google devuelve el resultado a JavaScript.
+3. En `Web/web.config`, pon el ID público en el valor de `GoogleClientId`, dentro de `appSettings`. El flujo usa un token de identidad y funciona sin configurar un secreto de cliente. Con el valor vacío, los botones de Google quedan ocultos y se conserva el acceso local.
+4. En **Registrarse**, verifica la cuenta Google y elige un seudónimo disponible. Al terminar, vuelve a **Acceso** con una confirmación. Allí puedes entrar con la cuenta de Google vinculada.
 
+Consulta la [configuración de Google Identity Services](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) y la [sección de cuentas e integración de la memoria](Diagrams/Memoria-Angel.md).
 
-2. **`Test` (Proyecto de pruebas unitarias):**
-* Destinado a albergar las pruebas unitarias para verificar el correcto funcionamiento del proyecto `Model`.
-* **Estado actual:** Incluye una prueba de integración que consulta las seis entidades en una base de pruebas separada. Faltan las pruebas de cada caso de uso.
+## Comprobaciones antes de la entrega
 
-
-3. **`Web` (Aplicación Web / API):**
-* Interfaz de usuario o punto de entrada de la aplicación que consume los servicios del proyecto `Model`.
-* **Estado actual:** Conserva código de la plantilla MiniPortal y todavía no está adaptado a la práctica. Se ha excluido de la compilación de la solución durante la primera iteración, que exige `Model` y `Test`.
-
-
-
----
-
-## ⚙️ Requisitos Previos
-
-* **Visual Studio** versiones 2019, 2022 o 20126 recomendadas.
-* **.NET SDK** correspondiente a la versión utilizada en la solución (lo actualizará automáticamente VStudio al iniciarse).
-
----
-
-
-## ⚙️ Integración GIT
-
-* Puedes gestionar todo el control de versiones (crear ramas, realizar commits, pushes o fusiones) desde consola de comandos o utilizando las herramientas integradas de Git en Visual Studio
-
-* Ventana de Git Changes: Menú View > Git Changes para ver los archivos modificados, gestionar commits y sincronizar cambios con repositorio remoto.
-
-* Gestión de ramas: Menú Git > Manage Branches 
-
-* Extensiones compatibles: también se pueden instalar extensiones para la gestión de git (e.g. GitHub Extension for Visual Studio)
-
----
-
-
-## 📝 Instrucciones para la Entrega
-
-* Implementa los requisitos detallados en el enunciado de la práctica dentro de los proyectos correspondientes.
-* Asegúrate de que todas las pruebas unitarias pasen satisfactoriamente antes de realizar la entrega final.
-* Realiza commits frecuentes y descriptivos en tu repositorio.
-* Para la primera corrección se creará un tag iteracion-1 que incluirá el código a revisar en la defensa.
-* Para la segunda corrección se creará un tag iteracion-2 que incluirá el código a revisar en la defensa. Incluir en el repositorio la memoria de la práctica.
+- Como visitante, abre la búsqueda, un producto, los comentarios, las valoraciones del vendedor y los comentarios de una etiqueta. Prueba que las acciones privadas pasan por Acceso y recuperan el destino.
+- Prueba con contraseña y con Google. Comprueba también un alta nueva, el retorno a Acceso con aviso verde, la cancelación en el selector de Google y una cuenta Google sin alta previa.
+- Verifica la interfaz en español e inglés y ejecuta la solución y sus pruebas desde un clon limpio.

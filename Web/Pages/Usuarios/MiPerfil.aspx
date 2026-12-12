@@ -30,8 +30,8 @@
         <p>
             <a href="EditarPerfil.aspx"><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, EditarPerfil %>" /></a>
         </p>
-        <p>
-            <asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="~/Pages/Usuarios/CambiarContrasena.aspx" Text="<%$ Resources:TextosWeb, CambiarContrasena %>" />
+        <p id="enlaceCambiarContrasena" runat="server" visible="false">
+            <asp:HyperLink runat="server" NavigateUrl="~/Pages/Usuarios/CambiarContrasena.aspx" Text="<%$ Resources:TextosWeb, CambiarContrasena %>" />
         </p>
         <p>
             <asp:Button ID="btnCerrarSesion" runat="server" Text="<%$ Resources:TextosWeb, CerrarSesion %>" OnClick="btnCerrarSesion_Click" Height="45px" Width="280px" />

@@ -120,6 +120,7 @@
     <Content Include="Pages\Comentarios\ComentariosProducto.aspx" />
     <Content Include="NubeEtiquetas\NubeEtiquetas.ascx" />
     <Content Include="Pages\Comentarios\PorEtiqueta.aspx" />
+    <Content Include="Pages\Errors\InternalError.aspx" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
