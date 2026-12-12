@@ -15,6 +15,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
         /// <exception cref="System.UnauthorizedAccessException">Se produce cuando el usuario no es el autor del comentario.</exception>
         void UpdateComentario(long userId, string nuevoTexto, long comentarioId, List<string> nombresEtiquetas = null);
 
-        Block<Comentario> FindComentariosByProducto(long productoId, int page, int count);
+        Block<ComentarioDto> FindComentariosByProducto(long productoId, int page, int count);
     }
 }

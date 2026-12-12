@@ -291,4 +291,7 @@
   <data name="Vendedor" xml:space="preserve">
     <value>Vendedor</value>
   </data>
+  <data name="Comentarios" xml:space="preserve">
+    <value>Comentarios</value>
+  </data>
 </root>

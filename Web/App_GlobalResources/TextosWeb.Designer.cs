@@ -259,6 +259,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Comentarios.
+        /// </summary>
+        internal static string Comentarios {
+            get {
+                return ResourceManager.GetString("Comentarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Confirmar contraseña.
         /// </summary>
         internal static string ConfirmarContrasena {

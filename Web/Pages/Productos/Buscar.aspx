@@ -104,7 +104,7 @@
                                 runat="server"
                                 Text="Ver comentarios"
                                 CausesValidation="false"
-                                PostBackUrl='<%# "~/ComentariosProducto.aspx?productoId=" + Eval("ProductoId") %>' />
+                                PostBackUrl='<%# "~/Pages/Comentarios/ComentariosProducto.aspx?productoId=" + Eval("ProductoId") %>' />
                         </ItemTemplate>
                     </asp:TemplateField>
                 </Columns>

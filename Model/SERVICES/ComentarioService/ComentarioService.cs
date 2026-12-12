@@ -86,7 +86,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
             comentarioDao.Update(comentario);
         }
 
-        public Block<Comentario> FindComentariosByProducto(long productoId, int page, int count)
+        public Block<ComentarioDto> FindComentariosByProducto(long productoId, int page, int count)
         {
             int startIndex = (page - 1) * count;
             List<Comentario> items = comentarioDao.FindByProductoIdOrderByFechaCreacionDesc(productoId, startIndex, count + 1);
@@ -96,7 +96,18 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
                 items.RemoveAt(count);
             }
 
-            return new Block<Comentario>(existMoreItems, items);
+            List<ComentarioDto> itemsDto = new List<ComentarioDto>();
+            foreach (var item in items)
+            {
+                itemsDto.Add(new ComentarioDto
+                {
+                    Usuario = item.Usuario.Login,
+                    FechaCreacion = item.FechaCreacion,
+                    Texto = item.Texto
+                });
+            }
+
+            return new Block<ComentarioDto>(existMoreItems, itemsDto);
         }
 
         private void SincronizarEtiquetasComentario(Comentario comentario, List<string> nombresEtiquetas)

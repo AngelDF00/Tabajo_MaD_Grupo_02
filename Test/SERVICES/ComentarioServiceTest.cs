@@ -213,19 +213,19 @@ namespace Es.Udc.DotNet.PracticaMAD.Test.SERVICES
                     contexto.Set<Comentario>().Add(comentarioReciente);
                     contexto.SaveChanges();
 
-                    Block<Comentario> primeraPagina =
+                    Block<ComentarioDto> primeraPagina =
                         comentarioService.FindComentariosByProducto(
                             producto.ProductoId,
                             1,
                             1);
 
-                    Block<Comentario> segundaPagina =
+                    Block<ComentarioDto> segundaPagina =
                         comentarioService.FindComentariosByProducto(
                             producto.ProductoId,
                             2,
                             1);
 
-                    Block<Comentario> terceraPagina =
+                    Block<ComentarioDto> terceraPagina =
                         comentarioService.FindComentariosByProducto(
                             producto.ProductoId,
                             3,
@@ -235,12 +235,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Test.SERVICES
                     Assert.AreEqual(1, segundaPagina.items.Count);
 
                     Assert.AreEqual(
-                        comentarioReciente.ComentarioId,
-                        primeraPagina.items[0].ComentarioId);
+                        comentarioReciente.Texto,
+                        primeraPagina.items[0].Texto);
 
                     Assert.AreEqual(
-                        comentarioAntiguo.ComentarioId,
-                        segundaPagina.items[0].ComentarioId);
+                        comentarioAntiguo.Texto,
+                        segundaPagina.items[0].Texto);
 
                     Assert.IsFalse(segundaPagina.existMoreItems);
 

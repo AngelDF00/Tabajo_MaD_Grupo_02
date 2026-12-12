@@ -8,14 +8,16 @@
     <title></title>
 </head>
 <body>
-    
     <form id="form1" runat="server">
-        <main>
-            <h2>Comentarios</h2>
+       <main>
+            <h2>Comentarios producto</h2>
         </main>
 
-        <asp:GridView ID="grvComentarios" runat="server"></asp:GridView>
-
+        <div>
+            <asp:GridView ID="grvComentarios" runat="server">
+            </asp:GridView>
+            <asp:Label ID="lblEstado" runat="server"></asp:Label>
+        </div>
     </form>
 </body>
 </html>
