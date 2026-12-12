@@ -9,5 +9,6 @@
         public string Correo { get; set; }
         public string Idioma { get; set; }
         public string Pais { get; set; }
+        public bool TieneContrasenaLocal { get; set; }
     }
 }

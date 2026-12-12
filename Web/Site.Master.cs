@@ -21,6 +21,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Web
             return Request.Url.AbsolutePath + "?" + parametros;
         }
 
+        internal static string ConservarDestino(string pagina, string destino)
+        {
+            return string.IsNullOrEmpty(destino)
+                ? pagina
+                : pagina + "?ReturnUrl=" + HttpUtility.UrlEncode(destino);
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (ucNubeEtiquetas != null && EtiquetaService != null && ucNubeEtiquetas.EtiquetaService == null)
@@ -33,10 +40,14 @@ namespace Es.Udc.DotNet.PracticaMAD.Web
         protected void OcultarEnlacePaginaActual(object sender, EventArgs e)
         {
             HyperLink enlace = (HyperLink)sender;
-            enlace.Visible = !string.Equals(
-                Request.AppRelativeCurrentExecutionFilePath,
-                enlace.NavigateUrl,
-                StringComparison.OrdinalIgnoreCase);
+            string rutaActual = Request.AppRelativeCurrentExecutionFilePath;
+            enlace.Visible = !string.Equals(rutaActual, enlace.NavigateUrl, StringComparison.OrdinalIgnoreCase);
+
+            if (enlace.ID == "lnkMenuAcceso" &&
+                string.Equals(rutaActual, "~/Pages/Usuarios/Registro.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                enlace.NavigateUrl = ConservarDestino(enlace.NavigateUrl, Request.QueryString["ReturnUrl"]);
+            }
         }
     }
 }

@@ -137,7 +137,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.UsuarioService
                 Apellidos = usuario.Apellidos,
                 Correo = usuario.Correo,
                 Idioma = usuario.Idioma,
-                Pais = usuario.Pais
+                Pais = usuario.Pais,
+                TieneContrasenaLocal = !string.IsNullOrEmpty(usuario.HashContrasena)
             };
         }
 

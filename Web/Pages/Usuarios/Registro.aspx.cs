@@ -9,6 +9,7 @@ using System.Web.Security;
 using System.Web.UI;
 using Google.Apis.Auth;
 using Newtonsoft.Json;
+using PaginaMaestra = Es.Udc.DotNet.PracticaMAD.Web.Site;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 {
@@ -40,6 +41,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            LinkAcceso.NavigateUrl = PaginaMaestra.ConservarDestino(ResolveUrl("~/Pages/Usuarios/Acceso.aspx"),
+                Request.QueryString["ReturnUrl"]);
             Title = (string)GetGlobalResourceObject("TextosWeb", "RegistroTituloPagina");
 
             string textoMostrar = (string)GetGlobalResourceObject("TextosWeb", "VerContrasena");
@@ -206,16 +209,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
         private void RedirigirTrasRegistro()
         {
             Session["RegistroCorrecto"] = true;
-            Response.Redirect(ResolveUrl("~/Pages/Usuarios/Acceso.aspx"), false);
+            Response.Redirect(LinkAcceso.NavigateUrl, false);
             Context.ApplicationInstance.CompleteRequest();
         }
 
         private void AbrirSesionGoogle(long usuarioId)
         {
             Session.Remove(ClaveAltaGoogle);
-            FormsAuthentication.SetAuthCookie(usuarioId.ToString(CultureInfo.InvariantCulture), false);
-            Response.Redirect(ResolveUrl("~/Inicio.aspx"), false);
-            Context.ApplicationInstance.CompleteRequest();
+            FormsAuthentication.RedirectFromLoginPage(
+                usuarioId.ToString(CultureInfo.InvariantCulture), false);
         }
     }
 }

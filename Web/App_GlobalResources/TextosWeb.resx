@@ -546,4 +546,10 @@
   <data name="RegistroGoogleDuplicado" xml:space="preserve">
     <value>El nombre de usuario, el correo o la cuenta de Google ya están en uso.</value>
   </data>
+  <data name="ErrorInternoTitulo" xml:space="preserve">
+    <value>Error interno</value>
+  </data>
+  <data name="ErrorInternoMensaje" xml:space="preserve">
+    <value>No se ha podido completar la solicitud. Inténtalo de nuevo más tarde.</value>
+  </data>
 </root>

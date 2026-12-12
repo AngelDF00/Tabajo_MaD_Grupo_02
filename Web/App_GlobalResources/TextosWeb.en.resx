@@ -433,4 +433,10 @@
   <data name="RegistroGoogleDuplicado" xml:space="preserve">
     <value>The username, email address, or Google account is already in use.</value>
   </data>
+  <data name="ErrorInternoTitulo" xml:space="preserve">
+    <value>Internal error</value>
+  </data>
+  <data name="ErrorInternoMensaje" xml:space="preserve">
+    <value>We could not complete your request. Please try again later.</value>
+  </data>
 </root>

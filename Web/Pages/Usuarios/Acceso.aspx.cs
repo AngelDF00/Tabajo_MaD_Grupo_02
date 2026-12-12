@@ -6,6 +6,7 @@ using System.Web.UI;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
 using Google.Apis.Auth;
 using Newtonsoft.Json;
+using PaginaMaestra = Es.Udc.DotNet.PracticaMAD.Web.Site;
 using Ninject;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
@@ -39,6 +40,9 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
             btnVerContrasena.Attributes["data-texto-ocultar"] = (string)GetGlobalResourceObject("TextosWeb", "OcultarContrasena");
             btnVerContrasena.Attributes["aria-label"] = btnVerContrasena.Attributes["data-texto-mostrar"];
             btnVerContrasena.ToolTip = btnVerContrasena.Attributes["data-texto-mostrar"];
+
+            HyperLink1.NavigateUrl = PaginaMaestra.ConservarDestino(ResolveUrl("~/Pages/Usuarios/Registro.aspx"),
+                Request.QueryString["ReturnUrl"]);
 
             if (!IsPostBack && Session["RegistroCorrecto"] != null)
             {

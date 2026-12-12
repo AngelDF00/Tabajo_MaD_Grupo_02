@@ -32,6 +32,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
             {
                 PerfilUsuario perfil = UsuarioService.ObtenerPerfil(usuarioId);
 
+                enlaceCambiarContrasena.Visible = perfil.TieneContrasenaLocal;
                 lblLogin.Text = Server.HtmlEncode(perfil.Login);
                 lblNombre.Text = Server.HtmlEncode(perfil.Nombre);
                 lblApellidos.Text = Server.HtmlEncode(perfil.Apellidos);
