@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Web;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
@@ -29,7 +29,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             long vendedorId;
             if (!long.TryParse(Request.QueryString["vendedorId"], out vendedorId) || vendedorId <= 0)
             {
-                MostrarError("No se ha especificado un vendedor válido.");
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "VendedorInvalido"));
                 return;
             }
 
@@ -61,7 +61,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 lblTotalValoraciones.Text = total.ToString();
                 lblMediaValoraciones.Text = media.HasValue
                     ? string.Format("{0:0.00} / 5", media.Value)
-                    : "Sin valor (sin votos todavía)";
+                    : (string)GetGlobalResourceObject("TextosWeb", "VendedorMediaSinVotos");
 
                 Block<Valoracion> bloqueValoraciones =
                     ValoracionService.ObtenerValoracionesVendedor(vendedorId, page, TamanoPagina);
@@ -80,11 +80,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             }
             catch (InstanceNotFoundException)
             {
-                MostrarError("El vendedor solicitado no existe.");
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "VendedorNoExiste"));
             }
             catch (Exception)
             {
-                MostrarError("Ha ocurrido un error al cargar el perfil del vendedor.");
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "VendedorErrorCarga"));
             }
         }
 

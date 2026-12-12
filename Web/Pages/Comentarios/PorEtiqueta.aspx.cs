@@ -24,8 +24,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
             string etiqueta = (Request.QueryString["etiqueta"] ?? string.Empty).Trim().ToLowerInvariant();
             if (string.IsNullOrWhiteSpace(etiqueta))
             {
-                litEtiqueta.Text = "(ninguna)";
-                MostrarMensaje("No se ha especificado ninguna etiqueta.");
+                litEtiqueta.Text = (string)GetGlobalResourceObject("TextosWeb", "EtiquetaNinguna");
+                MostrarMensaje((string)GetGlobalResourceObject("TextosWeb", "EtiquetaNoIndicada"));
                 return;
             }
 
@@ -33,7 +33,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
 
             if (EtiquetaService == null)
             {
-                MostrarMensaje("No se ha podido inicializar el servicio de etiquetas.");
+                MostrarMensaje((string)GetGlobalResourceObject("TextosWeb", "EtiquetaErrorServicio"));
                 return;
             }
 
@@ -49,7 +49,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
 
             if (resultado == null || resultado.items == null || resultado.items.Count == 0)
             {
-                MostrarMensaje("No hay comentarios asociados a esta etiqueta.");
+                MostrarMensaje((string)GetGlobalResourceObject("TextosWeb", "EtiquetaSinComentarios"));
                 return;
             }
 

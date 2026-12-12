@@ -132,18 +132,18 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
                                        ex is FormatException ||
                                        ex is JsonException)
             {
-                lblErrorReg.Text = "La respuesta de Google no es válida o ha caducado.";
+                lblErrorReg.Text = (string)GetGlobalResourceObject("TextosWeb", "RegistroGoogleTokenInvalido");
                 return;
             }
             catch (System.Net.Http.HttpRequestException)
             {
-                lblErrorReg.Text = "No se pudo verificar la cuenta con Google. Inténtalo de nuevo.";
+                lblErrorReg.Text = (string)GetGlobalResourceObject("TextosWeb", "AccesoGoogleInvalido");
                 return;
             }
 
             if (identidad == null)
             {
-                lblErrorReg.Text = "No se pudo verificar la cuenta de Google.";
+                lblErrorReg.Text = (string)GetGlobalResourceObject("TextosWeb", "RegistroGoogleNoVerificado");
                 return;
             }
 
@@ -172,7 +172,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
                 Session.Remove(ClaveAltaGoogle);
                 txtCorreoReg.ReadOnly = false;
                 txtCorreoReg.Text = string.Empty;
-                lblErrorReg.Text = "La verificación ha caducado. Vuelve a elegir tu cuenta de Google.";
+                lblErrorReg.Text = (string)GetGlobalResourceObject("TextosWeb", "RegistroGoogleCaducado");
                 return;
             }
 
@@ -190,7 +190,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Usuarios
             }
             catch (DuplicateInstanceException)
             {
-                lblErrorReg.Text = "El nombre de usuario, el correo o la cuenta de Google ya están en uso.";
+                lblErrorReg.Text = (string)GetGlobalResourceObject("TextosWeb", "RegistroGoogleDuplicado");
                 return;
             }
             catch (ArgumentException)

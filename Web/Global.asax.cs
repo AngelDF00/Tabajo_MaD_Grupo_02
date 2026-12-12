@@ -1,5 +1,7 @@
 using System;
 using System.Data.Entity;
+using System.Globalization;
+using System.Threading;
 using System.Web;
 using System.Web.UI;
 using Es.Udc.DotNet.PracticaMAD.Model.DAO;
@@ -20,6 +22,29 @@ namespace Es.Udc.DotNet.PracticaMAD.Web
     {
         private static readonly object ClaveContexto = new object();
         private static IKernel kernel;
+
+        protected void Application_BeginRequest(object sender, EventArgs e)
+        {
+            const string nombreCookie = "MaD.Idioma";
+            string idiomaElegido = Request.HttpMethod == "GET" ? Request.QueryString["idioma"] : null;
+            bool esEleccionValida = idiomaElegido == "es" || idiomaElegido == "en";
+            string idioma = esEleccionValida ? idiomaElegido : Request.Cookies[nombreCookie]?.Value;
+            CultureInfo cultura = CultureInfo.GetCultureInfo(idioma == "en" ? "en-US" : "es-ES");
+            Thread.CurrentThread.CurrentCulture = cultura;
+            Thread.CurrentThread.CurrentUICulture = cultura;
+
+            if (esEleccionValida)
+            {
+                Response.Cookies.Set(new HttpCookie(nombreCookie, idiomaElegido)
+                {
+                    Path = Request.ApplicationPath,
+                    HttpOnly = true,
+                    Secure = Request.IsSecureConnection,
+                    SameSite = SameSiteMode.Lax,
+                    Expires = DateTime.UtcNow.AddYears(1)
+                });
+            }
+        }
 
         protected void Application_Start(object sender, EventArgs e)
         {

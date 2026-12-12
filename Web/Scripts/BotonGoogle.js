@@ -16,6 +16,6 @@
         theme: "outline",
         size: "large",
         text: contenedor.dataset.googleButton,
-        locale: "es"
+        locale: document.documentElement.lang
     });
 })();

@@ -3,7 +3,7 @@
 
 <!DOCTYPE html>
 
-<html>
+<html lang="<%= IdiomaActual %>">
 <head runat="server">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title></title>
@@ -13,7 +13,7 @@
 <body>
     <form id="form1" runat="server">
         <div>
-            <nav aria-label="Navegación principal" style="margin-bottom: 24px;">
+            <nav aria-label="<%= Server.HtmlEncode((string)GetGlobalResourceObject("TextosWeb", "NavegacionPrincipal")) %>" style="margin-bottom: 24px;">
                 <asp:HyperLink ID="lnkMenuInicio" runat="server"
                     NavigateUrl="~/Inicio.aspx" Text="<%$ Resources:TextosWeb, MenuInicio %>" />
 
@@ -38,6 +38,14 @@
                             NavigateUrl="~/Pages/Usuarios/MiPerfil.aspx" Text="<%$ Resources:TextosWeb, MenuMiPerfil %>" />
                     </LoggedInTemplate>
                 </asp:LoginView>
+                &nbsp;&nbsp;&nbsp;
+                <span role="group" aria-label="<%= Server.HtmlEncode((string)GetGlobalResourceObject("TextosWeb", "Idioma")) %>">
+                    <a href="<%= Server.HtmlEncode(UrlIdioma("es")) %>" lang="es" hreflang="es"
+                        aria-current="<%= IdiomaActual == "es" ? "true" : "false" %>">Español</a>
+                    <span aria-hidden="true"> / </span>
+                    <a href="<%= Server.HtmlEncode(UrlIdioma("en")) %>" lang="en" hreflang="en"
+                        aria-current="<%= IdiomaActual == "en" ? "true" : "false" %>">English</a>
+                </span>
             </nav>
 
             <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">

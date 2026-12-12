@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AccesoCredencialesInvalidas" xml:space="preserve">
+    <value>The username or password is incorrect.</value>
+  </data>
+  <data name="MenuAcceder" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="MenuInicio" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="MenuMiPerfil" xml:space="preserve">
+    <value>My profile</value>
+  </data>
+  <data name="AccesoTituloPagina" xml:space="preserve">
+    <value>Sign in | MaD Marketplace</value>
+  </data>
+  <data name="AccesoEncabezado" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Usuario" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Contrasena" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="AccesoRecuerdame" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="AccesoPreguntaRegistro" xml:space="preserve">
+    <value>New to MaD?</value>
+  </data>
+  <data name="Registrarse" xml:space="preserve">
+    <value>Sign up</value>
+  </data>
+  <data name="AccesoCamposObligatorios" xml:space="preserve">
+    <value>Enter your username and password.</value>
+  </data>
+  <data name="AccesoRegistroCorrecto" xml:space="preserve">
+    <value>Registration complete. You can now sign in.</value>
+  </data>
+  <data name="AccesoGoogleInvalido" xml:space="preserve">
+    <value>Could not verify your Google account. Please try again.</value>
+  </data>
+  <data name="AccesoGoogleSinCuenta" xml:space="preserve">
+    <value>This Google account is not registered with MaD yet. Select Sign up to create an account.</value>
+  </data>
+  <data name="VerContrasena" xml:space="preserve">
+    <value>Show password</value>
+  </data>
+  <data name="OcultarContrasena" xml:space="preserve">
+    <value>Hide password</value>
+  </data>
+  <data name="RegistroTituloPagina" xml:space="preserve">
+    <value>Sign up | MaD Marketplace</value>
+  </data>
+  <data name="RegistroEncabezado" xml:space="preserve">
+    <value>Sign up</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Apellidos" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Correo" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="CorreoElectronico" xml:space="preserve">
+    <value>Email address</value>
+  </data>
+  <data name="NombreUsuario" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="ConfirmarContrasena" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="RegistroPreguntaAcceso" xml:space="preserve">
+    <value>Already registered?</value>
+  </data>
+  <data name="RegistroEnlaceAcceso" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="RegistroCamposObligatorios" xml:space="preserve">
+    <value>Complete all required fields.</value>
+  </data>
+  <data name="RegistroContrasenasDistintas" xml:space="preserve">
+    <value>The passwords do not match.</value>
+  </data>
+  <data name="RegistroUsuarioDuplicado" xml:space="preserve">
+    <value>That username is already taken.</value>
+  </data>
+  <data name="DatosInvalidos" xml:space="preserve">
+    <value>Check the information you entered and its length.</value>
+  </data>
+  <data name="PerfilTituloPagina" xml:space="preserve">
+    <value>My profile | MaD Marketplace</value>
+  </data>
+  <data name="Idioma" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Pais" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="EditarPerfil" xml:space="preserve">
+    <value>Edit profile</value>
+  </data>
+  <data name="CambiarContrasena" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="CerrarSesion" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="PerfilNoIndicado" xml:space="preserve">
+    <value>Not specified</value>
+  </data>
+  <data name="EditarPerfilTituloPagina" xml:space="preserve">
+    <value>Edit profile | MaD Marketplace</value>
+  </data>
+  <data name="Guardar" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="EditarPerfilSinCambios" xml:space="preserve">
+    <value>Enter at least one field to update.</value>
+  </data>
+  <data name="EditarPerfilCorrecto" xml:space="preserve">
+    <value>Your profile has been updated.</value>
+  </data>
+  <data name="CambiarContrasenaTituloPagina" xml:space="preserve">
+    <value>Change password | MaD Marketplace</value>
+  </data>
+  <data name="ContrasenaActual" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="ContrasenaNueva" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="CambioCamposObligatorios" xml:space="preserve">
+    <value>Complete all three fields.</value>
+  </data>
+  <data name="CambioContrasenasDistintas" xml:space="preserve">
+    <value>The new passwords do not match.</value>
+  </data>
+  <data name="CambioContrasenaRepetida" xml:space="preserve">
+    <value>The new password must be different from the current password.</value>
+  </data>
+  <data name="CambioContrasenaLarga" xml:space="preserve">
+    <value>The new password can contain up to 30 characters.</value>
+  </data>
+  <data name="CambioContrasenaActualIncorrecta" xml:space="preserve">
+    <value>The current password is incorrect.</value>
+  </data>
+  <data name="CambioContrasenaCorrecto" xml:space="preserve">
+    <value>Your password has been changed.</value>
+  </data>
+  <data name="MenuBuscarProductos" xml:space="preserve">
+    <value>Search products</value>
+  </data>
+  <data name="BuscarSinResultados" xml:space="preserve">
+    <value>No products match your search.</value>
+  </data>
+  <data name="Comentario" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="Etiquetas" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Comentar" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="ComentarioCreado" xml:space="preserve">
+    <value>Your comment has been posted.</value>
+  </data>
+  <data name="ComentarioTextoObligatorio" xml:space="preserve">
+    <value>Write a comment before posting it.</value>
+  </data>
+  <data name="VolverAlProducto" xml:space="preserve">
+    <value>← Back to product</value>
+  </data>
+  <data name="VolverAComentarios" xml:space="preserve">
+    <value>← Back to comments</value>
+  </data>
+  <data name="ComentarioAnadir" xml:space="preserve">
+    <value>Add comment</value>
+  </data>
+  <data name="Categoria" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="FechaAlta" xml:space="preserve">
+    <value>Date added</value>
+  </data>
+  <data name="Vendedor" xml:space="preserve">
+    <value>Seller</value>
+  </data>
+  <data name="NavegacionPrincipal" xml:space="preserve">
+    <value>Main navigation</value>
+  </data>
+  <data name="InicioTituloPagina" xml:space="preserve">
+    <value>Home | MaD Marketplace</value>
+  </data>
+  <data name="InicioConocerAplicacion" xml:space="preserve">
+    <value>About this site</value>
+  </data>
+  <data name="InicioPresentacion" xml:space="preserve">
+    <value>Browse products, comments and ratings here.</value>
+  </data>
+  <data name="BuscarTituloPagina" xml:space="preserve">
+    <value>Search products | MaD Marketplace</value>
+  </data>
+  <data name="BuscarPagina" xml:space="preserve">
+    <value>Page: {0}</value>
+  </data>
+  <data name="BuscarAnterior" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+  <data name="BuscarSiguiente" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+  <data name="ProductoTituloPagina" xml:space="preserve">
+    <value>Product details | MaD Marketplace</value>
+  </data>
+  <data name="ProductoInvalido" xml:space="preserve">
+    <value>Please specify a valid product.</value>
+  </data>
+  <data name="ProductoNoExiste" xml:space="preserve">
+    <value>The requested product does not exist.</value>
+  </data>
+  <data name="ProductoErrorCarga" xml:space="preserve">
+    <value>Could not load the product details.</value>
+  </data>
+  <data name="ProductoSinCategoria" xml:space="preserve">
+    <value>Uncategorized</value>
+  </data>
+  <data name="ProductoVendedorAlternativo" xml:space="preserve">
+    <value>Seller #{0}</value>
+  </data>
+  <data name="ProductoVolverBuscar" xml:space="preserve">
+    <value>Back to search</value>
+  </data>
+  <data name="ProductoVerAnadirComentarios" xml:space="preserve">
+    <value>View and add product comments</value>
+  </data>
+  <data name="ComentariosTituloPagina" xml:space="preserve">
+    <value>Comments | MaD Marketplace</value>
+  </data>
+  <data name="Comentarios" xml:space="preserve">
+    <value>Comments</value>
+  </data>
+  <data name="VerComentarios" xml:space="preserve">
+    <value>View comments</value>
+  </data>
+  <data name="Fecha" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="ComentariosSinResultados" xml:space="preserve">
+    <value>This product has no comments.</value>
+  </data>
+  <data name="ComentarioCrear" xml:space="preserve">
+    <value>Write a comment</value>
+  </data>
+  <data name="ComentarioCrearTituloPagina" xml:space="preserve">
+    <value>Write a comment | MaD Marketplace</value>
+  </data>
+  <data name="ComentarioEditar" xml:space="preserve">
+    <value>Edit comment</value>
+  </data>
+  <data name="ComentarioEditarTituloPagina" xml:space="preserve">
+    <value>Edit comment | MaD Marketplace</value>
+  </data>
+  <data name="ComentarioReportar" xml:space="preserve">
+    <value>Report comment</value>
+  </data>
+  <data name="ComentarioReportarTituloPagina" xml:space="preserve">
+    <value>Report comment | MaD Marketplace</value>
+  </data>
+  <data name="EtiquetaTituloPagina" xml:space="preserve">
+    <value>Comments by tag | MaD Marketplace</value>
+  </data>
+  <data name="EtiquetaEncabezado" xml:space="preserve">
+    <value>Comments tagged</value>
+  </data>
+  <data name="EtiquetaNinguna" xml:space="preserve">
+    <value>(none)</value>
+  </data>
+  <data name="EtiquetaNoIndicada" xml:space="preserve">
+    <value>No tag was specified.</value>
+  </data>
+  <data name="EtiquetaErrorServicio" xml:space="preserve">
+    <value>Could not start the tag service.</value>
+  </data>
+  <data name="EtiquetaSinComentarios" xml:space="preserve">
+    <value>There are no comments with this tag.</value>
+  </data>
+  <data name="Anterior" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Siguiente" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="NubeEtiquetas" xml:space="preserve">
+    <value>Tag cloud</value>
+  </data>
+  <data name="NubeSinEtiquetas" xml:space="preserve">
+    <value>There are no tags yet.</value>
+  </data>
+  <data name="NubeEtiquetaUnComentario" xml:space="preserve">
+    <value>{0} comment tagged “{1}”</value>
+  </data>
+  <data name="NubeEtiquetaVariosComentarios" xml:space="preserve">
+    <value>{0} comments tagged “{1}”</value>
+  </data>
+  <data name="VendedorPerfilTituloPagina" xml:space="preserve">
+    <value>Seller profile | MaD Marketplace</value>
+  </data>
+  <data name="VendedorPerfilDe" xml:space="preserve">
+    <value>Profile of</value>
+  </data>
+  <data name="VendedorResumen" xml:space="preserve">
+    <value>Rating summary</value>
+  </data>
+  <data name="VendedorTotalValoraciones" xml:space="preserve">
+    <value>Total ratings</value>
+  </data>
+  <data name="VendedorMedia" xml:space="preserve">
+    <value>Average</value>
+  </data>
+  <data name="VendedorMediaSinVotos" xml:space="preserve">
+    <value>No average yet</value>
+  </data>
+  <data name="VendedorValorarEste" xml:space="preserve">
+    <value>Rate this seller</value>
+  </data>
+  <data name="VendedorValoracionesRecibidas" xml:space="preserve">
+    <value>Ratings received</value>
+  </data>
+  <data name="VendedorSinValoraciones" xml:space="preserve">
+    <value>This seller has no ratings yet.</value>
+  </data>
+  <data name="VendedorInvalido" xml:space="preserve">
+    <value>Please specify a valid seller.</value>
+  </data>
+  <data name="VendedorNoExiste" xml:space="preserve">
+    <value>The requested seller does not exist.</value>
+  </data>
+  <data name="VendedorErrorCarga" xml:space="preserve">
+    <value>Could not load the seller profile.</value>
+  </data>
+  <data name="Autor" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="Voto" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="ValorarTituloPagina" xml:space="preserve">
+    <value>Rate seller | MaD Marketplace</value>
+  </data>
+  <data name="ValorarEncabezado" xml:space="preserve">
+    <value>Rate seller</value>
+  </data>
+  <data name="ValorarIdProducto" xml:space="preserve">
+    <value>Product ID</value>
+  </data>
+  <data name="ValorarVotoEscala" xml:space="preserve">
+    <value>Rating (1 to 5)</value>
+  </data>
+  <data name="ValorarElegirVoto" xml:space="preserve">
+    <value>-- Select a rating --</value>
+  </data>
+  <data name="ValorarVoto1" xml:space="preserve">
+    <value>1 - Very poor</value>
+  </data>
+  <data name="ValorarVoto2" xml:space="preserve">
+    <value>2 - Poor</value>
+  </data>
+  <data name="ValorarVoto3" xml:space="preserve">
+    <value>3 - Fair</value>
+  </data>
+  <data name="ValorarVoto4" xml:space="preserve">
+    <value>4 - Good</value>
+  </data>
+  <data name="ValorarVoto5" xml:space="preserve">
+    <value>5 - Excellent</value>
+  </data>
+  <data name="ValorarVotoInvalido" xml:space="preserve">
+    <value>Select a rating between 1 and 5.</value>
+  </data>
+  <data name="ValorarComentarioOpcional" xml:space="preserve">
+    <value>Comment (optional)</value>
+  </data>
+  <data name="ValorarEnviar" xml:space="preserve">
+    <value>Submit rating</value>
+  </data>
+  <data name="ValorarVolverPerfil" xml:space="preserve">
+    <value>Back to the seller profile</value>
+  </data>
+  <data name="ValorarDatosInvalidos" xml:space="preserve">
+    <value>Specify a valid seller and product before submitting a rating.</value>
+  </data>
+  <data name="ValorarErrorCarga" xml:space="preserve">
+    <value>Could not load the rating form.</value>
+  </data>
+  <data name="ValorarParametrosInvalidos" xml:space="preserve">
+    <value>The rating details are invalid.</value>
+  </data>
+  <data name="ValorarDatosNoDisponibles" xml:space="preserve">
+    <value>The specified product or user is no longer available.</value>
+  </data>
+  <data name="ValorarDuplicada" xml:space="preserve">
+    <value>You have already rated this product.</value>
+  </data>
+  <data name="ValorarErrorRegistro" xml:space="preserve">
+    <value>Could not submit the rating.</value>
+  </data>
+  <data name="ValorarRequiereAcceso" xml:space="preserve">
+    <value>Sign in to rate a seller.</value>
+  </data>
+  <data name="RegistroGoogleVerificado" xml:space="preserve">
+    <value>Google account verified. Choose a MaD username to complete registration.</value>
+  </data>
+  <data name="RegistroGoogleTokenInvalido" xml:space="preserve">
+    <value>The Google response is invalid or has expired.</value>
+  </data>
+  <data name="RegistroGoogleNoVerificado" xml:space="preserve">
+    <value>Could not verify the Google account.</value>
+  </data>
+  <data name="RegistroGoogleCaducado" xml:space="preserve">
+    <value>Verification has expired. Select your Google account again.</value>
+  </data>
+  <data name="RegistroGoogleDuplicado" xml:space="preserve">
+    <value>The username, email address, or Google account is already in use.</value>
+  </data>
+</root>

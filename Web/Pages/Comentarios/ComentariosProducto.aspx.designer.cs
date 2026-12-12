@@ -14,14 +14,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
     public partial class ComentariosProducto
     {
 
-        /// <summary>
-        /// Control form1.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm form1;
 
         /// <summary>
         /// Control grvComentarios.
@@ -31,5 +23,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView grvComentarios;
+
+        protected global::System.Web.UI.WebControls.HyperLink lnkVolverProducto;
+
+        protected global::System.Web.UI.WebControls.HyperLink lnkAnadirComentario;
+
+        protected global::System.Web.UI.WebControls.Label lblComentarioCreado;
+
+        protected global::System.Web.UI.WebControls.Label lblEstado;
     }
 }

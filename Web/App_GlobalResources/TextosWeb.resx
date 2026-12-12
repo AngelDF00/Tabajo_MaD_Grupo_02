@@ -286,15 +286,264 @@
     <value>Comentar</value>
   </data>
   <data name="ComentarioCreado" xml:space="preserve">
-    <value>El producto ha sido comentado</value>
+    <value>El comentario se ha creado correctamente.</value>
+  </data>
+  <data name="ComentarioTextoObligatorio" xml:space="preserve">
+    <value>Escribe un comentario antes de publicarlo.</value>
+  </data>
+  <data name="VolverAlProducto" xml:space="preserve">
+    <value>← Volver al producto</value>
+  </data>
+  <data name="VolverAComentarios" xml:space="preserve">
+    <value>← Volver a los comentarios</value>
+  </data>
+  <data name="ComentarioAnadir" xml:space="preserve">
+    <value>Añadir comentario</value>
   </data>
   <data name="Categoria" xml:space="preserve">
-    <value>Categoria</value>
+    <value>Categoría</value>
   </data>
   <data name="FechaAlta" xml:space="preserve">
     <value>Fecha de alta</value>
   </data>
   <data name="Vendedor" xml:space="preserve">
     <value>Vendedor</value>
+  </data>
+  <data name="NavegacionPrincipal" xml:space="preserve">
+    <value>Navegación principal</value>
+  </data>
+  <data name="InicioTituloPagina" xml:space="preserve">
+    <value>Inicio | MaD Marketplace</value>
+  </data>
+  <data name="InicioConocerAplicacion" xml:space="preserve">
+    <value>Conocer la aplicación</value>
+  </data>
+  <data name="InicioPresentacion" xml:space="preserve">
+    <value>Aquí podrás consultar productos, comentarios y valoraciones.</value>
+  </data>
+  <data name="BuscarTituloPagina" xml:space="preserve">
+    <value>Buscar productos | MaD Marketplace</value>
+  </data>
+  <data name="BuscarPagina" xml:space="preserve">
+    <value>Página: {0}</value>
+  </data>
+  <data name="BuscarAnterior" xml:space="preserve">
+    <value>Página anterior</value>
+  </data>
+  <data name="BuscarSiguiente" xml:space="preserve">
+    <value>Página siguiente</value>
+  </data>
+  <data name="ProductoTituloPagina" xml:space="preserve">
+    <value>Detalle del producto | MaD Marketplace</value>
+  </data>
+  <data name="ProductoInvalido" xml:space="preserve">
+    <value>No se ha especificado un producto válido.</value>
+  </data>
+  <data name="ProductoNoExiste" xml:space="preserve">
+    <value>El producto solicitado no existe.</value>
+  </data>
+  <data name="ProductoErrorCarga" xml:space="preserve">
+    <value>Ha ocurrido un error al cargar el detalle del producto.</value>
+  </data>
+  <data name="ProductoSinCategoria" xml:space="preserve">
+    <value>Sin categoría</value>
+  </data>
+  <data name="ProductoVendedorAlternativo" xml:space="preserve">
+    <value>Vendedor #{0}</value>
+  </data>
+  <data name="ProductoVolverBuscar" xml:space="preserve">
+    <value>Volver a buscar</value>
+  </data>
+  <data name="ProductoVerAnadirComentarios" xml:space="preserve">
+    <value>Ver y añadir comentarios del producto</value>
+  </data>
+  <data name="ComentariosTituloPagina" xml:space="preserve">
+    <value>Comentarios | MaD Marketplace</value>
+  </data>
+  <data name="Comentarios" xml:space="preserve">
+    <value>Comentarios</value>
+  </data>
+  <data name="VerComentarios" xml:space="preserve">
+    <value>Ver comentarios</value>
+  </data>
+  <data name="Fecha" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="ComentariosSinResultados" xml:space="preserve">
+    <value>Este producto no tiene comentarios.</value>
+  </data>
+  <data name="ComentarioCrear" xml:space="preserve">
+    <value>Crear comentario</value>
+  </data>
+  <data name="ComentarioCrearTituloPagina" xml:space="preserve">
+    <value>Crear comentario | MaD Marketplace</value>
+  </data>
+  <data name="ComentarioEditar" xml:space="preserve">
+    <value>Editar comentario</value>
+  </data>
+  <data name="ComentarioEditarTituloPagina" xml:space="preserve">
+    <value>Editar comentario | MaD Marketplace</value>
+  </data>
+  <data name="ComentarioReportar" xml:space="preserve">
+    <value>Reportar comentario</value>
+  </data>
+  <data name="ComentarioReportarTituloPagina" xml:space="preserve">
+    <value>Reportar comentario | MaD Marketplace</value>
+  </data>
+  <data name="EtiquetaTituloPagina" xml:space="preserve">
+    <value>Comentarios por etiqueta | MaD Marketplace</value>
+  </data>
+  <data name="EtiquetaEncabezado" xml:space="preserve">
+    <value>Comentarios con la etiqueta</value>
+  </data>
+  <data name="EtiquetaNinguna" xml:space="preserve">
+    <value>(ninguna)</value>
+  </data>
+  <data name="EtiquetaNoIndicada" xml:space="preserve">
+    <value>No se ha especificado ninguna etiqueta.</value>
+  </data>
+  <data name="EtiquetaErrorServicio" xml:space="preserve">
+    <value>No se ha podido inicializar el servicio de etiquetas.</value>
+  </data>
+  <data name="EtiquetaSinComentarios" xml:space="preserve">
+    <value>No hay comentarios asociados a esta etiqueta.</value>
+  </data>
+  <data name="Anterior" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="Siguiente" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+  <data name="NubeEtiquetas" xml:space="preserve">
+    <value>Nube de etiquetas</value>
+  </data>
+  <data name="NubeSinEtiquetas" xml:space="preserve">
+    <value>No hay etiquetas disponibles todavía.</value>
+  </data>
+  <data name="NubeEtiquetaUnComentario" xml:space="preserve">
+    <value>{0} comentario con "{1}"</value>
+  </data>
+  <data name="NubeEtiquetaVariosComentarios" xml:space="preserve">
+    <value>{0} comentarios con "{1}"</value>
+  </data>
+  <data name="VendedorPerfilTituloPagina" xml:space="preserve">
+    <value>Perfil del vendedor | MaD Marketplace</value>
+  </data>
+  <data name="VendedorPerfilDe" xml:space="preserve">
+    <value>Perfil de</value>
+  </data>
+  <data name="VendedorResumen" xml:space="preserve">
+    <value>Resumen de valoraciones</value>
+  </data>
+  <data name="VendedorTotalValoraciones" xml:space="preserve">
+    <value>Total de valoraciones</value>
+  </data>
+  <data name="VendedorMedia" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="VendedorMediaSinVotos" xml:space="preserve">
+    <value>Sin valor (sin votos todavía)</value>
+  </data>
+  <data name="VendedorValorarEste" xml:space="preserve">
+    <value>Valorar este vendedor</value>
+  </data>
+  <data name="VendedorValoracionesRecibidas" xml:space="preserve">
+    <value>Valoraciones recibidas</value>
+  </data>
+  <data name="VendedorSinValoraciones" xml:space="preserve">
+    <value>Este vendedor todavía no tiene valoraciones.</value>
+  </data>
+  <data name="VendedorInvalido" xml:space="preserve">
+    <value>No se ha especificado un vendedor válido.</value>
+  </data>
+  <data name="VendedorNoExiste" xml:space="preserve">
+    <value>El vendedor solicitado no existe.</value>
+  </data>
+  <data name="VendedorErrorCarga" xml:space="preserve">
+    <value>Ha ocurrido un error al cargar el perfil del vendedor.</value>
+  </data>
+  <data name="Autor" xml:space="preserve">
+    <value>Autor</value>
+  </data>
+  <data name="Voto" xml:space="preserve">
+    <value>Voto</value>
+  </data>
+  <data name="ValorarTituloPagina" xml:space="preserve">
+    <value>Valorar vendedor | MaD Marketplace</value>
+  </data>
+  <data name="ValorarEncabezado" xml:space="preserve">
+    <value>Valorar vendedor</value>
+  </data>
+  <data name="ValorarIdProducto" xml:space="preserve">
+    <value>ID del producto</value>
+  </data>
+  <data name="ValorarVotoEscala" xml:space="preserve">
+    <value>Voto (1 a 5)</value>
+  </data>
+  <data name="ValorarElegirVoto" xml:space="preserve">
+    <value>-- Selecciona un voto --</value>
+  </data>
+  <data name="ValorarVoto1" xml:space="preserve">
+    <value>1 - Muy malo</value>
+  </data>
+  <data name="ValorarVoto2" xml:space="preserve">
+    <value>2 - Malo</value>
+  </data>
+  <data name="ValorarVoto3" xml:space="preserve">
+    <value>3 - Regular</value>
+  </data>
+  <data name="ValorarVoto4" xml:space="preserve">
+    <value>4 - Bueno</value>
+  </data>
+  <data name="ValorarVoto5" xml:space="preserve">
+    <value>5 - Excelente</value>
+  </data>
+  <data name="ValorarVotoInvalido" xml:space="preserve">
+    <value>Debes seleccionar un voto entre 1 y 5.</value>
+  </data>
+  <data name="ValorarComentarioOpcional" xml:space="preserve">
+    <value>Comentario (opcional)</value>
+  </data>
+  <data name="ValorarEnviar" xml:space="preserve">
+    <value>Enviar valoración</value>
+  </data>
+  <data name="ValorarVolverPerfil" xml:space="preserve">
+    <value>Volver al perfil del vendedor</value>
+  </data>
+  <data name="ValorarDatosInvalidos" xml:space="preserve">
+    <value>Debe especificarse un vendedor y un producto válidos para realizar la valoración.</value>
+  </data>
+  <data name="ValorarErrorCarga" xml:space="preserve">
+    <value>Ha ocurrido un error al cargar los datos de la valoración.</value>
+  </data>
+  <data name="ValorarParametrosInvalidos" xml:space="preserve">
+    <value>Parámetros de valoración no válidos.</value>
+  </data>
+  <data name="ValorarDatosNoDisponibles" xml:space="preserve">
+    <value>El producto o el usuario indicado ya no está disponible.</value>
+  </data>
+  <data name="ValorarDuplicada" xml:space="preserve">
+    <value>Este usuario ya ha valorado este producto.</value>
+  </data>
+  <data name="ValorarErrorRegistro" xml:space="preserve">
+    <value>No se ha podido registrar la valoración.</value>
+  </data>
+  <data name="ValorarRequiereAcceso" xml:space="preserve">
+    <value>Debes iniciar sesión para valorar a un vendedor.</value>
+  </data>
+  <data name="RegistroGoogleVerificado" xml:space="preserve">
+    <value>Cuenta de Google verificada. Elige tu nombre de usuario de MaD para completar el registro.</value>
+  </data>
+  <data name="RegistroGoogleTokenInvalido" xml:space="preserve">
+    <value>La respuesta de Google no es válida o ha caducado.</value>
+  </data>
+  <data name="RegistroGoogleNoVerificado" xml:space="preserve">
+    <value>No se pudo verificar la cuenta de Google.</value>
+  </data>
+  <data name="RegistroGoogleCaducado" xml:space="preserve">
+    <value>La verificación ha caducado. Vuelve a elegir tu cuenta de Google.</value>
+  </data>
+  <data name="RegistroGoogleDuplicado" xml:space="preserve">
+    <value>El nombre de usuario, el correo o la cuenta de Google ya están en uso.</value>
   </data>
 </root>

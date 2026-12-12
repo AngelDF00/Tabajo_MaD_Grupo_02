@@ -22,7 +22,7 @@
     <main>
         <h1><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, RegistroEncabezado %>" /></h1>
         <% if (AltaGooglePendiente) { %>
-            <p style="color: green;">Cuenta de Google verificada. Elige tu nombre de usuario de MaD para completar el registro.</p>
+            <p style="color: green;"><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, RegistroGoogleVerificado %>" /></p>
         <% } else if (!string.IsNullOrWhiteSpace(GoogleClientId)) { %>
             <div id="botonRegistroGoogle" data-google-button="signup_with" data-submit="btnRegistarse"
                  data-client-id="<%= Server.HtmlEncode(GoogleClientId) %>"

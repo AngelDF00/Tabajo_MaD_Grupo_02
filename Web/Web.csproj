@@ -157,6 +157,9 @@
       <DependentUpon>ComentariosProducto.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Pages\Comentarios\ComentariosProducto.aspx.designer.cs">
+      <DependentUpon>ComentariosProducto.aspx</DependentUpon>
+    </Compile>
     <Compile Include="NubeEtiquetas\NubeEtiquetas.ascx.cs">
       <DependentUpon>NubeEtiquetas.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -295,6 +298,7 @@
     <Analyzer Include="..\packages\Microsoft.DependencyValidation.Analyzers.0.11.0\analyzers\dotnet\Microsoft.DependencyValidation.Analyzers.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="App_GlobalResources\TextosWeb.en.resx" />
     <Content Include="App_GlobalResources\TextosWeb.resx">
       <Generator>GlobalResourceProxyGenerator</Generator>
       <LastGenOutput>TextosWeb.Designer.cs</LastGenOutput>
