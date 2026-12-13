@@ -137,5 +137,24 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
 
             return true;
         }
+
+        protected void EliminarComentario(object sender, CommandEventArgs e)
+        {
+            if (!ObtenerProductoId(out long productoId) ||
+                !long.TryParse(User.Identity.Name, out long usuarioId) ||
+                !long.TryParse(Convert.ToString(e.CommandArgument), out long comentarioId))
+            {
+                return;
+            }
+
+            ComentarioService.DeleteComentario(usuarioId, comentarioId);
+
+            int paginaActual = ViewState["page"] is int pagina
+                ? pagina
+                : 1;
+
+            CargarComentarios(productoId, paginaActual);
+            actualizarComentarios.Update();
+        }
     }
 }

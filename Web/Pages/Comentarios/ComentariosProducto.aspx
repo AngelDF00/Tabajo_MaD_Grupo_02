@@ -80,6 +80,12 @@
                                         Visible='<%# PuedeReportarComentario(Eval("AutorId"), Eval("enRevision")) %>'
                                         Text="<%$ Resources:TextosWeb, ComentarioReportar %>"
                                         NavigateUrl='<%# string.Format("~/Pages/Comentarios/Reportar.aspx?comentarioId={0}&productoId={1}", Eval("ComentarioId"), Request.QueryString["productoId"]) %>' />
+                                    <asp:Button ID="btnEliminar" runat="server"
+                                        Text="Eliminar"
+                                        CausesValidation="false"
+                                        CommandArgument='<%# Eval("ComentarioId") %>'
+                                        OnCommand="EliminarComentario"
+                                        Visible='<%# PuedeEditarComentario(Eval("AutorId")) %>' />
                                 </div>
                             </li>
                         </ItemTemplate>

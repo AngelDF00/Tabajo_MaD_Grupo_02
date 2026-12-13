@@ -15,6 +15,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
     {
 
         /// <summary>
+        /// Control scriptComentarios.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.ScriptManager scriptComentarios;
+
+        /// <summary>
         /// Control lnkVolverProducto.
         /// </summary>
         /// <remarks>
@@ -51,6 +60,24 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         protected global::System.Web.UI.WebControls.Label lblEstado;
 
         /// <summary>
+        /// Control actualizarComentarios.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel actualizarComentarios;
+
+        /// <summary>
+        /// Control lblSinComentarios.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblSinComentarios;
+
+        /// <summary>
         /// Control rptComentarios.
         /// </summary>
         /// <remarks>
@@ -59,10 +86,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater rptComentarios;
 
-        protected global::System.Web.UI.WebControls.Label lblSinComentarios;
-
-        protected global::System.Web.UI.ScriptManager scriptComentarios;
-        protected global::System.Web.UI.UpdatePanel actualizarComentarios;
+        /// <summary>
+        /// Control pnlPaginacion.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlPaginacion;
 
         /// <summary>
