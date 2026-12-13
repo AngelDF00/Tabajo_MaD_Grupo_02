@@ -101,9 +101,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
             {
                 itemsDto.Add(new ComentarioDto
                 {
+                    ComentarioId = item.ComentarioId,
                     NombreAutor = item.Usuario.Login,
+                    AutorId = item.AutorId,
                     FechaCreacion = item.FechaCreacion,
-                    Texto = item.Texto
+                    Texto = item.Texto,
+                    enRevision = item.EnRevision
                 });
             }
 
@@ -142,6 +145,24 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
 
                 comentario.Etiqueta.Add(etiqueta);
             }
+        }
+
+        public ComentarioDto find(long comentarioId)
+        {
+            Comentario comentario = comentarioDao.Find(comentarioId);
+            if (comentario == null)
+            {
+                throw new KeyNotFoundException("ComentarioService.find.KeyNotFoundException");
+            }
+            return new ComentarioDto
+            {
+                ComentarioId = comentario.ComentarioId,
+                NombreAutor = comentario.Usuario.Login,
+                AutorId = comentario.AutorId,
+                FechaCreacion = comentario.FechaCreacion,
+                Texto = comentario.Texto,
+                enRevision = comentario.EnRevision
+            };
         }
     }
 }

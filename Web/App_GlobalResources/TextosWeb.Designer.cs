@@ -333,6 +333,15 @@ namespace Resources {
         /// <summary>
         ///   Busca una cadena traducida similar a El comentario se ha creado correctamente..
         /// </summary>
+        internal static string ComentarioAnadir {
+            get {
+                return ResourceManager.GetString("ComentarioAnadir", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a El comentario se ha creado correctamente..
+        /// </summary>
         internal static string ComentarioCreado {
             get {
                 return ResourceManager.GetString("ComentarioCreado", resourceCulture);
@@ -372,6 +381,60 @@ namespace Resources {
         internal static string ComentarioEditarTituloPagina {
             get {
                 return ResourceManager.GetString("ComentarioEditarTituloPagina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Crear comentario.
+        /// </summary>
+        internal static string ComentarioCrear {
+            get {
+                return ResourceManager.GetString("ComentarioCrear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Crear comentario | MaD Marketplace.
+        /// </summary>
+        internal static string ComentarioCrearTituloPagina {
+            get {
+                return ResourceManager.GetString("ComentarioCrearTituloPagina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Editar comentario.
+        /// </summary>
+        internal static string ComentarioEditar {
+            get {
+                return ResourceManager.GetString("ComentarioEditar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Editar comentario | MaD Marketplace.
+        /// </summary>
+        internal static string ComentarioEditarTituloPagina {
+            get {
+                return ResourceManager.GetString("ComentarioEditarTituloPagina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Reportar comentario.
+        /// </summary>
+        internal static string ComentarioReportar {
+            get {
+                return ResourceManager.GetString("ComentarioReportar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Reportar comentario | MaD Marketplace.
+        /// </summary>
+        internal static string ComentarioReportarTituloPagina {
+            get {
+                return ResourceManager.GetString("ComentarioReportarTituloPagina", resourceCulture);
             }
         }
         
@@ -489,6 +552,15 @@ namespace Resources {
         internal static string DatosInvalidos {
             get {
                 return ResourceManager.GetString("DatosInvalidos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Editar.
+        /// </summary>
+        internal static string Editar {
+            get {
+                return ResourceManager.GetString("Editar", resourceCulture);
             }
         }
         

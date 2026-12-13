@@ -27,5 +27,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
         void UpdateComentario(long userId, string nuevoTexto, long comentarioId, List<string> nombresEtiquetas = null);
 
         Block<ComentarioDto> FindComentariosByProducto(long productoId, int page, int count);
+
+        ComentarioDto find(long comentarioId);
     }
 }

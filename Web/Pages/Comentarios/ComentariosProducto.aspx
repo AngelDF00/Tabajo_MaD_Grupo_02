@@ -28,6 +28,19 @@
                 <asp:BoundField DataField="NombreAutor" HeaderText="<%$ Resources:TextosWeb, Autor %>" />
                 <asp:BoundField DataField="FechaCreacion" HeaderText="<%$ Resources:TextosWeb, Fecha %>"
                     DataFormatString="{0:g}" />
+                 <asp:TemplateField
+                     HeaderStyle-HorizontalAlign="Right"
+                     ItemStyle-HorizontalAlign="Right">
+                     <ItemTemplate>
+                         <asp:Button
+                             ID="btnEditar"
+                             runat="server"
+                             Text="<%$ Resources:TextosWeb, Editar %>"
+                             CausesValidation="false"
+                             Visible='<%# PuedeEditarComentario(Eval("AutorId")) %>' 
+                             PostBackUrl='<%# "~/Pages/Comentarios/Editar.aspx?comentarioId=" + Eval("ComentarioId") %>' />
+                     </ItemTemplate>
+                 </asp:TemplateField>
                 <asp:TemplateField HeaderText="<%$ Resources:TextosWeb, ComentarioReportar %>">
                     <ItemTemplate>
                         <asp:Label ID="lblEnRevision" runat="server"
