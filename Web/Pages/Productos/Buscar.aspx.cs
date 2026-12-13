@@ -19,6 +19,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
 
         public const int PAGE_SIZE = 3;
 
+        protected bool EsVendedorDelProducto(long vendedorId)
+        {
+            return Comentarios.Nuevo.EsVendedorDelProducto(User, vendedorId);
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)

@@ -634,3 +634,10 @@
     <value>Etiquetas existentes</value>
   </data>
 </root>
+  <data name="VendedorErrorValoraciones" xml:space="preserve">
+    <value>No se han podido cargar las valoraciones.</value>
+  </data>
+  <data name="ComentarioProductoPropio" xml:space="preserve">
+    <value>No puedes comentar tus propios productos.</value>
+  </data>
+</root>

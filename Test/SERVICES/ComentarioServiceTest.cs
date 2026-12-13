@@ -6,6 +6,7 @@ using Castle.Core.Internal;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Ninject;
@@ -304,7 +305,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Test.SERVICES
         }
 
         [TestMethod]
-        public void CreateComentarioGuardaElComentarioYsusEtiquetas()
+        public void CreateComentarioRechazaAlVendedorYGuardaElComentarioDelComprador()
         {
             IKernel kernel = TestManager.ConfigureNInjectKernel();
 
@@ -333,8 +334,22 @@ namespace Es.Udc.DotNet.PracticaMAD.Test.SERVICES
                         "Oferta_" + sufijo
                     };
 
+                    try
+                    {
+                        comentarioService.CreateComentario(producto.VendedorId, producto.ProductoId,
+                            "Comentario del vendedor", nombresEtiquetas);
+                        Assert.Fail("El vendedor pudo comentar su propio producto.");
+                    }
+                    catch (ComentarioProductoPropioException)
+                    {
+                        Assert.IsFalse(contexto.Set<Comentario>().Any(c => c.ProductoId == producto.ProductoId));
+                        string etiqueta = nombresEtiquetas[0].ToLower();
+                        Assert.IsFalse(contexto.Set<Etiqueta>().Any(e => e.Nombre == etiqueta));
+                    }
+
+                    long compradorId = CrearUsuario(usuarioService, "comprador");
                     long comentarioId = comentarioService.CreateComentario(
-                        producto.VendedorId,
+                        compradorId,
                         producto.ProductoId,
                         "Comentario de prueba",
                         nombresEtiquetas);
@@ -349,7 +364,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Test.SERVICES
                         producto.ProductoId,
                         comentarioGuardado.ProductoId);
                     Assert.AreEqual(
-                        producto.VendedorId,
+                        compradorId,
                         comentarioGuardado.AutorId);
                     Assert.AreEqual(
                         "Comentario de prueba",

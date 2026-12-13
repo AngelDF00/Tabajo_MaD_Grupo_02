@@ -9,6 +9,9 @@
         <h2><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, ComentarioCrear %>" /></h2>
     </main>
 
+    <asp:Panel ID="pnlFormularioComentario" runat="server">
+        <asp:Label ID="lblComent" runat="server" AssociatedControlID="txtComent" Text="<%$ Resources:TextosWeb, Comentario %>"></asp:Label><br />
+        <asp:TextBox ID="txtComent" runat="server" height="150px" Width="300px" TextMode="MultiLine" /><br />
     <asp:Label ID="lblComent" runat="server" AssociatedControlID="txtComent" Text="<%$ Resources:TextosWeb, Comentario %>"></asp:Label><br />
     <asp:TextBox ID="txtComent" runat="server" height="150px" Width="300px" TextMode="MultiLine" /><br /><br />
 
@@ -18,12 +21,13 @@
         <asp:CheckBoxList ID="cblEtiquetasExistentes" runat="server" RepeatDirection="Horizontal" RepeatColumns="4" /><br />
     </asp:Panel>
 
-    <asp:Label ID="lblEtiquetas" runat="server" AssociatedControlID="txtEtiquetas" Text="<%$ Resources:TextosWeb, Etiquetas %>"></asp:Label><br />
-    <asp:TextBox ID="txtEtiquetas" runat="server" height="50px" Width="300px" TextMode="MultiLine" /><br />
+        <asp:Label ID="lblEtiquetas" runat="server" AssociatedControlID="txtEtiquetas" Text="<%$ Resources:TextosWeb, Etiquetas %>"></asp:Label><br />
+        <asp:TextBox ID="txtEtiquetas" runat="server" height="50px" Width="300px" TextMode="MultiLine" /><br />
 
-    <asp:Button ID="btnCreate" runat="server" Text="<%$ Resources:TextosWeb, Comentar %>" OnClick="btnCreate_click" />
+        <asp:Button ID="btnCreate" runat="server" Text="<%$ Resources:TextosWeb, Comentar %>" OnClick="btnCreate_click" />
 
-    <br /><br />
+        <br /><br />
+    </asp:Panel>
 
     <span style="color: red;" role="alert">
         <asp:Literal ID="litError" runat="server" Mode="Encode" />

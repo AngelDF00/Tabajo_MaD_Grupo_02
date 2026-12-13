@@ -45,6 +45,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
                     producto.VendedorId,
                     producto.ProductoId);
 
+                if (Comentarios.Nuevo.EsVendedorDelProducto(User, producto.VendedorId))
+                {
+                    lnkVerComentarios.Text = (string)GetGlobalResourceObject("TextosWeb", "VerComentarios");
+                }
+
                 lnkVerComentarios.NavigateUrl = string.Format(
                     "~/Pages/Comentarios/ComentariosProducto.aspx?productoId={0}",
                     producto.ProductoId);

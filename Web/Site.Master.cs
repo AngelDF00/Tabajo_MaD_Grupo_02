@@ -33,7 +33,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Web
             if (ucNubeEtiquetas != null && EtiquetaService != null && ucNubeEtiquetas.EtiquetaService == null)
             {
                 ucNubeEtiquetas.EtiquetaService = EtiquetaService;
-                ucNubeEtiquetas.CargarNube();
+                if (System.Web.UI.ScriptManager.GetCurrent(Page)?.IsInAsyncPostBack != true)
+                {
+                    ucNubeEtiquetas.CargarNube();
+                }
             }
         }
 

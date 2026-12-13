@@ -1,11 +1,13 @@
+using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService;
 using Ninject;
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
 {
@@ -17,88 +19,94 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         [Inject]
         public IComentarioService ComentarioService { get; set; }
 
+        [Inject]
+        public IProductoService ProductoService { get; set; }
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!long.TryParse(Request.QueryString["productoId"], out long productoId) || productoId <= 0)
+            if (!ObtenerProductoId(out long productoId))
             {
-                /*lblEstado.Visible = true;
-                grvComentarios.Visible = false;*/
+                lblEstado.Visible = true;
+                rptComentarios.Visible = false;
+                pnlPaginacion.Visible = false;
                 return;
             }
 
-            if (!IsPostBack)
+            if (IsPostBack)
             {
-                ViewState["page"] = 1;
+                return;
+            }
 
-                int page = 1;
+            Producto producto;
+            try
+            {
+                producto = ProductoService.FindById(productoId);
+            }
+            catch (InstanceNotFoundException)
+            {
+                lblEstado.Visible = true;
+                return;
+            }
 
-                lnkVolverProducto.NavigateUrl = "~/Pages/Productos/Detalle.aspx?productoId=" + productoId.ToString(CultureInfo.InvariantCulture);
-                lnkVolverProducto.Visible = true;
-                lnkAnadirComentario.NavigateUrl = "~/Pages/Comentarios/Nuevo.aspx?productoId=" + productoId.ToString(CultureInfo.InvariantCulture);
-                lnkAnadirComentario.Visible = true;
+            string idProducto = productoId.ToString(CultureInfo.InvariantCulture);
+            lnkVolverProducto.NavigateUrl = "~/Pages/Productos/Detalle.aspx?productoId=" + idProducto;
+            lnkVolverProducto.Visible = true;
+            lnkAnadirComentario.NavigateUrl = "~/Pages/Comentarios/Nuevo.aspx?productoId=" + idProducto;
+            lnkAnadirComentario.Visible = !Nuevo.EsVendedorDelProducto(User, producto.VendedorId);
 
-                var comentarios = ComentarioService.FindComentariosByProducto(productoId, page, PAGE_SIZE);
-                grvComentarios.DataSource = comentarios.items;
-                grvComentarios.DataBind();
+            CargarComentarios(productoId, 1);
 
-                ViewState["existMoreItems"] = comentarios.existMoreItems;
-
-                if (Session[ClaveComentarioCreado] is long productoComentado && productoComentado == productoId)
-                {
-                    Session.Remove(ClaveComentarioCreado);
-                    lblComentarioCreado.Visible = true;
-                }
+            if (Session[ClaveComentarioCreado] is long productoComentado && productoComentado == productoId)
+            {
+                Session.Remove(ClaveComentarioCreado);
+                lblComentarioCreado.Visible = true;
             }
         }
 
-        protected override void OnPreRender(EventArgs e)
+        protected void CambiarPagina(object sender, CommandEventArgs e)
         {
-
-            btnRight.Visible = (bool)ViewState["existMoreItems"];
-            btnLeft.Visible = (int)ViewState["page"] > 1;
-            litPage.Text = string.Format((string)GetGlobalResourceObject("TextosWeb", "BuscarPagina"), ViewState["page"]);
-
-            base.OnPreRender(e);
-        }
-
-        protected void btnLeft_click(object sender, EventArgs e)
-        {
-            if ((int)ViewState["page"] > 1)
+            if (!ObtenerProductoId(out long productoId) || !(ViewState["page"] is int actual))
             {
-                ViewState["page"] = (int)ViewState["page"] - 1;
-                long productoId = long.Parse(Request.QueryString["productoId"]);
+                return;
+            }
 
-                Block<ComentarioDto> pageBlock =
-                    ComentarioService.FindComentariosByProducto(
-                        productoId,
-                        (int)ViewState["page"],
-                        PAGE_SIZE);
-
-                ViewState["existMoreItems"] = pageBlock.existMoreItems;
-
-                grvComentarios.DataSource = (List<ComentarioDto>)pageBlock.items;
-                grvComentarios.DataBind();
+            if (Equals(e.CommandArgument, "-1") && actual > 1)
+            {
+                CargarComentarios(productoId, actual - 1);
+            }
+            else if (Equals(e.CommandArgument, "1") && ViewState["existMoreItems"] is true)
+            {
+                CargarComentarios(productoId, actual + 1);
             }
         }
 
-        protected void btnRight_click(object sender, EventArgs e)
+        private void CargarComentarios(long productoId, int pagina)
         {
-            if ((bool)ViewState["existMoreItems"])
+            Block<ComentarioDto> bloque =
+                ComentarioService.FindComentariosByProducto(productoId, pagina, PAGE_SIZE);
+            if (pagina > 1 && bloque.items.Count == 0)
             {
-                ViewState["page"] = (int)ViewState["page"] + 1;
-                long productoId = long.Parse(Request.QueryString["productoId"]);
-
-                Block<ComentarioDto> pageBlock =
-                    ComentarioService.FindComentariosByProducto(
-                        productoId,
-                        (int)ViewState["page"],
-                        PAGE_SIZE);
-
-                ViewState["existMoreItems"] = pageBlock.existMoreItems;
-
-                grvComentarios.DataSource = (List<ComentarioDto>)pageBlock.items;
-                grvComentarios.DataBind();
+                pagina = 1;
+                bloque = ComentarioService.FindComentariosByProducto(productoId, pagina, PAGE_SIZE);
             }
+
+            bool hayComentarios = bloque.items.Count > 0;
+            lblSinComentarios.Visible = !hayComentarios;
+            rptComentarios.DataSource = bloque.items;
+            rptComentarios.DataBind();
+
+            ViewState["page"] = pagina;
+            ViewState["existMoreItems"] = bloque.existMoreItems;
+
+            pnlPaginacion.Visible = hayComentarios;
+            btnLeft.Visible = pagina > 1;
+            btnRight.Visible = bloque.existMoreItems;
+            litPage.Text = string.Format((string)GetGlobalResourceObject("TextosWeb", "BuscarPagina"), pagina);
+        }
+
+        private bool ObtenerProductoId(out long productoId)
+        {
+            return long.TryParse(Request.QueryString["productoId"], out productoId) && productoId > 0;
         }
 
         protected bool PuedeEditarComentario(object autorId)

@@ -87,6 +87,7 @@
                             ID="btnComentar"
                             runat="server"
                             Text="<%$ Resources:TextosWeb, Comentar %>"
+                            Visible='<%# !EsVendedorDelProducto((long)Eval("VendedorId")) %>'
                             CausesValidation="false"
                             PostBackUrl='<%# "~/Pages/Comentarios/Nuevo.aspx?productoId=" + Eval("ProductoId") %>' />
                     </ItemTemplate>

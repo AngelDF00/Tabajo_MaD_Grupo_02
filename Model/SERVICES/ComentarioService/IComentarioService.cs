@@ -8,6 +8,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
         /// <exception cref="System.Data.Entity.Infrastructure.DbUpdateException">Los datos del comentario o de sus etiquetas incumplen una restricción de la base de datos.</exception>
         /// <exception cref="System.Data.Entity.Validation.DbEntityValidationException">El texto es nulo o el nombre de alguna etiqueta supera los 100 caracteres.</exception>
         /// <exception cref="System.Data.Entity.Core.EntityException">Entity Framework no puede acceder a la base de datos o ejecutar una consulta.</exception>
+        /// <exception cref="Es.Udc.DotNet.ModelUtil.Exceptions.InstanceNotFoundException">El producto indicado no existe.</exception>
+        /// <exception cref="Exceptions.ComentarioProductoPropioException">El autor es el vendedor del producto.</exception>
         long CreateComentario(long userId, long productoId, string texto, List<string> nombresEtiquetas);
 
         /// <exception cref="System.UnauthorizedAccessException">Se produce cuando el usuario no es el autor del comentario.</exception>

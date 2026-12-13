@@ -32,6 +32,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblComent;
 
+        protected global::System.Web.UI.WebControls.Panel pnlFormularioComentario;
+
         /// <summary>
         /// Control txtComent.
         /// </summary>
