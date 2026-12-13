@@ -23,6 +23,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblError;
 
+        protected global::System.Web.UI.ScriptManager scriptValoraciones;
+        protected global::System.Web.UI.UpdatePanel actualizarValoraciones;
+        protected global::System.Web.UI.WebControls.Label lblErrorValoraciones;
+        protected global::System.Web.UI.WebControls.Panel pnlPaginacion;
+        protected global::System.Web.UI.WebControls.Literal litPagina;
+
         /// <summary>
         /// Control pnlPerfil.
         /// </summary>
@@ -68,6 +74,9 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lnkValorarProducto;
 
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl enlaceVolverProducto;
+        protected global::System.Web.UI.WebControls.HyperLink lnkVolverProducto;
+
         /// <summary>
         /// Control lblSinValoraciones.
         /// </summary>
@@ -87,21 +96,21 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         protected global::System.Web.UI.WebControls.Repeater rptValoraciones;
 
         /// <summary>
-        /// Control lnkPaginaAnterior.
+        /// Control btnPaginaAnterior.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HyperLink lnkPaginaAnterior;
+        protected global::System.Web.UI.WebControls.Button btnPaginaAnterior;
 
         /// <summary>
-        /// Control lnkPaginaSiguiente.
+        /// Control btnPaginaSiguiente.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HyperLink lnkPaginaSiguiente;
+        protected global::System.Web.UI.WebControls.Button btnPaginaSiguiente;
     }
 }

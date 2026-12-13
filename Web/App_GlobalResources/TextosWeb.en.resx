@@ -621,4 +621,10 @@
   <data name="ValorarPropioProducto" xml:space="preserve">
     <value>You cannot rate one of your own products.</value>
   </data>
+  <data name="VendedorErrorValoraciones" xml:space="preserve">
+    <value>Could not load the ratings.</value>
+  </data>
+  <data name="ComentarioProductoPropio" xml:space="preserve">
+    <value>You cannot comment on your own products.</value>
+  </data>
 </root>

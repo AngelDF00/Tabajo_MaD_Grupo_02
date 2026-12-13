@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Web;
+using System.Web.UI.WebControls;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
@@ -11,7 +11,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
 {
     public partial class Perfil : System.Web.UI.Page
     {
-        private const int TamanoPagina = 5;
+        private const int TamanoPagina = 2;
 
         [Inject]
         public IValoracionService ValoracionService { get; set; }
@@ -33,13 +33,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 return;
             }
 
-            int page = 1;
-            int paginaParseada;
-            if (int.TryParse(Request.QueryString["page"], out paginaParseada) && paginaParseada > 0)
-            {
-                page = paginaParseada;
-            }
-
             try
             {
                 PerfilUsuario vendedor = UsuarioService.ObtenerPerfil(vendedorId);
@@ -54,8 +47,16 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
 
                 bool esPropioPerfil = estaAutenticado && usuarioActualId == vendedorId;
 
-                long productoId;
-                if (!esPropioPerfil && long.TryParse(Request.QueryString["productoId"], out productoId) && productoId > 0)
+                bool hayProducto = long.TryParse(Request.QueryString["productoId"], out long productoId) &&
+                                   productoId > 0;
+                if (hayProducto)
+                {
+                    lnkVolverProducto.NavigateUrl = "~/Pages/Productos/Detalle.aspx?productoId=" +
+                        productoId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    enlaceVolverProducto.Visible = true;
+                }
+
+                if (!esPropioPerfil && hayProducto)
                 {
                     lnkValorarProducto.NavigateUrl = string.Format(
                         "~/Pages/Vendedores/Valorar.aspx?productoId={0}&vendedorId={1}",
@@ -76,20 +77,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                     ? string.Format("{0:0.00} / 5", media.Value)
                     : (string)GetGlobalResourceObject("TextosWeb", "VendedorMediaSinVotos");
 
-                Block<Valoracion> bloqueValoraciones =
-                    ValoracionService.ObtenerValoracionesVendedor(vendedorId, page, TamanoPagina);
-
-                if (bloqueValoraciones.items == null || bloqueValoraciones.items.Count == 0)
-                {
-                    lblSinValoraciones.Visible = true;
-                }
-                else
-                {
-                    rptValoraciones.DataSource = bloqueValoraciones.items;
-                    rptValoraciones.DataBind();
-                }
-
-                ConfigurarPaginacion(vendedorId, page, bloqueValoraciones.existMoreItems);
+                int ultimaPagina = Math.Max(1, (int)Math.Ceiling((double)total / TamanoPagina));
+                int pagina = int.TryParse(Request.QueryString["page"], out int solicitada)
+                    ? Math.Max(1, Math.Min(solicitada, ultimaPagina))
+                    : 1;
+                CargarValoraciones(vendedorId, pagina);
             }
             catch (InstanceNotFoundException)
             {
@@ -101,34 +93,41 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             }
         }
 
-        private void ConfigurarPaginacion(long vendedorId, int page, bool existMoreItems)
+        protected void CambiarPagina(object sender, CommandEventArgs e)
         {
-            string extraProducto = string.Empty;
-            long productoId;
-            if (long.TryParse(Request.QueryString["productoId"], out productoId) && productoId > 0)
+            if (!(ViewState["PaginaValoraciones"] is int actual) ||
+                !long.TryParse(Request.QueryString["vendedorId"], out long vendedorId) || vendedorId <= 0 ||
+                !int.TryParse(e.CommandArgument as string, out int desplazamiento))
             {
-                extraProducto = "&productoId=" + productoId;
+                return;
             }
 
-            if (page > 1)
+            try
             {
-                lnkPaginaAnterior.NavigateUrl = string.Format(
-                    "~/Pages/Vendedores/Perfil.aspx?vendedorId={0}&page={1}{2}#valoraciones",
-                    vendedorId,
-                    page - 1,
-                    extraProducto);
-                lnkPaginaAnterior.Visible = true;
+                CargarValoraciones(vendedorId, actual + desplazamiento);
             }
+            catch (Exception)
+            {
+                lblErrorValoraciones.Visible = true;
+            }
+        }
 
-            if (existMoreItems)
-            {
-                lnkPaginaSiguiente.NavigateUrl = string.Format(
-                    "~/Pages/Vendedores/Perfil.aspx?vendedorId={0}&page={1}{2}#valoraciones",
-                    vendedorId,
-                    page + 1,
-                    extraProducto);
-                lnkPaginaSiguiente.Visible = true;
-            }
+        private void CargarValoraciones(long vendedorId, int pagina)
+        {
+            Block<Valoracion> bloque =
+                ValoracionService.ObtenerValoracionesVendedor(vendedorId, pagina, TamanoPagina);
+            bool hayValoraciones = bloque.items.Count > 0;
+
+            lblErrorValoraciones.Visible = false;
+            lblSinValoraciones.Visible = !hayValoraciones;
+            rptValoraciones.DataSource = bloque.items;
+            rptValoraciones.DataBind();
+
+            ViewState["PaginaValoraciones"] = pagina;
+            btnPaginaAnterior.Visible = pagina > 1;
+            btnPaginaSiguiente.Visible = bloque.existMoreItems;
+            pnlPaginacion.Visible = pagina > 1 || hayValoraciones;
+            litPagina.Text = string.Format((string)GetGlobalResourceObject("TextosWeb", "BuscarPagina"), pagina);
         }
 
         private void MostrarError(string mensaje)

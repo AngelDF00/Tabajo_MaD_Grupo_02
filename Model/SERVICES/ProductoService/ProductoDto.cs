@@ -12,6 +12,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService
 
         public DateTime FechaAlta { get; set; }
 
+        public long VendedorId { get; set; }
+
         public string SeudonimoVendedor { get; set; }
 
         public bool TieneComentarios { get; set; }

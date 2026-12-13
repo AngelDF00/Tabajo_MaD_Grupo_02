@@ -12,16 +12,23 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
     {
         private readonly IComentarioDao comentarioDao;
         private readonly IEtiquetaDao etiquetaDao;
+        private readonly IProductoDao productoDao;
 
-
-        public ComentarioService(IComentarioDao comentarioDao, IEtiquetaDao etiquetaDao)
+        public ComentarioService(IComentarioDao comentarioDao, IEtiquetaDao etiquetaDao, IProductoDao productoDao)
         {
             this.comentarioDao = comentarioDao;
             this.etiquetaDao = etiquetaDao;
+            this.productoDao = productoDao;
         }
 
         public long CreateComentario(long userId, long productoId, string texto, List<string> nombresEtiquetas)
         {
+            Producto producto = productoDao.Find(productoId);
+            if (producto.VendedorId == userId)
+            {
+                throw new ComentarioProductoPropioException();
+            }
+
             Comentario comentario = new Comentario()
             {
                 ProductoId = productoId,

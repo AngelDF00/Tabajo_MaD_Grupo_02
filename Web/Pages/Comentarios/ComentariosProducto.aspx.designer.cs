@@ -51,13 +51,19 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         protected global::System.Web.UI.WebControls.Label lblEstado;
 
         /// <summary>
-        /// Control grvComentarios.
+        /// Control rptComentarios.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView grvComentarios;
+        protected global::System.Web.UI.WebControls.Repeater rptComentarios;
+
+        protected global::System.Web.UI.WebControls.Label lblSinComentarios;
+
+        protected global::System.Web.UI.ScriptManager scriptComentarios;
+        protected global::System.Web.UI.UpdatePanel actualizarComentarios;
+        protected global::System.Web.UI.WebControls.Panel pnlPaginacion;
 
         /// <summary>
         /// Control btnLeft.

@@ -48,6 +48,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService
                         ? null
                         : producto.Categoria.Nombre,
                     FechaAlta = producto.FechaAlta,
+                    VendedorId = producto.VendedorId,
                     SeudonimoVendedor = producto.Usuario == null
                         ? null
                         : producto.Usuario.Login,

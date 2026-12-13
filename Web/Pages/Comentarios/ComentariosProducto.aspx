@@ -2,28 +2,42 @@
 
 <asp:Content ID="ContenidoPagina" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <style>
-        .resultados-busqueda {
-            display: inline-grid;
-            grid-template-columns: max-content;
+        .lista-comentarios {
+            width: fit-content;
             max-width: 100%;
-            overflow-x: auto;
+            overflow-wrap: anywhere;
         }
 
-        .resultados-busqueda > table {
-            width: 100%;
+        .lista-comentarios li + li {
+            margin-block-start: 0.85em;
         }
 
-        .paginacion-productos {
+        .texto-comentario {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        .datos-comentario {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.2em 0.8em;
+            margin-block-start: 0.25em;
+            font-size: 0.85em;
+        }
+
+        .paginacion-comentarios {
             display: grid;
             grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
             align-items: center;
             margin-top: 16px;
         }
 
-        .paginacion-productos > :last-child {
+        .paginacion-comentarios > :last-child {
             text-align: right;
         }
     </style>
+    <asp:ScriptManager ID="scriptComentarios" runat="server" />
     <main>
         <p>
             <asp:HyperLink ID="lnkVolverProducto" runat="server" Visible="false"
@@ -40,63 +54,59 @@
         <asp:Label ID="lblEstado" runat="server" ForeColor="Red" Visible="false"
             Text="<%$ Resources:TextosWeb, ProductoInvalido %>" />
         
-        <div class="resultados-busqueda">
-            <asp:GridView ID="grvComentarios" runat="server" AutoGenerateColumns="false"
-                EmptyDataText="<%$ Resources:TextosWeb, ComentariosSinResultados %>">
-                <Columns>
-                    <asp:BoundField DataField="Texto" HeaderText="<%$ Resources:TextosWeb, Comentario %>" />
-                    <asp:BoundField DataField="NombreAutor" HeaderText="<%$ Resources:TextosWeb, Autor %>" />
-                    <asp:BoundField DataField="FechaCreacion" HeaderText="<%$ Resources:TextosWeb, Fecha %>"
-                        DataFormatString="{0:g}" />
-                     <asp:TemplateField
-                         HeaderStyle-HorizontalAlign="Right"
-                         ItemStyle-HorizontalAlign="Right">
-                         <ItemTemplate>
-                             <asp:Button
-                                 ID="btnEditar"
-                                 runat="server"
-                                 Text="<%$ Resources:TextosWeb, Editar %>"
-                                 CausesValidation="false"
-                                 Visible='<%# PuedeEditarComentario(Eval("AutorId")) %>' 
-                                 PostBackUrl='<%# "~/Pages/Comentarios/Editar.aspx?comentarioId=" + Eval("ComentarioId") %>' />
-                         </ItemTemplate>
-                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="<%$ Resources:TextosWeb, ComentarioReportar %>">
+        <asp:UpdatePanel ID="actualizarComentarios" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
+            <ContentTemplate>
+                <div class="lista-comentarios" aria-live="polite">
+                    <asp:Label ID="lblSinComentarios" runat="server" Visible="false"
+                        Text="<%$ Resources:TextosWeb, ComentariosSinResultados %>" />
+
+                    <asp:Repeater ID="rptComentarios" runat="server">
+                        <HeaderTemplate>
+                            <ul>
+                        </HeaderTemplate>
                         <ItemTemplate>
-                            <asp:Label ID="lblEnRevision" runat="server"
-                                Visible='<%# Eval("enRevision") %>'
-                                Text='<%$ Resources:TextosWeb, ReportarYaEnRevision %>'
-                                ForeColor="OrangeRed" />
-                            <asp:HyperLink ID="lnkReportar" runat="server"
-                                Visible='<%# PuedeReportarComentario(Eval("AutorId"), Eval("enRevision")) %>'
-                                Text="<%$ Resources:TextosWeb, ComentarioReportar %>"
-                                NavigateUrl='<%# string.Format("~/Pages/Comentarios/Reportar.aspx?comentarioId={0}&productoId={1}", Eval("ComentarioId"), Request.QueryString["productoId"]) %>' />
+                            <li>
+                                <p class="texto-comentario"><%#: Eval("Texto") %></p>
+                                <div class="datos-comentario">
+                                    <span><strong><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, Autor %>" />:</strong> <%#: Eval("NombreAutor") %></span>
+                                    <span><strong><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, Fecha %>" />:</strong> <%#: Eval("FechaCreacion", "{0:g}") %></span>
+                                    <asp:HyperLink ID="lnkEditar" runat="server" Text="<%$ Resources:TextosWeb, ComentarioEditar %>"
+                                        Visible='<%# PuedeEditarComentario(Eval("AutorId")) %>'
+                                        NavigateUrl='<%# "~/Pages/Comentarios/Editar.aspx?comentarioId=" + Eval("ComentarioId") %>' />
+                                    <asp:Label ID="lblEnRevision" runat="server"
+                                        Visible='<%# Eval("enRevision") %>'
+                                        Text='<%$ Resources:TextosWeb, ReportarYaEnRevision %>' ForeColor="OrangeRed" />
+                                    <asp:HyperLink ID="lnkReportar" runat="server"
+                                        Visible='<%# PuedeReportarComentario(Eval("AutorId"), Eval("enRevision")) %>'
+                                        Text="<%$ Resources:TextosWeb, ComentarioReportar %>"
+                                        NavigateUrl='<%# string.Format("~/Pages/Comentarios/Reportar.aspx?comentarioId={0}&productoId={1}", Eval("ComentarioId"), Request.QueryString["productoId"]) %>' />
+                                </div>
+                            </li>
                         </ItemTemplate>
-                    </asp:TemplateField>
-                </Columns>
-            </asp:GridView>
+                        <FooterTemplate>
+                            </ul>
+                        </FooterTemplate>
+                    </asp:Repeater>
 
-            <div class="paginacion-comentarios">
-                <asp:Button
-                    ID="btnLeft"
-                    runat="server"
-                    Text="&lt;"
-                    ToolTip="<%$ Resources:TextosWeb, BuscarAnterior %>"
-                    OnClick="btnLeft_click"
-                    CausesValidation="false" />
-
-                <asp:Literal
-                    ID="litPage"
-                    runat="server" />
-
-                <asp:Button
-                    ID="btnRight"
-                    runat="server"
-                    Text="&gt;"
-                    ToolTip="<%$ Resources:TextosWeb, BuscarSiguiente %>"
-                    OnClick="btnRight_click"
-                    CausesValidation="false" />
-            </div>
-        </div>
+                    <asp:Panel ID="pnlPaginacion" runat="server" CssClass="paginacion-comentarios" Visible="false">
+                        <div>
+                            <asp:Button ID="btnLeft" runat="server" Text="&lt;"
+                                ToolTip="<%$ Resources:TextosWeb, BuscarAnterior %>"
+                                CausesValidation="false" CommandArgument="-1" OnCommand="CambiarPagina" />
+                        </div>
+                        <div><asp:Literal ID="litPage" runat="server" Mode="Encode" /></div>
+                        <div>
+                            <asp:Button ID="btnRight" runat="server" Text="&gt;"
+                                ToolTip="<%$ Resources:TextosWeb, BuscarSiguiente %>"
+                                CausesValidation="false" CommandArgument="1" OnCommand="CambiarPagina" />
+                        </div>
+                    </asp:Panel>
+                </div>
+            </ContentTemplate>
+            <Triggers>
+                <asp:AsyncPostBackTrigger ControlID="btnLeft" />
+                <asp:AsyncPostBackTrigger ControlID="btnRight" />
+            </Triggers>
+        </asp:UpdatePanel>
     </main>
 </asp:Content>

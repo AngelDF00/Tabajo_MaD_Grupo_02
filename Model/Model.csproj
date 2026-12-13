@@ -175,6 +175,7 @@
     <Compile Include="SERVICES\Exceptions\ComentarioEnRevisionException.cs" />
     <Compile Include="SERVICES\Exceptions\AutorreporteException.cs" />
     <Compile Include="SERVICES\Exceptions\AutovaloracionException.cs" />
+    <Compile Include="SERVICES\Exceptions\ComentarioProductoPropioException.cs" />
     <Compile Include="SERVICES\UsuarioService\UsuarioService.cs" />
     <Compile Include="SERVICES\ValoracionService\IValoracionService.cs" />
     <Compile Include="SERVICES\ValoracionService\ResultadoValoraciones.cs" />
