@@ -595,10 +595,3 @@
     <value>Volver</value>
   </data>
 </root>
-  <data name="Editar" xml:space="preserve">
-    <value>Editar</value>
-  </data>
-  <data name="Confirmar" xml:space="preserve">
-    <value>Confirmar</value>
-  </data>
-</root>
