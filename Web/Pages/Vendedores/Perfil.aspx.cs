@@ -45,14 +45,27 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 PerfilUsuario vendedor = UsuarioService.ObtenerPerfil(vendedorId);
                 lblLoginVendedor.Text = Server.HtmlEncode(vendedor.Login);
 
+                long usuarioActualId = 0;
+                bool estaAutenticado = User != null &&
+                                       User.Identity != null &&
+                                       User.Identity.IsAuthenticated &&
+                                       long.TryParse(User.Identity.Name, out usuarioActualId) &&
+                                       usuarioActualId > 0;
+
+                bool esPropioPerfil = estaAutenticado && usuarioActualId == vendedorId;
+
                 long productoId;
-                if (long.TryParse(Request.QueryString["productoId"], out productoId) && productoId > 0)
+                if (!esPropioPerfil && long.TryParse(Request.QueryString["productoId"], out productoId) && productoId > 0)
                 {
                     lnkValorarProducto.NavigateUrl = string.Format(
                         "~/Pages/Vendedores/Valorar.aspx?productoId={0}&vendedorId={1}",
                         productoId,
                         vendedorId);
                     lnkValorarProducto.Visible = true;
+                }
+                else
+                {
+                    lnkValorarProducto.Visible = false;
                 }
 
                 int total = ValoracionService.ObtenerTotalValoracionesVendedor(vendedorId);
