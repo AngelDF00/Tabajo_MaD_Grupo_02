@@ -71,9 +71,15 @@
                     DataField="FechaAlta" DataFormatString="{0:g}"
                     HeaderText="<%$ Resources:TextosWeb, FechaAlta %>" />
 
-                <asp:BoundField
-                    DataField="SeudonimoVendedor"
-                    HeaderText="<%$ Resources:TextosWeb, Vendedor %>" />
+                <asp:TemplateField HeaderText="<%$ Resources:TextosWeb, Vendedor %>">
+                    <ItemTemplate>
+                        <asp:HyperLink
+                            ID="lnkPerfilVendedor"
+                            runat="server"
+                            Text='<%# Server.HtmlEncode(Convert.ToString(Eval("SeudonimoVendedor"))) %>'
+                            NavigateUrl='<%# "~/Pages/Vendedores/Perfil.aspx?vendedorId=" + Eval("VendedorId") %>' />
+                    </ItemTemplate>
+                </asp:TemplateField>
 
                 <asp:BoundField
                     DataField="CategoriaNombre"
