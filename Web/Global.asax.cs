@@ -58,6 +58,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web
             kernel.Bind<IReporteDao>().To<ReporteDaoEntityFramework>();
             kernel.Bind<IEtiquetaDao>().To<EtiquetaDaoEntityFramework>();
             kernel.Bind<IUsuarioService>().To<UsuarioService>();
+            kernel.Bind<CacheBusquedasProductos>().ToSelf().InSingletonScope();
             kernel.Bind<IProductoService>().To<ProductoService>();
             kernel.Bind<IComentarioService>().To<ComentarioService>();
             kernel.Bind<IValoracionService>().To<ValoracionService>();

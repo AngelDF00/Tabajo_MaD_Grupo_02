@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Data.Entity;
+using System.Linq;
+using System.Text;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService;
@@ -86,6 +88,76 @@ namespace Es.Udc.DotNet.PracticaMAD.Test.SERVICES
             finally
             {
                 TestManager.ClearNInjectKernel(kernel);
+            }
+        }
+
+        [TestMethod]
+        public void BusquedasCompartenPaginasYExpulsanLaMenosReciente()
+        {
+            using (IKernel kernel = TestManager.ConfigureNInjectKernel())
+            {
+                var contexto = kernel.Get<DbContext>();
+                var catalogo = kernel.Get<IProductoService>();
+                var otraPeticion = kernel.Get<IProductoService>();
+                var usuarioService = kernel.Get<IUsuarioService>();
+                string prefijo = "cache" + Guid.NewGuid().ToString("N").Substring(0, 12);
+
+                using (DbContextTransaction transaccion = contexto.Database.BeginTransaction())
+                {
+                    long vendedorId = usuarioService.RegistrarUsuario(prefijo, "Clave123!", new DatosPerfilUsuario
+                    {
+                        Nombre = "Vendedor",
+                        Apellidos = "Caché",
+                        Correo = prefijo + "@example.invalid"
+                    });
+                    var categoria = new Categoria { Nombre = prefijo };
+                    contexto.Set<Categoria>().Add(categoria);
+                    contexto.SaveChanges();
+
+                    for (int i = 1; i <= 2; i++)
+                    {
+                        contexto.Set<Producto>().Add(new Producto
+                        {
+                            Nombre = prefijo + i,
+                            VendedorId = vendedorId,
+                            CategoriaId = categoria.CategoriaId,
+                            FechaAlta = new DateTime(2026, 1, i)
+                        });
+                    }
+                    contexto.SaveChanges();
+
+                    var registroSql = new StringBuilder();
+                    contexto.Database.Log = mensaje => registroSql.Append(mensaje);
+
+                    var primera = catalogo.FindProductosByKeyword(prefijo, 1, 1);
+                    Assert.AreEqual(prefijo + "2", primera.items.Single().Nombre);
+                    Assert.IsTrue(primera.existMoreItems);
+                    Assert.IsTrue(registroSql.Length > 0);
+                    primera.items.Single().Nombre = "Modificado fuera de la caché";
+
+                    registroSql.Clear();
+                    Assert.AreEqual(prefijo + "2", otraPeticion.FindProductosByKeyword(prefijo, 1, 1).items.Single().Nombre);
+                    var segunda = otraPeticion.FindProductosByKeyword(prefijo, 2, 1);
+                    Assert.AreEqual(prefijo + "1", segunda.items.Single().Nombre);
+                    Assert.IsFalse(segunda.existMoreItems);
+                    Assert.AreEqual(0, registroSql.Length);
+
+                    for (int i = 1; i <= 4; i++)
+                    {
+                        catalogo.FindProductosByKeyword(prefijo + "_ausente_" + i, 1, 1);
+                    }
+                    otraPeticion.FindProductosByKeyword(prefijo, 1, 1);
+                    catalogo.FindProductosByKeyword(prefijo + "_ausente_5", 1, 1);
+
+                    registroSql.Clear();
+                    catalogo.FindProductosByKeyword(prefijo, 1, 1);
+                    catalogo.FindProductosByKeyword(prefijo + "_ausente_2", 1, 1);
+                    Assert.AreEqual(0, registroSql.Length);
+                    catalogo.FindProductosByKeyword(prefijo + "_ausente_1", 1, 1);
+                    Assert.IsTrue(registroSql.Length > 0);
+
+                    transaccion.Rollback();
+                }
             }
         }
 

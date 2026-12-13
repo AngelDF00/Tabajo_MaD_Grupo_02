@@ -58,6 +58,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             kernel.Bind<IProductoDao>().
                 To<ProductoDaoEntityFramework>();
 
+            kernel.Bind<CacheBusquedasProductos>().ToSelf().InSingletonScope();
+
             kernel.Bind<IProductoService>().
                 To<ProductoService>();
 

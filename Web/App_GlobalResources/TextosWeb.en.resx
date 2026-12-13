@@ -384,6 +384,18 @@
   <data name="ComentarioEditarTituloPagina" xml:space="preserve">
     <value>Edit comment | MaD Marketplace</value>
   </data>
+  <data name="ComentarioEliminar" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="ComentarioEliminado" xml:space="preserve">
+    <value>The comment was deleted successfully.</value>
+  </data>
+  <data name="ComentarioEliminarSinPermiso" xml:space="preserve">
+    <value>You can only delete your own comments.</value>
+  </data>
+  <data name="ComentarioEliminarError" xml:space="preserve">
+    <value>The comment could not be deleted.</value>
+  </data>
   <data name="ComentarioReportar" xml:space="preserve">
     <value>Report comment</value>
   </data>

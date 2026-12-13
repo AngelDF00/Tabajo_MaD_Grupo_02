@@ -1,7 +1,6 @@
 using Es.Udc.DotNet.PracticaMAD.Model.DAO;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
-using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.EtiquetaService;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService;
 using Ninject;
 using System;
@@ -14,8 +13,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
     {
         [Inject]
         public IProductoService productoService { get; set; }
-        [Inject]
-        public IEtiquetaService etiquetaService { get; set; }
 
         public const int PAGE_SIZE = 3;
 
@@ -105,16 +102,5 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
             }
         }
 
-        protected bool ProductoTieneEtiquetas(object productoIdObj)
-        {
-            if (etiquetaService == null || productoIdObj == null)
-            {
-                return false;
-            }
-
-            long productoId = Convert.ToInt64(productoIdObj);
-            var etiquetas = etiquetaService.ObtenerEtiquetasPorProducto(productoId);
-            return etiquetas != null && etiquetas.Count > 0;
-        }
     }
 }

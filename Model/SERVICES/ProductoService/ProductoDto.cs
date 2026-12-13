@@ -17,5 +17,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService
         public string SeudonimoVendedor { get; set; }
 
         public bool TieneComentarios { get; set; }
+
+        public bool TieneEtiquetas { get; set; }
+
+        internal ProductoDto Copiar()
+        {
+            return (ProductoDto)MemberwiseClone();
+        }
     }
 }

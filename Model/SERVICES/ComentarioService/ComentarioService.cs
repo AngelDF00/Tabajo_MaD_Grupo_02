@@ -2,7 +2,7 @@
 using Es.Udc.DotNet.PracticaMAD.Model.DAO.EtiquetaDao;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.Exceptions;
-using Ninject;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService;
 using System;
 using System.Collections.Generic;
 
@@ -14,11 +14,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
         private readonly IEtiquetaDao etiquetaDao;
         private readonly IProductoDao productoDao;
 
-        public ComentarioService(IComentarioDao comentarioDao, IEtiquetaDao etiquetaDao, IProductoDao productoDao)
+        private readonly CacheBusquedasProductos cache;
+
+        public ComentarioService(IComentarioDao comentarioDao, IEtiquetaDao etiquetaDao,
+            IProductoDao productoDao, CacheBusquedasProductos cache)
         {
             this.comentarioDao = comentarioDao;
             this.etiquetaDao = etiquetaDao;
             this.productoDao = productoDao;
+            this.cache = cache;
         }
 
         public long CreateComentario(long userId, long productoId, string texto, List<string> nombresEtiquetas)
@@ -46,6 +50,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
                 comentarioDao.Update(comentario);
             }
 
+            cache.InvalidarProducto(productoId);
             return comentario.ComentarioId;
         }
 
@@ -58,7 +63,9 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
                 throw new UnauthorizedAccessException("ComentarioService.DeleteComentario.PermissionException");
             }
 
+            long productoId = comentario.ProductoId;
             comentarioDao.Remove(comentarioId);
+            cache.InvalidarProducto(productoId);
         }
 
         public void UpdateComentario(long userId, string nuevoTexto, long comentarioId, List<string> nombresEtiquetas = null)
@@ -91,6 +98,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
             }
 
             comentarioDao.Update(comentario);
+            if (nombresEtiquetas != null)
+            {
+                cache.InvalidarProducto(comentario.ProductoId);
+            }
         }
 
         public Block<ComentarioDto> FindComentariosByProducto(long productoId, int page, int count)

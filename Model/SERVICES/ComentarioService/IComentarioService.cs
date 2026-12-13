@@ -14,7 +14,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
 
         /// <exception cref="System.UnauthorizedAccessException">Se produce cuando el usuario no es el autor del comentario.</exception>
         /// <exception cref="Es.Udc.DotNet.ModelUtil.Exceptions.InstanceNotFoundException">El comentario no existe.</exception>
-        /// <exception cref="System.Data.Entity.Infrastructure.DbUpdateException">No se puede borrar el comentario porque tiene reportes asociados.</exception>
+        /// <exception cref="System.Data.Entity.Infrastructure.DbUpdateException">La base de datos rechaza el borrado del comentario.</exception>
         /// <exception cref="Es.Udc.DotNet.ModelUtil.Exceptions.InternalErrorException">El DAO no puede ejecutar el borrado en el estado actual.</exception>
         /// <exception cref="System.Data.Entity.Core.EntityException">Entity Framework no puede acceder a la base de datos o ejecutar una consulta.</exception>
         void DeleteComentario(long userId, long comentarioId);

@@ -7,6 +7,7 @@ using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.Exceptions;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ReporteService;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Ninject;
@@ -62,6 +63,39 @@ namespace Es.Udc.DotNet.PracticaMAD.Test.SERVICES
             finally
             {
                 TestManager.ClearNInjectKernel(kernel);
+            }
+        }
+
+        [TestMethod]
+        public void DeleteComentarioEliminaReportesYConservaLaEtiqueta()
+        {
+            using (IKernel kernel = TestManager.ConfigureNInjectKernel())
+            {
+                var contexto = kernel.Get<DbContext>();
+                var comentarioService = kernel.Get<IComentarioService>();
+                var usuarioService = kernel.Get<IUsuarioService>();
+                var reporteService = kernel.Get<IReporteService>();
+
+                using (DbContextTransaction transaccion = contexto.Database.BeginTransaction())
+                {
+                    Producto producto = CrearProducto(contexto, usuarioService);
+                    long autorId = CrearUsuario(usuarioService, "autor");
+                    string nombreEtiqueta = "borrado" + Guid.NewGuid().ToString("N");
+                    long comentarioId = comentarioService.CreateComentario(
+                        autorId, producto.ProductoId, "Comentario con reporte",
+                        new List<string> { nombreEtiqueta });
+                    long reporteId = reporteService.ReportarComentario(
+                        producto.VendedorId, comentarioId, "Motivo de prueba", 3);
+
+                    Assert.AreEqual("Comentario con reporte", comentarioService.find(comentarioId).Texto);
+
+                    comentarioService.DeleteComentario(autorId, comentarioId);
+
+                    Assert.IsFalse(contexto.Set<Comentario>().Any(c => c.ComentarioId == comentarioId));
+                    Assert.IsFalse(contexto.Set<Reporte>().Any(r => r.ReporteId == reporteId));
+                    Assert.IsTrue(contexto.Set<Etiqueta>().Any(e => e.Nombre == nombreEtiqueta));
+                    transaccion.Rollback();
+                }
             }
         }
 

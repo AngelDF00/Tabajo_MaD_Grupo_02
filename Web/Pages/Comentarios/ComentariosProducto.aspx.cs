@@ -6,6 +6,9 @@ using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.EtiquetaService;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService;
 using Ninject;
 using System;
+using System.Data.Entity.Core;
+using System.Data.Entity.Infrastructure;
+using System.Drawing;
 using System.Globalization;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -35,16 +38,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
                 return;
             }
 
-            if (Request.QueryString["verEtiquetas"] == "1" && etiquetaService != null)
-            {
-                var etiquetasProducto = etiquetaService.ObtenerEtiquetasPorProducto(productoId);
-                if (etiquetasProducto != null && etiquetasProducto.Count > 0)
-                {
-                    rptEtiquetasProducto.DataSource = etiquetasProducto;
-                    rptEtiquetasProducto.DataBind();
-                    pnlEtiquetasProducto.Visible = true;
-                }
-            }
+            CargarEtiquetas(productoId);
 
             if (IsPostBack)
             {
@@ -161,14 +155,49 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
                 return;
             }
 
-            ComentarioService.DeleteComentario(usuarioId, comentarioId);
+            try
+            {
+                ComentarioService.DeleteComentario(usuarioId, comentarioId);
 
-            int paginaActual = ViewState["page"] is int pagina
-                ? pagina
-                : 1;
+                int paginaActual = ViewState["page"] is int pagina ? pagina : 1;
+                CargarComentarios(productoId, paginaActual);
+                CargarEtiquetas(productoId);
+                MostrarResultadoBorrado("ComentarioEliminado", true);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MostrarResultadoBorrado("ComentarioEliminarSinPermiso");
+            }
+            catch (InstanceNotFoundException)
+            {
+                MostrarResultadoBorrado("EditarComentarioNoExiste");
+            }
+            catch (Exception ex) when (ex is DbUpdateException || ex is EntityException || ex is InternalErrorException)
+            {
+                MostrarResultadoBorrado("ComentarioEliminarError");
+            }
 
-            CargarComentarios(productoId, paginaActual);
             actualizarComentarios.Update();
+        }
+
+        private void CargarEtiquetas(long productoId)
+        {
+            if (Request.QueryString["verEtiquetas"] != "1" || etiquetaService == null)
+            {
+                return;
+            }
+
+            var etiquetasProducto = etiquetaService.ObtenerEtiquetasPorProducto(productoId);
+            rptEtiquetasProducto.DataSource = etiquetasProducto;
+            rptEtiquetasProducto.DataBind();
+            pnlEtiquetasProducto.Visible = etiquetasProducto != null && etiquetasProducto.Count > 0;
+        }
+
+        private void MostrarResultadoBorrado(string clave, bool exito = false)
+        {
+            lblBorrado.Text = Server.HtmlEncode((string)GetGlobalResourceObject("TextosWeb", clave));
+            lblBorrado.ForeColor = exito ? Color.Green : Color.Red;
+            lblBorrado.Visible = true;
         }
     }
 }

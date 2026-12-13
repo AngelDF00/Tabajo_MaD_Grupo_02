@@ -69,6 +69,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         protected global::System.Web.UI.UpdatePanel actualizarComentarios;
 
         /// <summary>
+        /// Control lblBorrado.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblBorrado;
+
+        /// <summary>
         /// Control lblSinComentarios.
         /// </summary>
         /// <remarks>

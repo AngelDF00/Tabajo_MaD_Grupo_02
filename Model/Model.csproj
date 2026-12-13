@@ -161,6 +161,7 @@
     <Compile Include="SERVICES\ComentarioService\IComentarioService.cs" />
     <Compile Include="SERVICES\EtiquetaService\EtiquetaService.cs" />
     <Compile Include="SERVICES\EtiquetaService\IEtiquetaService.cs" />
+    <Compile Include="SERVICES\ProductoService\CacheBusquedasProductos.cs" />
     <Compile Include="SERVICES\ProductoService\IProductoService.cs" />
     <Compile Include="SERVICES\ProductoService\ProductoDto.cs" />
     <Compile Include="SERVICES\ProductoService\ProductoService.cs" />

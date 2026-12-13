@@ -10,9 +10,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService
     {
         private readonly IProductoDao productoDao;
 
-        public ProductoService(IProductoDao productoDao)
+        private readonly CacheBusquedasProductos cache;
+
+        public ProductoService(IProductoDao productoDao, CacheBusquedasProductos cache)
         {
             this.productoDao = productoDao;
+            this.cache = cache;
         }
 
         public Producto FindById(long productoId)
@@ -20,43 +23,20 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService
             return productoDao.Find(productoId);
         }
 
-        public Block<ProductoDto> FindProductosByKeyword(
-            String keyword,
-            int page,
-            int count)
+        public Block<ProductoDto> FindProductosByKeyword(string keyword, int page, int count)
         {
-            int startIndex = (page - 1) * count;
-            IList<Producto> productos =
-                productoDao.FindByKeyword(keyword, startIndex, count + 1);
-
-            bool existMoreItems = productos.Count > count;
-
-            if (existMoreItems)
+            if (page < 1)
             {
-                productos.RemoveAt(count);
+                throw new ArgumentOutOfRangeException(nameof(page));
             }
 
-            IList<ProductoDto> productosDto = new List<ProductoDto>();
-
-            foreach (Producto producto in productos)
+            if (count < 1)
             {
-                productosDto.Add(new ProductoDto
-                {
-                    ProductoId = producto.ProductoId,
-                    Nombre = producto.Nombre,
-                    CategoriaNombre = producto.Categoria == null
-                        ? null
-                        : producto.Categoria.Nombre,
-                    FechaAlta = producto.FechaAlta,
-                    VendedorId = producto.VendedorId,
-                    SeudonimoVendedor = producto.Usuario == null
-                        ? null
-                        : producto.Usuario.Login,
-                    TieneComentarios = producto.Comentario != null && producto.Comentario.Count > 0
-                });
+                throw new ArgumentOutOfRangeException(nameof(count));
             }
 
-            return new Block<ProductoDto>(existMoreItems, productosDto);
+            string palabraClave = (keyword ?? string.Empty).Trim();
+            return cache.ObtenerPagina(palabraClave, page, count, () => productoDao.FindByKeyword(palabraClave));
         }
 
         public IList<Producto> findAll()

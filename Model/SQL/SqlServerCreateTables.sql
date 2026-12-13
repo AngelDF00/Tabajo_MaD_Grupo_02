@@ -167,11 +167,31 @@ BEGIN
         AutorId BIGINT NOT NULL,
         Motivo NVARCHAR(1000) NOT NULL,
         FechaCreacion DATETIME2(3) NOT NULL CONSTRAINT DF_Reporte_Fecha DEFAULT SYSUTCDATETIME(),
-        CONSTRAINT FK_Reporte_Comentario FOREIGN KEY (ComentarioId) REFERENCES dbo.Comentario(ComentarioId),
+        CONSTRAINT FK_Reporte_Comentario FOREIGN KEY (ComentarioId) REFERENCES dbo.Comentario(ComentarioId) ON DELETE CASCADE,
         CONSTRAINT FK_Reporte_Autor FOREIGN KEY (AutorId) REFERENCES dbo.Usuario(UsuarioId),
         CONSTRAINT UQ_Reporte_ComentarioAutor UNIQUE (ComentarioId, AutorId),
         CONSTRAINT CK_Reporte_MotivoNoVacio CHECK (LEN(LTRIM(RTRIM(Motivo))) > 0)
     );
+END;
+GO
+
+-- Actualizar instalaciones que ya tenían la clave externa sin borrado en cascada.
+IF EXISTS (
+    SELECT 1
+    FROM sys.foreign_keys
+    WHERE parent_object_id = OBJECT_ID(N'dbo.Reporte')
+      AND name = N'FK_Reporte_Comentario'
+      AND delete_referential_action <> 1
+)
+BEGIN
+    SET XACT_ABORT ON;
+    BEGIN TRANSACTION;
+
+    ALTER TABLE dbo.Reporte DROP CONSTRAINT FK_Reporte_Comentario;
+    ALTER TABLE dbo.Reporte WITH CHECK ADD CONSTRAINT FK_Reporte_Comentario
+        FOREIGN KEY (ComentarioId) REFERENCES dbo.Comentario(ComentarioId) ON DELETE CASCADE;
+
+    COMMIT TRANSACTION;
 END;
 GO
 

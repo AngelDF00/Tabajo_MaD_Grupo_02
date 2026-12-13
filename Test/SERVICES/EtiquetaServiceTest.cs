@@ -5,6 +5,7 @@ using System.Linq;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.EtiquetaService;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Ninject;
@@ -94,6 +95,54 @@ namespace Es.Udc.DotNet.PracticaMAD.Test.SERVICES
             finally
             {
                 TestManager.ClearNInjectKernel(kernel);
+            }
+        }
+
+        [TestMethod]
+        public void EditarEtiquetasActualizaLaBusquedaYElListadoPorEtiqueta()
+        {
+            using (IKernel kernel = TestManager.ConfigureNInjectKernel())
+            {
+                var contexto = kernel.Get<DbContext>();
+                var comentarioService = kernel.Get<IComentarioService>();
+                var etiquetaService = kernel.Get<IEtiquetaService>();
+                var productoService = kernel.Get<IProductoService>();
+                var usuarioService = kernel.Get<IUsuarioService>();
+
+                using (DbContextTransaction transaccion = contexto.Database.BeginTransaction())
+                {
+                    Producto producto = CrearProducto(contexto, usuarioService);
+                    long autorId = CrearUsuario(usuarioService, "etiquetas");
+                    string sufijo = Guid.NewGuid().ToString("N");
+                    string anterior = "anterior" + sufijo;
+                    string nueva = "nueva" + sufijo;
+
+                    var resultado = productoService.FindProductosByKeyword(producto.Nombre, 1, 1).items.Single();
+                    Assert.IsFalse(resultado.TieneComentarios);
+                    Assert.IsFalse(resultado.TieneEtiquetas);
+
+                    long comentarioId = comentarioService.CreateComentario(autorId, producto.ProductoId,
+                        "Comentario inicial", new List<string> { anterior });
+                    resultado = productoService.FindProductosByKeyword(producto.Nombre, 1, 1).items.Single();
+                    Assert.IsTrue(resultado.TieneComentarios);
+                    Assert.IsTrue(resultado.TieneEtiquetas);
+
+                    comentarioService.UpdateComentario(autorId, "Texto editado", comentarioId,
+                        new List<string> { nueva });
+
+                    Assert.AreEqual(nueva,
+                        etiquetaService.ObtenerEtiquetasPorProducto(producto.ProductoId).Single().Nombre);
+                    Assert.AreEqual(0, etiquetaService.ObtenerComentariosPorEtiqueta(anterior, 1, 10).items.Count);
+                    var bloque = etiquetaService.ObtenerComentariosPorEtiqueta(nueva, 1, 10);
+                    Assert.AreEqual(comentarioId, bloque.items.Single().ComentarioId);
+                    Assert.IsFalse(bloque.existMoreItems);
+
+                    comentarioService.UpdateComentario(autorId, "Sin etiquetas", comentarioId, new List<string>());
+                    Assert.IsFalse(productoService.FindProductosByKeyword(producto.Nombre, 1, 1)
+                        .items.Single().TieneEtiquetas);
+                    Assert.AreEqual(0, etiquetaService.ObtenerEtiquetasPorProducto(producto.ProductoId).Count);
+                    transaccion.Rollback();
+                }
             }
         }
 

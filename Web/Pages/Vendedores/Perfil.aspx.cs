@@ -58,11 +58,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
 
                 if (Request.QueryString["valorado"] == "1")
                 {
-                    string mensajeExito = GetGlobalResourceObject("TextosWeb", "ValorarExito") as string;
                     lblExito.Text = Server.HtmlEncode(
-                        !string.IsNullOrWhiteSpace(mensajeExito)
-                            ? mensajeExito
-                            : "La valoración se ha registrado correctamente.");
+                        (string)GetGlobalResourceObject("TextosWeb", "ValorarExito"));
                     lblExito.Visible = true;
                 }
 
@@ -119,11 +116,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 {
                     if (total > 0)
                     {
-                        string textoVerTodas = GetGlobalResourceObject("TextosWeb", "VendedorVerTodasValoraciones") as string;
-                        lnkVerTodasValoraciones.Text = !string.IsNullOrWhiteSpace(textoVerTodas)
-                            ? textoVerTodas
-                            : "Ver todas las valoraciones";
-
                         string extraProducto = tieneProductoValido ? "&productoId=" + productoId : string.Empty;
                         lnkVerTodasValoraciones.NavigateUrl = string.Format(
                             "~/Pages/Vendedores/Perfil.aspx?vendedorId={0}&verTodas=1{1}#valoraciones",

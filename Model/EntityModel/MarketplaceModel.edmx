@@ -168,7 +168,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Reporte_Comentario">
-          <End Role="Comentario" Type="Self.Comentario" Multiplicity="1" />
+          <End Role="Comentario" Type="Self.Comentario" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="Reporte" Type="Self.Reporte" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Comentario">
@@ -418,7 +420,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Reporte_Comentario">
-          <End Role="Comentario" Type="Es.Udc.DotNet.PracticaMAD.Model.Entities.Comentario" Multiplicity="1" />
+          <End Role="Comentario" Type="Es.Udc.DotNet.PracticaMAD.Model.Entities.Comentario" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="Reporte" Type="Es.Udc.DotNet.PracticaMAD.Model.Entities.Reporte" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Comentario">
@@ -599,22 +603,30 @@
       </DesignerInfoPropertySet>
     </edmx:Options>
     <edmx:Diagrams >
-      <edmx:Diagram DiagramId="7c1dd765733b4391b42435fbc9b3fac1" Name="Diagram1">
-        <edmx:EntityTypeShape EntityType="Es.Udc.DotNet.PracticaMAD.Model.Entities.Categoria" Width="1.5" PointX="3.75" PointY="0.75" IsExpanded="true" />
-        <edmx:EntityTypeShape EntityType="Es.Udc.DotNet.PracticaMAD.Model.Entities.Comentario" Width="1.5" PointX="3" PointY="3.125" IsExpanded="true" />
+      <edmx:Diagram DiagramId="7c1dd765733b4391b42435fbc9b3fac1" Name="Diagram1" ZoomLevel="70">
+        <edmx:EntityTypeShape EntityType="Es.Udc.DotNet.PracticaMAD.Model.Entities.Categoria" Width="1.5" PointX="6" PointY="0.5" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Es.Udc.DotNet.PracticaMAD.Model.Entities.Comentario" Width="1.5" PointX="3" PointY="2.5" IsExpanded="true" />
         <edmx:EntityTypeShape EntityType="Es.Udc.DotNet.PracticaMAD.Model.Entities.Producto" Width="1.5" PointX="6" PointY="3.125" IsExpanded="true" />
-        <edmx:EntityTypeShape EntityType="Es.Udc.DotNet.PracticaMAD.Model.Entities.Reporte" Width="1.5" PointX="8.25" PointY="3.375" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Es.Udc.DotNet.PracticaMAD.Model.Entities.Reporte" Width="1.5" PointX="8.375" PointY="3.125" IsExpanded="true" />
         <edmx:EntityTypeShape EntityType="Es.Udc.DotNet.PracticaMAD.Model.Entities.Usuario" Width="1.5" PointX="0.75" PointY="2.875" IsExpanded="true" />
-        <edmx:EntityTypeShape EntityType="Es.Udc.DotNet.PracticaMAD.Model.Entities.Valoracion" Width="1.5" PointX="11.25" PointY="3.25" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Es.Udc.DotNet.PracticaMAD.Model.Entities.Valoracion" Width="1.5" PointX="11.25" PointY="2.875" IsExpanded="true" />
         <edmx:AssociationConnector Association="Es.Udc.DotNet.PracticaMAD.Model.Entities.FK_Producto_Categoria" ManuallyRouted="false" />
         <edmx:AssociationConnector Association="Es.Udc.DotNet.PracticaMAD.Model.Entities.FK_Comentario_Autor" ManuallyRouted="false" />
         <edmx:AssociationConnector Association="Es.Udc.DotNet.PracticaMAD.Model.Entities.FK_Comentario_Producto" ManuallyRouted="false" />
         <edmx:AssociationConnector Association="Es.Udc.DotNet.PracticaMAD.Model.Entities.FK_Reporte_Comentario" ManuallyRouted="false" />
         <edmx:AssociationConnector Association="Es.Udc.DotNet.PracticaMAD.Model.Entities.FK_Producto_Vendedor" ManuallyRouted="false" />
         <edmx:AssociationConnector Association="Es.Udc.DotNet.PracticaMAD.Model.Entities.FK_Valoracion_Producto" ManuallyRouted="false" />
-        <edmx:AssociationConnector Association="Es.Udc.DotNet.PracticaMAD.Model.Entities.FK_Reporte_Autor" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="Es.Udc.DotNet.PracticaMAD.Model.Entities.FK_Reporte_Autor" ManuallyRouted="true" >
+          <edmx:ConnectorPoint PointX="2.25" PointY="6.1653450520833326" />
+          <edmx:ConnectorPoint PointX="2.4970668750000002" PointY="6.1653450520833326" />
+          <edmx:ConnectorPoint PointX="2.4970668750000002" PointY="6.4222892847036315" />
+          <edmx:ConnectorPoint PointX="3.7291666666666665" PointY="6.4222892847036306" />
+          <edmx:ConnectorPoint PointX="3.8958333333333335" PointY="6.4222892847036315" />
+          <edmx:ConnectorPoint PointX="9.125" PointY="6.4222892847036315" />
+          <edmx:ConnectorPoint PointX="9.125" PointY="5.4898893229166656" />
+        </edmx:AssociationConnector>
         <edmx:AssociationConnector Association="Es.Udc.DotNet.PracticaMAD.Model.Entities.FK_Valoracion_Autor" ManuallyRouted="false" />
-        <edmx:EntityTypeShape EntityType="Es.Udc.DotNet.PracticaMAD.Model.Entities.Etiqueta" Width="1.5" PointX="5.25" PointY="6.75" />
+        <edmx:EntityTypeShape EntityType="Es.Udc.DotNet.PracticaMAD.Model.Entities.Etiqueta" Width="1.5" PointX="3.125" PointY="6.75" />
         <edmx:AssociationConnector Association="Es.Udc.DotNet.PracticaMAD.Model.Entities.ComentarioEtiqueta" />
       </edmx:Diagram>
     </edmx:Diagrams>

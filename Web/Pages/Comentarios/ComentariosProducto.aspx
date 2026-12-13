@@ -57,6 +57,8 @@
         <asp:UpdatePanel ID="actualizarComentarios" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
             <ContentTemplate>
                 <div class="lista-comentarios" aria-live="polite">
+                    <asp:Label ID="lblBorrado" runat="server" Visible="false"
+                        EnableViewState="False" role="status" />
                     <asp:Label ID="lblSinComentarios" runat="server" Visible="false"
                         Text="<%$ Resources:TextosWeb, ComentariosSinResultados %>" />
 
@@ -81,7 +83,7 @@
                                         Text="<%$ Resources:TextosWeb, ComentarioReportar %>"
                                         NavigateUrl='<%# string.Format("~/Pages/Comentarios/Reportar.aspx?comentarioId={0}&productoId={1}", Eval("ComentarioId"), Request.QueryString["productoId"]) %>' />
                                     <asp:Button ID="btnEliminar" runat="server"
-                                        Text="Eliminar"
+                                        Text="<%$ Resources:TextosWeb, ComentarioEliminar %>"
                                         CausesValidation="false"
                                         CommandArgument='<%# Eval("ComentarioId") %>'
                                         OnCommand="EliminarComentario"
