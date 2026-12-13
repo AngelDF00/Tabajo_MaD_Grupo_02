@@ -21,8 +21,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         {
             if (!long.TryParse(Request.QueryString["productoId"], out long productoId) || productoId <= 0)
             {
-                lblEstado.Visible = true;
-                grvComentarios.Visible = false;
+                /*lblEstado.Visible = true;
+                grvComentarios.Visible = false;*/
                 return;
             }
 
@@ -30,12 +30,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
             {
                 ViewState["page"] = 1;
 
-                int page = (int)ViewState["page"];
+                int page = 1;
 
-                string idProducto = productoId.ToString(CultureInfo.InvariantCulture);
-                lnkVolverProducto.NavigateUrl = "~/Pages/Productos/Detalle.aspx?productoId=" + idProducto;
+                lnkVolverProducto.NavigateUrl = "~/Pages/Productos/Detalle.aspx?productoId=" + productoId.ToString(CultureInfo.InvariantCulture);
                 lnkVolverProducto.Visible = true;
-                lnkAnadirComentario.NavigateUrl = "~/Pages/Comentarios/Nuevo.aspx?productoId=" + idProducto;
+                lnkAnadirComentario.NavigateUrl = "~/Pages/Comentarios/Nuevo.aspx?productoId=" + productoId.ToString(CultureInfo.InvariantCulture);
                 lnkAnadirComentario.Visible = true;
 
                 var comentarios = ComentarioService.FindComentariosByProducto(productoId, page, PAGE_SIZE);
@@ -55,7 +54,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         protected override void OnPreRender(EventArgs e)
         {
 
-            btnRight.Visible = true;
+            btnRight.Visible = (bool)ViewState["existMoreItems"];
+            btnLeft.Visible = (int)ViewState["page"] > 1;
             litPage.Text = string.Format((string)GetGlobalResourceObject("TextosWeb", "BuscarPagina"), ViewState["page"]);
 
             base.OnPreRender(e);

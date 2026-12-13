@@ -2,7 +2,25 @@
 
 <asp:Content ID="ContenidoPagina" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <style>
-        .paginacion-comentarios > :last-child {
+        .resultados-busqueda {
+            display: inline-grid;
+            grid-template-columns: max-content;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .resultados-busqueda > table {
+            width: 100%;
+        }
+
+        .paginacion-productos {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .paginacion-productos > :last-child {
             text-align: right;
         }
     </style>
@@ -21,62 +39,63 @@
             EnableViewState="False" role="status" Text="<%$ Resources:TextosWeb, ComentarioCreado %>" />
         <asp:Label ID="lblEstado" runat="server" ForeColor="Red" Visible="false"
             Text="<%$ Resources:TextosWeb, ProductoInvalido %>" />
-        <asp:GridView ID="grvComentarios" runat="server" AutoGenerateColumns="false"
-            EmptyDataText="<%$ Resources:TextosWeb, ComentariosSinResultados %>">
-            <Columns>
-                <asp:BoundField DataField="Texto" HeaderText="<%$ Resources:TextosWeb, Comentario %>" />
-                <asp:BoundField DataField="NombreAutor" HeaderText="<%$ Resources:TextosWeb, Autor %>" />
-                <asp:BoundField DataField="FechaCreacion" HeaderText="<%$ Resources:TextosWeb, Fecha %>"
-                    DataFormatString="{0:g}" />
-                 <asp:TemplateField
-                     HeaderStyle-HorizontalAlign="Right"
-                     ItemStyle-HorizontalAlign="Right">
-                     <ItemTemplate>
-                         <asp:Button
-                             ID="btnEditar"
-                             runat="server"
-                             Text="<%$ Resources:TextosWeb, Editar %>"
-                             CausesValidation="false"
-                             Visible='<%# PuedeEditarComentario(Eval("AutorId")) %>' 
-                             PostBackUrl='<%# "~/Pages/Comentarios/Editar.aspx?comentarioId=" + Eval("ComentarioId") %>' />
-                     </ItemTemplate>
-                 </asp:TemplateField>
-                <asp:TemplateField HeaderText="<%$ Resources:TextosWeb, ComentarioReportar %>">
-                    <ItemTemplate>
-                        <asp:Label ID="lblEnRevision" runat="server"
-                            Visible='<%# Eval("enRevision") %>'
-                            Text='<%$ Resources:TextosWeb, ReportarYaEnRevision %>'
-                            ForeColor="OrangeRed" />
-                        <asp:HyperLink ID="lnkReportar" runat="server"
-                            Visible='<%# PuedeReportarComentario(Eval("AutorId"), Eval("enRevision")) %>'
-                            Text="<%$ Resources:TextosWeb, ComentarioReportar %>"
-                            NavigateUrl='<%# string.Format("~/Pages/Comentarios/Reportar.aspx?comentarioId={0}&productoId={1}", Eval("ComentarioId"), Request.QueryString["productoId"]) %>' />
-                    </ItemTemplate>
-                </asp:TemplateField>
-            </Columns>
-        </asp:GridView>
+        
+        <div class="resultados-busqueda">
+            <asp:GridView ID="grvComentarios" runat="server" AutoGenerateColumns="false"
+                EmptyDataText="<%$ Resources:TextosWeb, ComentariosSinResultados %>">
+                <Columns>
+                    <asp:BoundField DataField="Texto" HeaderText="<%$ Resources:TextosWeb, Comentario %>" />
+                    <asp:BoundField DataField="NombreAutor" HeaderText="<%$ Resources:TextosWeb, Autor %>" />
+                    <asp:BoundField DataField="FechaCreacion" HeaderText="<%$ Resources:TextosWeb, Fecha %>"
+                        DataFormatString="{0:g}" />
+                     <asp:TemplateField
+                         HeaderStyle-HorizontalAlign="Right"
+                         ItemStyle-HorizontalAlign="Right">
+                         <ItemTemplate>
+                             <asp:Button
+                                 ID="btnEditar"
+                                 runat="server"
+                                 Text="<%$ Resources:TextosWeb, Editar %>"
+                                 CausesValidation="false"
+                                 Visible='<%# PuedeEditarComentario(Eval("AutorId")) %>' 
+                                 PostBackUrl='<%# "~/Pages/Comentarios/Editar.aspx?comentarioId=" + Eval("ComentarioId") %>' />
+                         </ItemTemplate>
+                     </asp:TemplateField>
+                    <asp:TemplateField HeaderText="<%$ Resources:TextosWeb, ComentarioReportar %>">
+                        <ItemTemplate>
+                            <asp:Label ID="lblEnRevision" runat="server"
+                                Visible='<%# Eval("enRevision") %>'
+                                Text='<%$ Resources:TextosWeb, ReportarYaEnRevision %>'
+                                ForeColor="OrangeRed" />
+                            <asp:HyperLink ID="lnkReportar" runat="server"
+                                Visible='<%# PuedeReportarComentario(Eval("AutorId"), Eval("enRevision")) %>'
+                                Text="<%$ Resources:TextosWeb, ComentarioReportar %>"
+                                NavigateUrl='<%# string.Format("~/Pages/Comentarios/Reportar.aspx?comentarioId={0}&productoId={1}", Eval("ComentarioId"), Request.QueryString["productoId"]) %>' />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                </Columns>
+            </asp:GridView>
 
-        <div class="paginacion-comentarios">
-            <div>
+            <div class="paginacion-comentarios">
                 <asp:Button
                     ID="btnLeft"
                     runat="server"
-                    Text="&lt;" ToolTip="<%$ Resources:TextosWeb, BuscarAnterior %>"
-                    OnClick="btnLeft_click" />
-            </div>
+                    Text="&lt;"
+                    ToolTip="<%$ Resources:TextosWeb, BuscarAnterior %>"
+                    OnClick="btnLeft_click"
+                    CausesValidation="false" />
 
-            <div>
                 <asp:Literal
                     ID="litPage"
                     runat="server" />
-            </div>
 
-            <div>
                 <asp:Button
                     ID="btnRight"
                     runat="server"
-                    Text="&gt;" ToolTip="<%$ Resources:TextosWeb, BuscarSiguiente %>"
-                    OnClick="btnRight_click" />
+                    Text="&gt;"
+                    ToolTip="<%$ Resources:TextosWeb, BuscarSiguiente %>"
+                    OnClick="btnRight_click"
+                    CausesValidation="false" />
             </div>
         </div>
     </main>
