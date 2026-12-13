@@ -24,6 +24,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         protected global::System.Web.UI.WebControls.HyperLink lnkVolverComentarios;
 
         /// <summary>
+        /// Control pnlFormularioComentario.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlFormularioComentario;
+
+        /// <summary>
         /// Control lblComent.
         /// </summary>
         /// <remarks>
@@ -31,8 +40,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblComent;
-
-        protected global::System.Web.UI.WebControls.Panel pnlFormularioComentario;
 
         /// <summary>
         /// Control txtComent.
