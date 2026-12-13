@@ -25,8 +25,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.NubeEtiquetas
             {
                 return;
             }
-
-            //CargarNube();
         }
 
         protected override void OnPreRender(EventArgs e)

@@ -27,7 +27,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Productos
 
             try
             {
-                // Ajusta el nombre del método si en tu IProductoService se llama distinto
                 Producto producto = ProductoService.FindById(productoId);
 
                 lblNombreProducto.Text = Server.HtmlEncode(producto.Nombre);
