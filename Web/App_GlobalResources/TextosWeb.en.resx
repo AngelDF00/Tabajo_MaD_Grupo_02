@@ -594,4 +594,7 @@
 	<data name="Volver" xml:space="preserve">
     <value>Back</value>
   </data>
+  <data name="Editar" xml:space="preserve">
+    <value>Edit</value>
+  </data>
 </root>
