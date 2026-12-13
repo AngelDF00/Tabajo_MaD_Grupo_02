@@ -131,6 +131,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
                 OcultarFormularioConEnlace(
                     ObtenerTexto("ReportarNoExiste", "El comentario indicado ya no existe."));
             }
+            catch (InvalidOperationException ex)
+            {
+                MostrarError(string.IsNullOrWhiteSpace(ex.Message)
+                    ? ObtenerTexto("ReportarPropioComentario", "No puedes reportar tu propio comentario.")
+                    : ex.Message);
+            }
             catch (DbEntityValidationException)
             {
                 MostrarError(ObtenerTexto("ReportarMotivoLongitud", "El motivo es obligatorio y no puede superar los 1000 caracteres."));
@@ -171,6 +177,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
                 {
                     lblTextoComentario.Text = Server.HtmlEncode(comentario.Texto);
                     pnlTextoComentario.Visible = true;
+                }
+
+                if (Request.IsAuthenticated &&
+                    long.TryParse(User.Identity.Name, out long usuarioActualId) &&
+                    comentario.AutorId == usuarioActualId)
+                {
+                    OcultarFormularioConEnlace(
+                        ObtenerTexto("ReportarPropioComentario", "No puedes reportar tu propio comentario."));
+                    return;
                 }
 
                 if (comentario.enRevision)

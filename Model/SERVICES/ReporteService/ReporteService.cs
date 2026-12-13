@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.DAO;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 
@@ -14,7 +10,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ReporteService
         private readonly IReporteDao reporteDao;
         private readonly IComentarioDao comentarioDao;
 
-        // Inyección por constructor para que Ninject le pase las instancias automáticamente
         public ReporteService(IReporteDao reporteDao, IComentarioDao comentarioDao)
         {
             this.reporteDao = reporteDao;
@@ -23,6 +18,17 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ReporteService
 
         public long ReportarComentario(long autorId, long comentarioId, string motivo, int umbralRevision)
         {
+            Comentario comentario = comentarioDao.Find(comentarioId);
+            if (comentario == null)
+            {
+                throw new InstanceNotFoundException(comentarioId, typeof(Comentario).FullName);
+            }
+
+            if (comentario.AutorId == autorId)
+            {
+                throw new InvalidOperationException("Un usuario no puede reportar su propio comentario.");
+            }
+
             if (reporteDao.Exists(comentarioId, autorId))
             {
                 throw new ComentarioYaReportadoException(comentarioId, autorId);
@@ -39,14 +45,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ReporteService
             reporteDao.Create(reporte);
 
             int totalReportes = reporteDao.CountByComentarioId(comentarioId);
-            if (totalReportes >= umbralRevision)
+            if (totalReportes >= umbralRevision && !comentario.EnRevision)
             {
-                Comentario comentario = comentarioDao.Find(comentarioId);
-                if (comentario != null && !comentario.EnRevision)
-                {
-                    comentario.EnRevision = true;
-                    comentarioDao.Update(comentario);
-                }
+                comentario.EnRevision = true;
+                comentarioDao.Update(comentario);
             }
 
             return reporte.ReporteId;

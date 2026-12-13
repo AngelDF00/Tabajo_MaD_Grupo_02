@@ -1,15 +1,10 @@
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService;
-using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService;
-using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService;
-using Ninject;
 using Ninject;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
@@ -74,10 +69,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
                 long productoId = long.Parse(Request.QueryString["productoId"]);
 
                 Block<ComentarioDto> pageBlock =
-                ComentarioService.FindComentariosByProducto(
-                    productoId,
-                    (int)ViewState["page"],
-                    PAGE_SIZE);
+                    ComentarioService.FindComentariosByProducto(
+                        productoId,
+                        (int)ViewState["page"],
+                        PAGE_SIZE);
 
                 ViewState["existMoreItems"] = pageBlock.existMoreItems;
 
@@ -93,11 +88,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
                 ViewState["page"] = (int)ViewState["page"] + 1;
                 long productoId = long.Parse(Request.QueryString["productoId"]);
 
-                Block <ComentarioDto> pageBlock =
-                ComentarioService.FindComentariosByProducto(
-                    productoId,
-                    (int)ViewState["page"],
-                    PAGE_SIZE);
+                Block<ComentarioDto> pageBlock =
+                    ComentarioService.FindComentariosByProducto(
+                        productoId,
+                        (int)ViewState["page"],
+                        PAGE_SIZE);
 
                 ViewState["existMoreItems"] = pageBlock.existMoreItems;
 
@@ -115,6 +110,24 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
             }
 
             return Convert.ToInt64(autorId) == usuarioId;
+        }
+
+        protected bool PuedeReportarComentario(object autorId, object enRevision)
+        {
+            if (enRevision != null && Convert.ToBoolean(enRevision))
+            {
+                return false;
+            }
+
+            if (Request.IsAuthenticated &&
+                autorId != null &&
+                long.TryParse(User.Identity.Name, out long usuarioId) &&
+                Convert.ToInt64(autorId) == usuarioId)
+            {
+                return false;
+            }
+
+            return true;
         }
     }
 }

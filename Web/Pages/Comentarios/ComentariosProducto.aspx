@@ -48,7 +48,7 @@
                             Text='<%$ Resources:TextosWeb, ReportarYaEnRevision %>'
                             ForeColor="OrangeRed" />
                         <asp:HyperLink ID="lnkReportar" runat="server"
-                            Visible='<%# !(bool)Eval("enRevision") %>'
+                            Visible='<%# PuedeReportarComentario(Eval("AutorId"), Eval("enRevision")) %>'
                             Text="<%$ Resources:TextosWeb, ComentarioReportar %>"
                             NavigateUrl='<%# string.Format("~/Pages/Comentarios/Reportar.aspx?comentarioId={0}&productoId={1}", Eval("ComentarioId"), Request.QueryString["productoId"]) %>' />
                     </ItemTemplate>
@@ -77,7 +77,7 @@
                     runat="server"
                     Text="&gt;" ToolTip="<%$ Resources:TextosWeb, BuscarSiguiente %>"
                     OnClick="btnRight_click" />
+            </div>
         </div>
     </main>
 </asp:Content>
-
