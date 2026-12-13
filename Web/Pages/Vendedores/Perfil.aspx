@@ -107,5 +107,6 @@
                 </asp:UpdatePanel>
             </section>
         </asp:Panel>
+        </asp:Panel>
     </main>
 </asp:Content>

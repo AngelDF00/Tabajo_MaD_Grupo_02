@@ -15,6 +15,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
     {
 
         /// <summary>
+        /// Control scriptValoraciones.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.ScriptManager scriptValoraciones;
+
+        /// <summary>
         /// Control lblError.
         /// </summary>
         /// <remarks>
@@ -22,12 +31,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblError;
-
-        protected global::System.Web.UI.ScriptManager scriptValoraciones;
-        protected global::System.Web.UI.UpdatePanel actualizarValoraciones;
-        protected global::System.Web.UI.WebControls.Label lblErrorValoraciones;
-        protected global::System.Web.UI.WebControls.Panel pnlPaginacion;
-        protected global::System.Web.UI.WebControls.Literal litPagina;
 
         /// <summary>
         /// Control lblExito.
@@ -46,6 +49,24 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlPerfil;
+
+        /// <summary>
+        /// Control enlaceVolverProducto.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl enlaceVolverProducto;
+
+        /// <summary>
+        /// Control lnkVolverProducto.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkVolverProducto;
 
         /// <summary>
         /// Control lblLoginVendedor.
@@ -83,9 +104,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lnkValorarProducto;
 
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl enlaceVolverProducto;
-        protected global::System.Web.UI.WebControls.HyperLink lnkVolverProducto;
-
         /// <summary>
         /// Control lnkVerTodasValoraciones.
         /// </summary>
@@ -103,6 +121,24 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlValoraciones;
+
+        /// <summary>
+        /// Control actualizarValoraciones.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel actualizarValoraciones;
+
+        /// <summary>
+        /// Control lblErrorValoraciones.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblErrorValoraciones;
 
         /// <summary>
         /// Control lblSinValoraciones.
@@ -123,6 +159,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         protected global::System.Web.UI.WebControls.Repeater rptValoraciones;
 
         /// <summary>
+        /// Control pnlPaginacion.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlPaginacion;
+
+        /// <summary>
         /// Control btnPaginaAnterior.
         /// </summary>
         /// <remarks>
@@ -130,6 +175,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnPaginaAnterior;
+
+        /// <summary>
+        /// Control litPagina.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litPagina;
 
         /// <summary>
         /// Control btnPaginaSiguiente.
