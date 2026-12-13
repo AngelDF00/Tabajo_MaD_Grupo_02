@@ -28,6 +28,18 @@
                 <asp:BoundField DataField="NombreAutor" HeaderText="<%$ Resources:TextosWeb, Autor %>" />
                 <asp:BoundField DataField="FechaCreacion" HeaderText="<%$ Resources:TextosWeb, Fecha %>"
                     DataFormatString="{0:g}" />
+                <asp:TemplateField HeaderText="<%$ Resources:TextosWeb, ComentarioReportar %>">
+                    <ItemTemplate>
+                        <asp:Label ID="lblEnRevision" runat="server"
+                            Visible='<%# Eval("enRevision") %>'
+                            Text='<%$ Resources:TextosWeb, ReportarYaEnRevision %>'
+                            ForeColor="OrangeRed" />
+                        <asp:HyperLink ID="lnkReportar" runat="server"
+                            Visible='<%# !(bool)Eval("enRevision") %>'
+                            Text="<%$ Resources:TextosWeb, ComentarioReportar %>"
+                            NavigateUrl='<%# string.Format("~/Pages/Comentarios/Reportar.aspx?comentarioId={0}&productoId={1}", Eval("ComentarioId"), Request.QueryString["productoId"]) %>' />
+                    </ItemTemplate>
+                </asp:TemplateField>
             </Columns>
         </asp:GridView>
 

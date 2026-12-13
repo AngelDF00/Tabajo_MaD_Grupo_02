@@ -546,4 +546,52 @@
   <data name="RegistroGoogleDuplicado" xml:space="preserve">
     <value>El nombre de usuario, el correo o la cuenta de Google ya están en uso.</value>
   </data>
+  <data name="ErrorInternoTitulo" xml:space="preserve">
+    <value>Error interno</value>
+  </data>
+  <data name="ErrorInternoMensaje" xml:space="preserve">
+    <value>Tu solucitud no puedo completarse. Intentalo de nuevo en unos minutos</value>
+  </data>
+  <data name="ReportarComentarioInvalido" xml:space="preserve">
+    <value>El comentario especificado no es válido.</value>
+  </data>
+  <data name="ReportarDuplicado" xml:space="preserve">
+    <value>Ya has reportado este comentario anteriormente.</value>
+  </data>
+  <data name="ReportarEnviar" xml:space="preserve">
+    <value>Enviar reporte </value>
+  </data>
+  <data name="ReportarErrorBaseDatos" xml:space="preserve">
+    <value>No se ha podido acceder a la base de datos en este momento. </value>
+  </data>
+  <data name="ReportarErrorGeneral" xml:space="preserve">
+    <value>Ha ocurrido un error al registrar el reporte. </value>
+  </data>
+  <data name="ReportarErrorServicio" xml:space="preserve">
+    <value>El servicio de reportes no está disponible. </value>
+  </data>
+  <data name="ReportarExito" xml:space="preserve">
+    <value>El reporte se ha registrado correctamente. </value>
+  </data>
+  <data name="ReportarMotivoLabel" xml:space="preserve">
+    <value>Motivo del reporte </value>
+  </data>
+  <data name="ReportarMotivoLongitud" xml:space="preserve">
+    <value>El motivo es obligatorio y no puede superar los 1000 caracteres. </value>
+  </data>
+  <data name="ReportarMotivoRequerido" xml:space="preserve">
+    <value>Debes indicar un motivo para el reporte.</value>
+  </data>
+  <data name="ReportarNoExiste" xml:space="preserve">
+    <value>El comentario indicado ya no existe.</value>
+  </data>
+  <data name="ReportarRequiereAcceso" xml:space="preserve">
+    <value>Debes iniciar sesión para reportar un comentario. </value>
+  </data>
+  <data name="ReportarYaEnRevision" xml:space="preserve">
+    <value>Este comentario ya se encuentra en revisión.</value>
+  </data>
+  <data name="Volver" xml:space="preserve">
+    <value>Volver</value>
+  </data>
 </root>
