@@ -51,24 +51,22 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
 
             if (!IsPostBack)
             {
+                lnkVolverComentarios.NavigateUrl = UrlComentarios(productoId);
+                lnkVolverComentarios.Visible = true;
+
                 try
                 {
-                    if (EsVendedorDelProducto(User, ProductoService.FindById(productoId).VendedorId))
+                    if (ProductoService != null &&
+                        EsVendedorDelProducto(User, ProductoService.FindById(productoId).VendedorId))
                     {
                         BloquearFormulario("ComentarioProductoPropio");
+                        return;
                     }
                 }
                 catch (InstanceNotFoundException)
                 {
                     BloquearFormulario("ProductoNoExiste");
-                }
-            }
-            if (!IsPostBack)
-            {
-                if (long.TryParse(Request.QueryString["productoId"], out long productoId) && productoId > 0)
-                {
-                    lnkVolverComentarios.NavigateUrl = UrlComentarios(productoId);
-                    lnkVolverComentarios.Visible = true;
+                    return;
                 }
 
                 CargarEtiquetasExistentes();

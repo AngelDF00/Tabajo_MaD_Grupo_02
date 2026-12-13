@@ -633,7 +633,6 @@
   <data name="EtiquetasExistentes" xml:space="preserve">
     <value>Etiquetas existentes</value>
   </data>
-</root>
   <data name="VendedorErrorValoraciones" xml:space="preserve">
     <value>No se han podido cargar las valoraciones.</value>
   </data>

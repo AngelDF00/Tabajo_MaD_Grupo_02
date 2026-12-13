@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Web.UI.WebControls;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
@@ -92,12 +93,9 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 if (!esPropioPerfil && tieneProductoValido)
                 {
                     lnkVolverProducto.NavigateUrl = "~/Pages/Productos/Detalle.aspx?productoId=" +
-                        productoId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                        productoId.ToString(CultureInfo.InvariantCulture);
                     enlaceVolverProducto.Visible = true;
-                }
 
-                if (!esPropioPerfil && hayProducto)
-                {
                     lnkValorarProducto.NavigateUrl = string.Format(
                         "~/Pages/Vendedores/Valorar.aspx?productoId={0}",
                         productoId);
@@ -105,6 +103,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 }
                 else
                 {
+                    enlaceVolverProducto.Visible = false;
                     lnkValorarProducto.Visible = false;
                 }
 
@@ -116,22 +115,16 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                     ? string.Format("{0:0.00} / 5", media.Value)
                     : (string)GetGlobalResourceObject("TextosWeb", "VendedorMediaSinVotos");
 
-                string extraProducto = tieneProductoValido ? "&productoId=" + productoId : string.Empty;
-
                 if (!mostrarListado)
                 {
                     if (total > 0)
                     {
                         string textoVerTodas = GetGlobalResourceObject("TextosWeb", "VendedorVerTodasValoraciones") as string;
-                        if (!string.IsNullOrWhiteSpace(textoVerTodas))
-                        {
-                            lnkVerTodasValoraciones.Text = textoVerTodas;
-                        }
-                        else
-                        {
-                            lnkVerTodasValoraciones.Text = "Ver todas las valoraciones";
-                        }
+                        lnkVerTodasValoraciones.Text = !string.IsNullOrWhiteSpace(textoVerTodas)
+                            ? textoVerTodas
+                            : "Ver todas las valoraciones";
 
+                        string extraProducto = tieneProductoValido ? "&productoId=" + productoId : string.Empty;
                         lnkVerTodasValoraciones.NavigateUrl = string.Format(
                             "~/Pages/Vendedores/Perfil.aspx?vendedorId={0}&verTodas=1{1}#valoraciones",
                             vendedorId,
@@ -144,21 +137,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 }
 
                 pnlValoraciones.Visible = true;
-
-                Block<Valoracion> bloqueValoraciones =
-                    ValoracionService.ObtenerValoracionesVendedor(vendedorId, page, TamanoPagina);
-
-                if (bloqueValoraciones.items == null || bloqueValoraciones.items.Count == 0)
-                {
-                    lblSinValoraciones.Visible = true;
-                }
-                else
-                {
-                    rptValoraciones.DataSource = bloqueValoraciones.items;
-                    rptValoraciones.DataBind();
-                }
-
-                ConfigurarPaginacion(vendedorId, page, bloqueValoraciones.existMoreItems, extraProducto);
+                CargarValoraciones(vendedorId, page);
             }
             catch (InstanceNotFoundException)
             {
@@ -170,9 +149,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             }
         }
 
-        private void ConfigurarPaginacion(long vendedorId, int page, bool existMoreItems, string extraProducto)
-        {
-            if (page > 1)
         protected void CambiarPagina(object sender, CommandEventArgs e)
         {
             if (!(ViewState["PaginaValoraciones"] is int actual) ||
@@ -188,22 +164,20 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             }
             catch (Exception)
             {
-                lnkPaginaAnterior.NavigateUrl = string.Format(
-                    "~/Pages/Vendedores/Perfil.aspx?vendedorId={0}&verTodas=1&page={1}{2}#valoraciones",
-                    vendedorId,
-                    page - 1,
-                    extraProducto);
-                lnkPaginaAnterior.Visible = true;
-            }
                 lblErrorValoraciones.Visible = true;
             }
         }
 
         private void CargarValoraciones(long vendedorId, int pagina)
         {
+            if (pagina < 1)
+            {
+                pagina = 1;
+            }
+
             Block<Valoracion> bloque =
                 ValoracionService.ObtenerValoracionesVendedor(vendedorId, pagina, TamanoPagina);
-            bool hayValoraciones = bloque.items.Count > 0;
+            bool hayValoraciones = bloque.items != null && bloque.items.Count > 0;
 
             lblErrorValoraciones.Visible = false;
             lblSinValoraciones.Visible = !hayValoraciones;
@@ -215,15 +189,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             btnPaginaSiguiente.Visible = bloque.existMoreItems;
             pnlPaginacion.Visible = pagina > 1 || hayValoraciones;
             litPagina.Text = string.Format((string)GetGlobalResourceObject("TextosWeb", "BuscarPagina"), pagina);
-            if (existMoreItems)
-            {
-                lnkPaginaSiguiente.NavigateUrl = string.Format(
-                    "~/Pages/Vendedores/Perfil.aspx?vendedorId={0}&verTodas=1&page={1}{2}#valoraciones",
-                    vendedorId,
-                    page + 1,
-                    extraProducto);
-                lnkPaginaSiguiente.Visible = true;
-            }
         }
 
         private void MostrarError(string mensaje)
