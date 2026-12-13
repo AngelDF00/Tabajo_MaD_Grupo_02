@@ -1,6 +1,11 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ComentariosProducto.aspx.cs" Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios.ComentariosProducto" MasterPageFile="~/Site.Master" Title="<%$ Resources:TextosWeb, ComentariosTituloPagina %>" %>
 
 <asp:Content ID="ContenidoPagina" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <style>
+        .paginacion-comentarios > :last-child {
+            text-align: right;
+        }
+    </style>
     <main>
         <p>
             <asp:HyperLink ID="lnkVolverProducto" runat="server" Visible="false"
@@ -25,6 +30,29 @@
                     DataFormatString="{0:g}" />
             </Columns>
         </asp:GridView>
+
+        <div class="paginacion-comentarios">
+            <div>
+                <asp:Button
+                    ID="btnLeft"
+                    runat="server"
+                    Text="&lt;" ToolTip="<%$ Resources:TextosWeb, BuscarAnterior %>"
+                    OnClick="btnLeft_click" />
+            </div>
+
+            <div>
+                <asp:Literal
+                    ID="litPage"
+                    runat="server" />
+            </div>
+
+            <div>
+                <asp:Button
+                    ID="btnRight"
+                    runat="server"
+                    Text="&gt;" ToolTip="<%$ Resources:TextosWeb, BuscarSiguiente %>"
+                    OnClick="btnRight_click" />
+        </div>
     </main>
 </asp:Content>
 

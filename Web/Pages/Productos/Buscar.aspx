@@ -101,6 +101,7 @@
                             runat="server"
                             Text="<%$ Resources:TextosWeb, VerComentarios %>"
                             CausesValidation="false"
+                            Visible='<%# Convert.ToBoolean(Eval("tieneComentarios")) %>'
                             PostBackUrl='<%# "~/Pages/Comentarios/ComentariosProducto.aspx?productoId=" + Eval("ProductoId") %>' />
                     </ItemTemplate>
                 </asp:TemplateField>

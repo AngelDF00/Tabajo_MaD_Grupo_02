@@ -50,7 +50,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService
                     FechaAlta = producto.FechaAlta,
                     SeudonimoVendedor = producto.Usuario == null
                         ? null
-                        : producto.Usuario.Login
+                        : producto.Usuario.Login,
+                    TieneComentarios = producto.Comentario != null && producto.Comentario.Count > 0
                 });
             }
 
