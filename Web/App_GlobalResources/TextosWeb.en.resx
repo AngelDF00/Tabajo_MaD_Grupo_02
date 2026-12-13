@@ -597,4 +597,28 @@
   <data name="Editar" xml:space="preserve">
     <value>Edit</value>
   </data>
+  <data name="Confirmar" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="EditarComentarioExito" xml:space="preserve">
+    <value>The comment was updated successfully.</value>
+  </data>
+  <data name="EditarComentarioNoExiste" xml:space="preserve">
+    <value>The specified comment does not exist.</value>
+  </data>
+  <data name="EditarComentarioSinPermiso" xml:space="preserve">
+    <value>You can only edit your own comments.</value>
+  </data>
+  <data name="EditarComentarioEnRevision" xml:space="preserve">
+    <value>You cannot edit a comment under review.</value>
+  </data>
+  <data name="EditarComentarioError" xml:space="preserve">
+    <value>The comment could not be edited.</value>
+  </data>
+  <data name="ReportarPropioComentario" xml:space="preserve">
+    <value>You cannot report your own comment.</value>
+  </data>
+  <data name="ValorarPropioProducto" xml:space="preserve">
+    <value>You cannot rate one of your own products.</value>
+  </data>
 </root>

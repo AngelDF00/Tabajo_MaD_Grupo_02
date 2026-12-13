@@ -1,5 +1,6 @@
 ﻿using Es.Udc.DotNet.PracticaMAD.Model.DAO;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioDao;
 using System;
 using System.Collections.Generic;
@@ -41,8 +42,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ValoracionService
 
             if (producto.VendedorId == autorId)
             {
-                throw new InvalidOperationException(
-                    "Un vendedor no puede valorarse a sí mismo.");
+                throw new AutovaloracionException();
             }
 
             if (valoracionDao.ExistsByProductoAndAutor(productoId, autorId))

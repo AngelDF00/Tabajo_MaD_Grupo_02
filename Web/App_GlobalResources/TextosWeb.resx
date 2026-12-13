@@ -597,4 +597,28 @@
 	<data name="Editar" xml:space="preserve">
     <value>Editar</value>
   </data>
+  <data name="Confirmar" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="EditarComentarioExito" xml:space="preserve">
+    <value>El comentario se ha editado correctamente.</value>
+  </data>
+  <data name="EditarComentarioNoExiste" xml:space="preserve">
+    <value>El comentario indicado no existe.</value>
+  </data>
+  <data name="EditarComentarioSinPermiso" xml:space="preserve">
+    <value>Solo puedes editar tus propios comentarios.</value>
+  </data>
+  <data name="EditarComentarioEnRevision" xml:space="preserve">
+    <value>No puedes editar un comentario en revisión.</value>
+  </data>
+  <data name="EditarComentarioError" xml:space="preserve">
+    <value>No se ha podido editar el comentario.</value>
+  </data>
+  <data name="ReportarPropioComentario" xml:space="preserve">
+    <value>No puedes reportar tu propio comentario.</value>
+  </data>
+  <data name="ValorarPropioProducto" xml:space="preserve">
+    <value>No puedes valorar uno de tus propios productos.</value>
+  </data>
 </root>

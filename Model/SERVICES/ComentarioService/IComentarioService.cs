@@ -26,8 +26,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService
         /// <exception cref="System.Data.Entity.Core.EntityException">Entity Framework no puede acceder a la base de datos o ejecutar una consulta.</exception>
         void UpdateComentario(long userId, string nuevoTexto, long comentarioId, List<string> nombresEtiquetas = null);
 
+        /// <exception cref="System.Data.Entity.Core.EntityException">Entity Framework no puede consultar los comentarios del producto.</exception>
         Block<ComentarioDto> FindComentariosByProducto(long productoId, int page, int count);
 
+        /// <exception cref="Es.Udc.DotNet.ModelUtil.Exceptions.InstanceNotFoundException">El DAO no encuentra el comentario.</exception>
+        /// <exception cref="System.Collections.Generic.KeyNotFoundException">El DAO devuelve un comentario nulo.</exception>
+        /// <exception cref="System.Data.Entity.Core.EntityException">Entity Framework no puede consultar el comentario.</exception>
         ComentarioDto find(long comentarioId);
     }
 }

@@ -27,6 +27,12 @@ Cuando un visitante solicita una acción privada, Forms Authentication lo envía
 
 El cliente web necesita los orígenes permitidos en Google Auth Platform y su ID público en `GoogleClientId`. [Configuración oficial de Google](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) · [Validación de tokens de identidad](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token)
 
+### Comprobación manual
+
+Se inició la prueba en **Inicio**. Desde **Acceder** se abrió **Registrarse** y se completó el alta con Google. MaD creó la cuenta y volvió a **Acceso**. Allí se seleccionó **Acceder con Google** con la misma cuenta y se comprobó que la sesión se abrió correctamente.
+
+Para repetir la prueba en la defensa, el origen autorizado en Google Auth Platform debe coincidir con el esquema, el host y el puerto de la dirección que muestra IIS Express en el navegador. El recorrido comienza en la página `Inicio.aspx`.
+
 ## Compilación e instalación
 
 Restaura NuGet y compila `MAD-Template.sln` en Visual Studio con .NET Framework 4.8. Los tres proyectos se compilan en `Debug` y `Release`. Prepara la instancia `SQLEXPRESS` y ejecuta los scripts del [README](../README.md) en orden. Arranca `Web` con IIS Express y ejecuta las pruebas desde Visual Studio contra la base separada.
@@ -35,4 +41,4 @@ Restaura NuGet y compila `MAD-Template.sln` en Visual Studio con .NET Framework 
 
 - El reloj del equipo debe estar sincronizado para validar las fechas del token de Google. Si aparece `JWT is not yet valid`, comprueba la hora de Windows y vuelve a iniciar el flujo.
 - La vinculación de Google a un usuario local preexistente queda fuera del flujo actual. La coincidencia de correo por sí sola no concede acceso a esa cuenta.
-- La edición y el reporte de comentarios todavía tienen pantallas pendientes. La ruta de reporte puede conservarse al pasar por Acceso, pero el formulario está por implementar.
+- Falta la opción de eliminar comentarios propios desde la web.

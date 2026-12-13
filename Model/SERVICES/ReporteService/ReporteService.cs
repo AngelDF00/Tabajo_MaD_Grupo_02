@@ -2,6 +2,7 @@
 using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.DAO;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.Exceptions;
 
 namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ReporteService
 {
@@ -26,7 +27,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ReporteService
 
             if (comentario.AutorId == autorId)
             {
-                throw new InvalidOperationException("Un usuario no puede reportar su propio comentario.");
+                throw new AutorreporteException();
             }
 
             if (reporteDao.Exists(comentarioId, autorId))

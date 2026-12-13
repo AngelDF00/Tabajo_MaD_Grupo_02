@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ValoracionService;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
 using Ninject;
@@ -72,7 +73,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                     usuarioActualId == VendedorId)
                 {
                     pnlFormularioValoracion.Visible = false;
-                    MostrarError("Un vendedor no puede valorarse a sí mismo.");
+                    MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarPropioProducto"));
                 }
             }
             catch (InstanceNotFoundException)
@@ -135,12 +136,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             {
                 MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarDatosNoDisponibles"));
             }
-            catch (InvalidOperationException ex)
+            catch (AutovaloracionException)
             {
-                string mensaje = ex.Message.IndexOf("sí mismo", StringComparison.OrdinalIgnoreCase) >= 0
-                    ? ex.Message
-                    : (string)GetGlobalResourceObject("TextosWeb", "ValorarDuplicada");
-                MostrarError(mensaje);
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarPropioProducto"));
+            }
+            catch (InvalidOperationException)
+            {
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarDuplicada"));
             }
             catch (Exception)
             {
