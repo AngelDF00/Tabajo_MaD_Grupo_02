@@ -10,10 +10,14 @@
 
     <asp:Label ID="lblMensaje" runat="server" Visible="false" EnableViewState="False" />
 
-    <asp:Repeater ID="rptComentarios" runat="server">
+    <asp:Repeater ID="rptComentarios" runat="server" OnItemDataBound="rptComentarios_ItemDataBound">
         <ItemTemplate>
             <article style="border-bottom: 1px solid #ddd; padding: 10px 0;">
                 <p><strong><%#: Eval("Texto") %></strong></p>
+                <p>
+                    <span>Producto:</span>
+                    <asp:HyperLink ID="lnkProducto" runat="server" />
+                </p>
                 <small>
                     <asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, Fecha %>" />: <%#: Eval("FechaCreacion", "{0:g}") %>
                 </small>

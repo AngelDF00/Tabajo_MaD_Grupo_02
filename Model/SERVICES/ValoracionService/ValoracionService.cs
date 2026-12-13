@@ -39,6 +39,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ValoracionService
                 throw new KeyNotFoundException("El usuario autor no existe.");
             }
 
+            if (producto.VendedorId == autorId)
+            {
+                throw new InvalidOperationException(
+                    "Un vendedor no puede valorarse a sí mismo.");
+            }
+
             if (valoracionDao.ExistsByProductoAndAutor(productoId, autorId))
             {
                 throw new InvalidOperationException(

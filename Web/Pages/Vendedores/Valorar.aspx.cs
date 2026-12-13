@@ -63,6 +63,17 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 PerfilUsuario vendedor = UsuarioService.ObtenerPerfil(VendedorId);
                 lblLoginVendedor.Text = Server.HtmlEncode(vendedor.Login);
                 lblProductoId.Text = ProductoId.ToString();
+
+                long usuarioActualId;
+                if (User != null &&
+                    User.Identity != null &&
+                    User.Identity.IsAuthenticated &&
+                    long.TryParse(User.Identity.Name, out usuarioActualId) &&
+                    usuarioActualId == VendedorId)
+                {
+                    pnlFormularioValoracion.Visible = false;
+                    MostrarError("Un vendedor no puede valorarse a sí mismo.");
+                }
             }
             catch (InstanceNotFoundException)
             {
@@ -124,9 +135,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             {
                 MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarDatosNoDisponibles"));
             }
-            catch (InvalidOperationException)
+            catch (InvalidOperationException ex)
             {
-                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarDuplicada"));
+                string mensaje = ex.Message.IndexOf("sí mismo", StringComparison.OrdinalIgnoreCase) >= 0
+                    ? ex.Message
+                    : (string)GetGlobalResourceObject("TextosWeb", "ValorarDuplicada");
+                MostrarError(mensaje);
             }
             catch (Exception)
             {
