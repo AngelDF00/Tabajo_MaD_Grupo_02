@@ -24,6 +24,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         protected global::System.Web.UI.WebControls.Label lblError;
 
         /// <summary>
+        /// Control lblExito.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblExito;
+
+        /// <summary>
         /// Control pnlPerfil.
         /// </summary>
         /// <remarks>
@@ -67,6 +76,24 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink lnkValorarProducto;
+
+        /// <summary>
+        /// Control lnkVerTodasValoraciones.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkVerTodasValoraciones;
+
+        /// <summary>
+        /// Control pnlValoraciones.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlValoraciones;
 
         /// <summary>
         /// Control lblSinValoraciones.

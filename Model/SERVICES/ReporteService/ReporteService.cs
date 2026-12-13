@@ -35,6 +35,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ReporteService
                 throw new ComentarioYaReportadoException(comentarioId, autorId);
             }
 
+            if (comentario.EnRevision)
+            {
+                throw new InvalidOperationException("El comentario ya se encuentra en revisión.");
+            }
+
             Reporte reporte = new Reporte()
             {
                 ComentarioId = comentarioId,

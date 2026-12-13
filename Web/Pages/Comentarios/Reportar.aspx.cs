@@ -1,22 +1,22 @@
-using System;
-using System.Configuration;
-using System.Data.Entity.Core;
-using System.Data.Entity.Infrastructure;
-using System.Data.Entity.Validation;
-using System.Linq;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ReporteService;
 using Ninject;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data.Entity.Core;
+using System.Data.Entity.Infrastructure;
+using System.Data.Entity.Validation;
+using System.Linq;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
 {
     public partial class Reportar : System.Web.UI.Page
     {
         private const int UmbralRevisionPorDefecto = 3;
-        private const int TamanoBusquedaComentarios = 100;
 
         [Inject]
         public IReporteService ReporteService { get; set; }
@@ -127,7 +127,17 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
             {
                 MostrarError(ObtenerTexto("ReportarDuplicado"));
             }
+            catch (ComentarioEnRevisionException)
+            {
+                OcultarFormularioConEnlace(
+                    ObtenerTexto("ReportarYaEnRevision"));
+            }
             catch (InstanceNotFoundException)
+            {
+                OcultarFormularioConEnlace(
+                    ObtenerTexto("ReportarNoExiste"));
+            }
+            catch (KeyNotFoundException)
             {
                 OcultarFormularioConEnlace(
                     ObtenerTexto("ReportarNoExiste"));
@@ -156,19 +166,23 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
 
         private void CargarInfoComentarioSiDisponible()
         {
-            if (ComentarioService == null || ProductoId <= 0)
+            if (ComentarioService == null)
             {
                 return;
             }
 
             try
             {
-                Block<ComentarioDto> bloque = ComentarioService.FindComentariosByProducto(
-                    ProductoId, 1, TamanoBusquedaComentarios);
-
-                ComentarioDto comentario = bloque?.items?.FirstOrDefault(c => c.ComentarioId == ComentarioId);
+                ComentarioDto comentario = ComentarioService.find(ComentarioId);
                 if (comentario == null)
                 {
+                    OcultarFormularioConEnlace(ObtenerTexto("ReportarNoExiste"));
+                    return;
+                }
+
+                if (ProductoId > 0 && !PerteneceAlProducto(ComentarioId, ProductoId))
+                {
+                    OcultarFormularioConEnlace(ObtenerTexto("ReportarComentarioInvalido"));
                     return;
                 }
 
@@ -193,9 +207,44 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
                         ObtenerTexto("ReportarYaEnRevision"));
                 }
             }
+            catch (Es.Udc.DotNet.ModelUtil.Exceptions.InstanceNotFoundException)
+            {
+                OcultarFormularioConEnlace(ObtenerTexto("ReportarNoExiste"));
+            }
+            catch (System.Collections.Generic.KeyNotFoundException)
+            {
+                OcultarFormularioConEnlace(ObtenerTexto("ReportarNoExiste"));
+            }
             catch (Exception)
             {
-                // Si no se puede precargar el texto, se permite continuar con el formulario por ID.
+                // Si falla una consulta no esperada al precargar, se permite continuar con el formulario por ID.
+            }
+        }
+
+        private bool PerteneceAlProducto(long comentarioId, long productoId)
+        {
+            int pagina = 1;
+            const int tamanoPagina = 50;
+
+            while (true)
+            {
+                Block<ComentarioDto> bloque = ComentarioService.FindComentariosByProducto(productoId, pagina, tamanoPagina);
+                if (bloque == null || bloque.items == null || bloque.items.Count == 0)
+                {
+                    return false;
+                }
+
+                if (bloque.items.Any(c => c.ComentarioId == comentarioId))
+                {
+                    return true;
+                }
+
+                if (!bloque.existMoreItems)
+                {
+                    return false;
+                }
+
+                pagina++;
             }
         }
 

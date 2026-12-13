@@ -594,7 +594,7 @@
   <data name="Volver" xml:space="preserve">
     <value>Volver</value>
   </data>
-	<data name="Editar" xml:space="preserve">
+  <data name="Editar" xml:space="preserve">
     <value>Editar</value>
   </data>
   <data name="Confirmar" xml:space="preserve">
@@ -620,5 +620,17 @@
   </data>
   <data name="ValorarPropioProducto" xml:space="preserve">
     <value>No puedes valorar uno de tus propios productos.</value>
+  </data>
+  <data name="VendedorVerTodasValoraciones" xml:space="preserve">
+    <value>Ver todas las valoraciones</value>
+  </data>
+  <data name="ValorarExito" xml:space="preserve">
+    <value>La valoración se ha registrado correctamente.</value>
+  </data>
+  <data name="VerEtiquetas" xml:space="preserve">
+    <value>Ver etiquetas</value>
+  </data>
+  <data name="EtiquetasExistentes" xml:space="preserve">
+    <value>Etiquetas existentes</value>
   </data>
 </root>

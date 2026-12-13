@@ -105,6 +105,21 @@
                             PostBackUrl='<%# "~/Pages/Comentarios/ComentariosProducto.aspx?productoId=" + Eval("ProductoId") %>' />
                     </ItemTemplate>
                 </asp:TemplateField>
+
+                <asp:TemplateField
+                    HeaderStyle-HorizontalAlign="Right"
+                    ItemStyle-HorizontalAlign="Right">
+                    <ItemTemplate>
+                        <asp:Button
+                            ID="btnVerEtiquetas"
+                            runat="server"
+                            Text="<%$ Resources:TextosWeb, VerEtiquetas %>"
+                            CausesValidation="false"
+                            Visible='<%# ProductoTieneEtiquetas(Eval("ProductoId")) %>'
+                           PostBackUrl='<%# "~/Pages/Comentarios/ComentariosProducto.aspx?productoId=" + Eval("ProductoId") %>' />
+                    </ItemTemplate>
+                </asp:TemplateField>
+
             </Columns>
         </asp:GridView>
 

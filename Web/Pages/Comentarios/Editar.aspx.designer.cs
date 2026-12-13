@@ -42,6 +42,51 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
         protected global::System.Web.UI.WebControls.TextBox txtComent;
 
         /// <summary>
+        /// Control pnlEtiquetasExistentes.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlEtiquetasExistentes;
+
+        /// <summary>
+        /// Control lblEtiquetasExistentes.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblEtiquetasExistentes;
+
+        /// <summary>
+        /// Control cblEtiquetas.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBoxList cblEtiquetas;
+
+        /// <summary>
+        /// Control lblEtiquetasNuevas.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblEtiquetasNuevas;
+
+        /// <summary>
+        /// Control txtEtiquetasNuevas.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtEtiquetasNuevas;
+
+        /// <summary>
         /// Control btnConfirmar.
         /// </summary>
         /// <remarks>

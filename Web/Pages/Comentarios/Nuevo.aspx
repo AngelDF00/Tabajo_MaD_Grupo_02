@@ -10,7 +10,13 @@
     </main>
 
     <asp:Label ID="lblComent" runat="server" AssociatedControlID="txtComent" Text="<%$ Resources:TextosWeb, Comentario %>"></asp:Label><br />
-    <asp:TextBox ID="txtComent" runat="server" height="150px" Width="300px" TextMode="MultiLine" /><br />
+    <asp:TextBox ID="txtComent" runat="server" height="150px" Width="300px" TextMode="MultiLine" /><br /><br />
+
+    <asp:Panel ID="pnlEtiquetasExistentes" runat="server" Visible="false">
+        <asp:Label ID="lblEtiquetasExistentes" runat="server" AssociatedControlID="cblEtiquetasExistentes"
+            Text="<%$ Resources:TextosWeb, EtiquetasExistentes %>" /><br />
+        <asp:CheckBoxList ID="cblEtiquetasExistentes" runat="server" RepeatDirection="Horizontal" RepeatColumns="4" /><br />
+    </asp:Panel>
 
     <asp:Label ID="lblEtiquetas" runat="server" AssociatedControlID="txtEtiquetas" Text="<%$ Resources:TextosWeb, Etiquetas %>"></asp:Label><br />
     <asp:TextBox ID="txtEtiquetas" runat="server" height="50px" Width="300px" TextMode="MultiLine" /><br />

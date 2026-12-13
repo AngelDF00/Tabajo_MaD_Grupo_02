@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
+using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.Exceptions;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ValoracionService;
 using Es.Udc.DotNet.PracticaMAD.Model.UsuarioService;
 using Ninject;
@@ -16,7 +18,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
         [Inject]
         public IUsuarioService UsuarioService { get; set; }
 
-        protected long VendedorId
+        [Inject]
+        public IProductoService ProductoService { get; set; }
+
+        protected long VendedorIdQuery
         {
             get
             {
@@ -47,30 +52,27 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 return;
             }
 
-            if (VendedorId <= 0 || ProductoId <= 0)
+            if (ProductoId <= 0)
             {
                 pnlFormularioValoracion.Visible = false;
                 MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarDatosInvalidos"));
                 return;
             }
 
-            lnkVolverPerfil.NavigateUrl = string.Format(
-                "~/Pages/Vendedores/Perfil.aspx?vendedorId={0}&productoId={1}",
-                VendedorId,
-                ProductoId);
-
             try
             {
-                PerfilUsuario vendedor = UsuarioService.ObtenerPerfil(VendedorId);
+                long vendedorRealId = ObtenerVendedorRealId();
+                lnkVolverPerfil.NavigateUrl = ResolverUrlPerfil(vendedorRealId);
+
+                PerfilUsuario vendedor = UsuarioService.ObtenerPerfil(vendedorRealId);
                 lblLoginVendedor.Text = Server.HtmlEncode(vendedor.Login);
                 lblProductoId.Text = ProductoId.ToString();
 
-                long usuarioActualId;
                 if (User != null &&
                     User.Identity != null &&
                     User.Identity.IsAuthenticated &&
-                    long.TryParse(User.Identity.Name, out usuarioActualId) &&
-                    usuarioActualId == VendedorId)
+                    long.TryParse(User.Identity.Name, out long usuarioActualId) &&
+                    usuarioActualId == vendedorRealId)
                 {
                     pnlFormularioValoracion.Visible = false;
                     MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarPropioProducto"));
@@ -80,6 +82,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             {
                 pnlFormularioValoracion.Visible = false;
                 MostrarError((string)GetGlobalResourceObject("TextosWeb", "VendedorNoExiste"));
+            }
+            catch (KeyNotFoundException)
+            {
+                pnlFormularioValoracion.Visible = false;
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarDatosNoDisponibles"));
             }
             catch (Exception)
             {
@@ -95,7 +102,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 return;
             }
 
-            if (VendedorId <= 0 || ProductoId <= 0)
+            if (ProductoId <= 0)
             {
                 MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarParametrosInvalidos"));
                 return;
@@ -115,13 +122,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             try
             {
                 long autorId = ObtenerUsuarioActualId();
+                long vendedorRealId = ObtenerVendedorRealId();
 
                 ValoracionService.ValorarVendedor(autorId, ProductoId, voto, comentario);
 
-                Response.Redirect(
-                    string.Format("~/Pages/Vendedores/Perfil.aspx?vendedorId={0}&productoId={1}#valoraciones",
-                        VendedorId, ProductoId),
-                    endResponse: false);
+                string urlRetorno = ResolverUrlPerfil(vendedorRealId, votoGuardado: true);
+                Response.Redirect(urlRetorno, endResponse: false);
                 Context.ApplicationInstance.CompleteRequest();
             }
             catch (UnauthorizedAccessException)
@@ -133,6 +139,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
                 MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarVotoInvalido"));
             }
             catch (KeyNotFoundException)
+            {
+                MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarDatosNoDisponibles"));
+            }
+            catch (InstanceNotFoundException)
             {
                 MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarDatosNoDisponibles"));
             }
@@ -148,6 +158,40 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Vendedores
             {
                 MostrarError((string)GetGlobalResourceObject("TextosWeb", "ValorarErrorRegistro"));
             }
+        }
+
+        private long ObtenerVendedorRealId()
+        {
+            if (ProductoService != null && ProductoId > 0)
+            {
+                Producto producto = ProductoService.FindById(ProductoId);
+                if (producto != null && producto.VendedorId > 0)
+                {
+                    return producto.VendedorId;
+                }
+            }
+
+            if (VendedorIdQuery > 0)
+            {
+                return VendedorIdQuery;
+            }
+
+            throw new KeyNotFoundException("No se ha podido determinar el vendedor del producto.");
+        }
+
+        private string ResolverUrlPerfil(long vendedorId, bool votoGuardado = false)
+        {
+            string baseUrl = string.Format(
+                "~/Pages/Vendedores/Perfil.aspx?vendedorId={0}&productoId={1}",
+                vendedorId,
+                ProductoId);
+
+            if (votoGuardado)
+            {
+                baseUrl += "&valorado=1";
+            }
+
+            return baseUrl + "#valoraciones";
         }
 
         private long ObtenerUsuarioActualId()
