@@ -430,6 +430,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Confirmar.
+        /// </summary>
+        internal static string Confirmar {
+            get {
+                return ResourceManager.GetString("Confirmar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Confirmar contraseña.
         /// </summary>
         internal static string ConfirmarContrasena {
@@ -993,15 +1002,6 @@ namespace Resources {
         internal static string Siguiente {
             get {
                 return ResourceManager.GetString("Siguiente", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a .
-        /// </summary>
-        internal static string String1 {
-            get {
-                return ResourceManager.GetString("String1", resourceCulture);
             }
         }
         
