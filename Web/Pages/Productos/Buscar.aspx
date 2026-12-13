@@ -123,7 +123,7 @@
                             Text="<%$ Resources:TextosWeb, VerEtiquetas %>"
                             CausesValidation="false"
                             Visible='<%# ProductoTieneEtiquetas(Eval("ProductoId")) %>'
-                           PostBackUrl='<%# "~/Pages/Comentarios/ComentariosProducto.aspx?productoId=" + Eval("ProductoId") %>' />
+                          PostBackUrl='<%# "~/Pages/Comentarios/ComentariosProducto.aspx?productoId=" + Eval("ProductoId") + "&verEtiquetas=1" %>' />
                     </ItemTemplate>
                 </asp:TemplateField>
 

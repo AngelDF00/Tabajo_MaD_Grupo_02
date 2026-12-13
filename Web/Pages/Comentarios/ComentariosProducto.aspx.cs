@@ -1,8 +1,9 @@
 using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.Entities;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
-using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ComentarioService;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.EtiquetaService;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES.ProductoService;
 using Ninject;
 using System;
 using System.Globalization;
@@ -21,6 +22,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
 
         [Inject]
         public IProductoService ProductoService { get; set; }
+        [Inject]
+        public IEtiquetaService etiquetaService { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -30,6 +33,17 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
                 rptComentarios.Visible = false;
                 pnlPaginacion.Visible = false;
                 return;
+            }
+
+            if (Request.QueryString["verEtiquetas"] == "1" && etiquetaService != null)
+            {
+                var etiquetasProducto = etiquetaService.ObtenerEtiquetasPorProducto(productoId);
+                if (etiquetasProducto != null && etiquetasProducto.Count > 0)
+                {
+                    rptEtiquetasProducto.DataSource = etiquetasProducto;
+                    rptEtiquetasProducto.DataBind();
+                    pnlEtiquetasProducto.Visible = true;
+                }
             }
 
             if (IsPostBack)

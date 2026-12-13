@@ -107,6 +107,24 @@
                                 CausesValidation="false" CommandArgument="1" OnCommand="CambiarPagina" />
                         </div>
                     </asp:Panel>
+                    <asp:Panel ID="pnlEtiquetasProducto" runat="server" Visible="false">
+                        <h3><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, Etiquetas %>" /></h3>
+                        <asp:Repeater ID="rptEtiquetasProducto" runat="server">
+                            <HeaderTemplate>
+                                <ul>
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <li>
+                                    <asp:HyperLink ID="lnkEtiqueta" runat="server"
+                                        Text='<%# Server.HtmlEncode(Convert.ToString(Eval("Nombre"))) %>'
+                                        NavigateUrl='<%# "~/Pages/Comentarios/PorEtiqueta.aspx?etiqueta=" + Server.UrlEncode(Convert.ToString(Eval("Nombre"))) %>' />
+                                </li>
+                            </ItemTemplate>
+                            <FooterTemplate>
+                                </ul>
+                            </FooterTemplate>
+                        </asp:Repeater>
+                    </asp:Panel>
                 </div>
             </ContentTemplate>
             <Triggers>
