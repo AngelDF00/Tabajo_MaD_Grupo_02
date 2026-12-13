@@ -88,6 +88,24 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a No se pudo verificar la cuenta de Google. Inténtalo de nuevo..
+        /// </summary>
+        internal static string AccesoGoogleInvalido {
+            get {
+                return ResourceManager.GetString("AccesoGoogleInvalido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Esta cuenta de Google aún no está registrada en MaD. Pulsa Registrarse para crearla..
+        /// </summary>
+        internal static string AccesoGoogleSinCuenta {
+            get {
+                return ResourceManager.GetString("AccesoGoogleSinCuenta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a ¿No estás registrado?.
         /// </summary>
         internal static string AccesoPreguntaRegistro {
@@ -124,6 +142,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Anterior.
+        /// </summary>
+        internal static string Anterior {
+            get {
+                return ResourceManager.GetString("Anterior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Apellidos.
         /// </summary>
         internal static string Apellidos {
@@ -133,11 +160,56 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Autor.
+        /// </summary>
+        internal static string Autor {
+            get {
+                return ResourceManager.GetString("Autor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Página anterior.
+        /// </summary>
+        internal static string BuscarAnterior {
+            get {
+                return ResourceManager.GetString("BuscarAnterior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Página: {0}.
+        /// </summary>
+        internal static string BuscarPagina {
+            get {
+                return ResourceManager.GetString("BuscarPagina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Página siguiente.
+        /// </summary>
+        internal static string BuscarSiguiente {
+            get {
+                return ResourceManager.GetString("BuscarSiguiente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a No se encontraron productos para esta búsqueda..
         /// </summary>
         internal static string BuscarSinResultados {
             get {
                 return ResourceManager.GetString("BuscarSinResultados", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Buscar productos | MaD Marketplace.
+        /// </summary>
+        internal static string BuscarTituloPagina {
+            get {
+                return ResourceManager.GetString("BuscarTituloPagina", resourceCulture);
             }
         }
         
@@ -214,7 +286,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Categoria.
+        ///   Busca una cadena traducida similar a Categoría.
         /// </summary>
         internal static string Categoria {
             get {
@@ -250,11 +322,74 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a El producto ha sido comentado.
+        ///   Busca una cadena traducida similar a Añadir comentario.
+        /// </summary>
+        internal static string ComentarioAnadir {
+            get {
+                return ResourceManager.GetString("ComentarioAnadir", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a El comentario se ha creado correctamente..
         /// </summary>
         internal static string ComentarioCreado {
             get {
                 return ResourceManager.GetString("ComentarioCreado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Crear comentario.
+        /// </summary>
+        internal static string ComentarioCrear {
+            get {
+                return ResourceManager.GetString("ComentarioCrear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Crear comentario | MaD Marketplace.
+        /// </summary>
+        internal static string ComentarioCrearTituloPagina {
+            get {
+                return ResourceManager.GetString("ComentarioCrearTituloPagina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Editar comentario.
+        /// </summary>
+        internal static string ComentarioEditar {
+            get {
+                return ResourceManager.GetString("ComentarioEditar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Editar comentario | MaD Marketplace.
+        /// </summary>
+        internal static string ComentarioEditarTituloPagina {
+            get {
+                return ResourceManager.GetString("ComentarioEditarTituloPagina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Reportar comentario.
+        /// </summary>
+        internal static string ComentarioReportar {
+            get {
+                return ResourceManager.GetString("ComentarioReportar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Reportar comentario | MaD Marketplace.
+        /// </summary>
+        internal static string ComentarioReportarTituloPagina {
+            get {
+                return ResourceManager.GetString("ComentarioReportarTituloPagina", resourceCulture);
             }
         }
         
@@ -264,6 +399,33 @@ namespace Resources {
         internal static string Comentarios {
             get {
                 return ResourceManager.GetString("Comentarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Este producto no tiene comentarios..
+        /// </summary>
+        internal static string ComentariosSinResultados {
+            get {
+                return ResourceManager.GetString("ComentariosSinResultados", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Comentarios | MaD Marketplace.
+        /// </summary>
+        internal static string ComentariosTituloPagina {
+            get {
+                return ResourceManager.GetString("ComentariosTituloPagina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Escribe un comentario antes de publicarlo..
+        /// </summary>
+        internal static string ComentarioTextoObligatorio {
+            get {
+                return ResourceManager.GetString("ComentarioTextoObligatorio", resourceCulture);
             }
         }
         
@@ -331,6 +493,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Editar.
+        /// </summary>
+        internal static string Editar {
+            get {
+                return ResourceManager.GetString("Editar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Editar perfil.
         /// </summary>
         internal static string EditarPerfil {
@@ -367,11 +538,74 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Comentarios con la etiqueta.
+        /// </summary>
+        internal static string EtiquetaEncabezado {
+            get {
+                return ResourceManager.GetString("EtiquetaEncabezado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a No se ha podido inicializar el servicio de etiquetas..
+        /// </summary>
+        internal static string EtiquetaErrorServicio {
+            get {
+                return ResourceManager.GetString("EtiquetaErrorServicio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a (ninguna).
+        /// </summary>
+        internal static string EtiquetaNinguna {
+            get {
+                return ResourceManager.GetString("EtiquetaNinguna", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a No se ha especificado ninguna etiqueta..
+        /// </summary>
+        internal static string EtiquetaNoIndicada {
+            get {
+                return ResourceManager.GetString("EtiquetaNoIndicada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Etiquetas.
         /// </summary>
         internal static string Etiquetas {
             get {
                 return ResourceManager.GetString("Etiquetas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a No hay comentarios asociados a esta etiqueta..
+        /// </summary>
+        internal static string EtiquetaSinComentarios {
+            get {
+                return ResourceManager.GetString("EtiquetaSinComentarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Comentarios por etiqueta | MaD Marketplace.
+        /// </summary>
+        internal static string EtiquetaTituloPagina {
+            get {
+                return ResourceManager.GetString("EtiquetaTituloPagina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Fecha.
+        /// </summary>
+        internal static string Fecha {
+            get {
+                return ResourceManager.GetString("Fecha", resourceCulture);
             }
         }
         
@@ -399,6 +633,33 @@ namespace Resources {
         internal static string Idioma {
             get {
                 return ResourceManager.GetString("Idioma", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Conocer la aplicación.
+        /// </summary>
+        internal static string InicioConocerAplicacion {
+            get {
+                return ResourceManager.GetString("InicioConocerAplicacion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Aquí podrás consultar productos, comentarios y valoraciones..
+        /// </summary>
+        internal static string InicioPresentacion {
+            get {
+                return ResourceManager.GetString("InicioPresentacion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Inicio | MaD Marketplace.
+        /// </summary>
+        internal static string InicioTituloPagina {
+            get {
+                return ResourceManager.GetString("InicioTituloPagina", resourceCulture);
             }
         }
         
@@ -439,6 +700,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Navegación principal.
+        /// </summary>
+        internal static string NavegacionPrincipal {
+            get {
+                return ResourceManager.GetString("NavegacionPrincipal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Nombre.
         /// </summary>
         internal static string Nombre {
@@ -453,6 +723,42 @@ namespace Resources {
         internal static string NombreUsuario {
             get {
                 return ResourceManager.GetString("NombreUsuario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Nube de etiquetas.
+        /// </summary>
+        internal static string NubeEtiquetas {
+            get {
+                return ResourceManager.GetString("NubeEtiquetas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a {0} comentario con &quot;{1}&quot;.
+        /// </summary>
+        internal static string NubeEtiquetaUnComentario {
+            get {
+                return ResourceManager.GetString("NubeEtiquetaUnComentario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a {0} comentarios con &quot;{1}&quot;.
+        /// </summary>
+        internal static string NubeEtiquetaVariosComentarios {
+            get {
+                return ResourceManager.GetString("NubeEtiquetaVariosComentarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a No hay etiquetas disponibles todavía..
+        /// </summary>
+        internal static string NubeSinEtiquetas {
+            get {
+                return ResourceManager.GetString("NubeSinEtiquetas", resourceCulture);
             }
         }
         
@@ -489,6 +795,78 @@ namespace Resources {
         internal static string PerfilTituloPagina {
             get {
                 return ResourceManager.GetString("PerfilTituloPagina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ha ocurrido un error al cargar el detalle del producto..
+        /// </summary>
+        internal static string ProductoErrorCarga {
+            get {
+                return ResourceManager.GetString("ProductoErrorCarga", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a No se ha especificado un producto válido..
+        /// </summary>
+        internal static string ProductoInvalido {
+            get {
+                return ResourceManager.GetString("ProductoInvalido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a El producto solicitado no existe..
+        /// </summary>
+        internal static string ProductoNoExiste {
+            get {
+                return ResourceManager.GetString("ProductoNoExiste", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Sin categoría.
+        /// </summary>
+        internal static string ProductoSinCategoria {
+            get {
+                return ResourceManager.GetString("ProductoSinCategoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Detalle del producto | MaD Marketplace.
+        /// </summary>
+        internal static string ProductoTituloPagina {
+            get {
+                return ResourceManager.GetString("ProductoTituloPagina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Vendedor #{0}.
+        /// </summary>
+        internal static string ProductoVendedorAlternativo {
+            get {
+                return ResourceManager.GetString("ProductoVendedorAlternativo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ver y añadir comentarios del producto.
+        /// </summary>
+        internal static string ProductoVerAnadirComentarios {
+            get {
+                return ResourceManager.GetString("ProductoVerAnadirComentarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Volver a buscar.
+        /// </summary>
+        internal static string ProductoVolverBuscar {
+            get {
+                return ResourceManager.GetString("ProductoVolverBuscar", resourceCulture);
             }
         }
         
@@ -538,6 +916,51 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a La verificación ha caducado. Vuelve a elegir tu cuenta de Google..
+        /// </summary>
+        internal static string RegistroGoogleCaducado {
+            get {
+                return ResourceManager.GetString("RegistroGoogleCaducado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a El nombre de usuario, el correo o la cuenta de Google ya están en uso..
+        /// </summary>
+        internal static string RegistroGoogleDuplicado {
+            get {
+                return ResourceManager.GetString("RegistroGoogleDuplicado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a No se pudo verificar la cuenta de Google..
+        /// </summary>
+        internal static string RegistroGoogleNoVerificado {
+            get {
+                return ResourceManager.GetString("RegistroGoogleNoVerificado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a La respuesta de Google no es válida o ha caducado..
+        /// </summary>
+        internal static string RegistroGoogleTokenInvalido {
+            get {
+                return ResourceManager.GetString("RegistroGoogleTokenInvalido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Cuenta de Google verificada. Elige tu nombre de usuario de MaD para completar el registro..
+        /// </summary>
+        internal static string RegistroGoogleVerificado {
+            get {
+                return ResourceManager.GetString("RegistroGoogleVerificado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a ¿Ya estás registrado?.
         /// </summary>
         internal static string RegistroPreguntaAcceso {
@@ -565,11 +988,218 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Siguiente.
+        /// </summary>
+        internal static string Siguiente {
+            get {
+                return ResourceManager.GetString("Siguiente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a .
+        /// </summary>
+        internal static string String1 {
+            get {
+                return ResourceManager.GetString("String1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Usuario.
         /// </summary>
         internal static string Usuario {
             get {
                 return ResourceManager.GetString("Usuario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Comentario (opcional).
+        /// </summary>
+        internal static string ValorarComentarioOpcional {
+            get {
+                return ResourceManager.GetString("ValorarComentarioOpcional", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Debe especificarse un vendedor y un producto válidos para realizar la valoración..
+        /// </summary>
+        internal static string ValorarDatosInvalidos {
+            get {
+                return ResourceManager.GetString("ValorarDatosInvalidos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a El producto o el usuario indicado ya no está disponible..
+        /// </summary>
+        internal static string ValorarDatosNoDisponibles {
+            get {
+                return ResourceManager.GetString("ValorarDatosNoDisponibles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Este usuario ya ha valorado este producto..
+        /// </summary>
+        internal static string ValorarDuplicada {
+            get {
+                return ResourceManager.GetString("ValorarDuplicada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a -- Selecciona un voto --.
+        /// </summary>
+        internal static string ValorarElegirVoto {
+            get {
+                return ResourceManager.GetString("ValorarElegirVoto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Valorar vendedor.
+        /// </summary>
+        internal static string ValorarEncabezado {
+            get {
+                return ResourceManager.GetString("ValorarEncabezado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Enviar valoración.
+        /// </summary>
+        internal static string ValorarEnviar {
+            get {
+                return ResourceManager.GetString("ValorarEnviar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ha ocurrido un error al cargar los datos de la valoración..
+        /// </summary>
+        internal static string ValorarErrorCarga {
+            get {
+                return ResourceManager.GetString("ValorarErrorCarga", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a No se ha podido registrar la valoración..
+        /// </summary>
+        internal static string ValorarErrorRegistro {
+            get {
+                return ResourceManager.GetString("ValorarErrorRegistro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a ID del producto.
+        /// </summary>
+        internal static string ValorarIdProducto {
+            get {
+                return ResourceManager.GetString("ValorarIdProducto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Parámetros de valoración no válidos..
+        /// </summary>
+        internal static string ValorarParametrosInvalidos {
+            get {
+                return ResourceManager.GetString("ValorarParametrosInvalidos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Debes iniciar sesión para valorar a un vendedor..
+        /// </summary>
+        internal static string ValorarRequiereAcceso {
+            get {
+                return ResourceManager.GetString("ValorarRequiereAcceso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Valorar vendedor | MaD Marketplace.
+        /// </summary>
+        internal static string ValorarTituloPagina {
+            get {
+                return ResourceManager.GetString("ValorarTituloPagina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Volver al perfil del vendedor.
+        /// </summary>
+        internal static string ValorarVolverPerfil {
+            get {
+                return ResourceManager.GetString("ValorarVolverPerfil", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 1 - Muy malo.
+        /// </summary>
+        internal static string ValorarVoto1 {
+            get {
+                return ResourceManager.GetString("ValorarVoto1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2 - Malo.
+        /// </summary>
+        internal static string ValorarVoto2 {
+            get {
+                return ResourceManager.GetString("ValorarVoto2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 3 - Regular.
+        /// </summary>
+        internal static string ValorarVoto3 {
+            get {
+                return ResourceManager.GetString("ValorarVoto3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 4 - Bueno.
+        /// </summary>
+        internal static string ValorarVoto4 {
+            get {
+                return ResourceManager.GetString("ValorarVoto4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 5 - Excelente.
+        /// </summary>
+        internal static string ValorarVoto5 {
+            get {
+                return ResourceManager.GetString("ValorarVoto5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Voto (1 a 5).
+        /// </summary>
+        internal static string ValorarVotoEscala {
+            get {
+                return ResourceManager.GetString("ValorarVotoEscala", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Debes seleccionar un voto entre 1 y 5..
+        /// </summary>
+        internal static string ValorarVotoInvalido {
+            get {
+                return ResourceManager.GetString("ValorarVotoInvalido", resourceCulture);
             }
         }
         
@@ -583,11 +1213,155 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Ha ocurrido un error al cargar el perfil del vendedor..
+        /// </summary>
+        internal static string VendedorErrorCarga {
+            get {
+                return ResourceManager.GetString("VendedorErrorCarga", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a No se ha especificado un vendedor válido..
+        /// </summary>
+        internal static string VendedorInvalido {
+            get {
+                return ResourceManager.GetString("VendedorInvalido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Media.
+        /// </summary>
+        internal static string VendedorMedia {
+            get {
+                return ResourceManager.GetString("VendedorMedia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Sin valor (sin votos todavía).
+        /// </summary>
+        internal static string VendedorMediaSinVotos {
+            get {
+                return ResourceManager.GetString("VendedorMediaSinVotos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a El vendedor solicitado no existe..
+        /// </summary>
+        internal static string VendedorNoExiste {
+            get {
+                return ResourceManager.GetString("VendedorNoExiste", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Perfil de.
+        /// </summary>
+        internal static string VendedorPerfilDe {
+            get {
+                return ResourceManager.GetString("VendedorPerfilDe", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Perfil del vendedor | MaD Marketplace.
+        /// </summary>
+        internal static string VendedorPerfilTituloPagina {
+            get {
+                return ResourceManager.GetString("VendedorPerfilTituloPagina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Resumen de valoraciones.
+        /// </summary>
+        internal static string VendedorResumen {
+            get {
+                return ResourceManager.GetString("VendedorResumen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Este vendedor todavía no tiene valoraciones..
+        /// </summary>
+        internal static string VendedorSinValoraciones {
+            get {
+                return ResourceManager.GetString("VendedorSinValoraciones", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Total de valoraciones.
+        /// </summary>
+        internal static string VendedorTotalValoraciones {
+            get {
+                return ResourceManager.GetString("VendedorTotalValoraciones", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Valoraciones recibidas.
+        /// </summary>
+        internal static string VendedorValoracionesRecibidas {
+            get {
+                return ResourceManager.GetString("VendedorValoracionesRecibidas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Valorar este vendedor.
+        /// </summary>
+        internal static string VendedorValorarEste {
+            get {
+                return ResourceManager.GetString("VendedorValorarEste", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ver comentarios.
+        /// </summary>
+        internal static string VerComentarios {
+            get {
+                return ResourceManager.GetString("VerComentarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Ver contraseña.
         /// </summary>
         internal static string VerContrasena {
             get {
                 return ResourceManager.GetString("VerContrasena", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a ← Volver a los comentarios.
+        /// </summary>
+        internal static string VolverAComentarios {
+            get {
+                return ResourceManager.GetString("VolverAComentarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a ← Volver al producto.
+        /// </summary>
+        internal static string VolverAlProducto {
+            get {
+                return ResourceManager.GetString("VolverAlProducto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Voto.
+        /// </summary>
+        internal static string Voto {
+            get {
+                return ResourceManager.GetString("Voto", resourceCulture);
             }
         }
     }

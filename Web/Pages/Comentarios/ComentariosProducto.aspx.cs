@@ -105,5 +105,16 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
                 grvComentarios.DataBind();
             }
         }
+
+        protected bool PuedeEditarComentario(object autorId)
+        {
+            if (!Request.IsAuthenticated ||
+                !long.TryParse(User.Identity.Name, out long usuarioId))
+            {
+                return false;
+            }
+
+            return Convert.ToInt64(autorId) == usuarioId;
+        }
     }
 }

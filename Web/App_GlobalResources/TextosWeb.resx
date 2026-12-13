@@ -546,4 +546,7 @@
   <data name="RegistroGoogleDuplicado" xml:space="preserve">
     <value>El nombre de usuario, el correo o la cuenta de Google ya están en uso.</value>
   </data>
+  <data name="Editar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
 </root>
