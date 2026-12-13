@@ -109,7 +109,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
             return long.TryParse(Request.QueryString["productoId"], out productoId) && productoId > 0;
         }
 
-        protected bool PuedeEditarComentario(object autorId)
+        protected bool PuedeEditarComentario(object autorId, bool enRevision)
         {
             if (!Request.IsAuthenticated ||
                 !long.TryParse(User.Identity.Name, out long usuarioId))
@@ -117,7 +117,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comentarios
                 return false;
             }
 
-            return Convert.ToInt64(autorId) == usuarioId;
+            return Convert.ToInt64(autorId) == usuarioId && !enRevision;
         }
 
         protected bool PuedeReportarComentario(object autorId, object enRevision)

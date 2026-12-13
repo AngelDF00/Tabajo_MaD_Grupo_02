@@ -71,7 +71,7 @@
                                     <span><strong><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, Autor %>" />:</strong> <%#: Eval("NombreAutor") %></span>
                                     <span><strong><asp:Literal runat="server" Mode="Encode" Text="<%$ Resources:TextosWeb, Fecha %>" />:</strong> <%#: Eval("FechaCreacion", "{0:g}") %></span>
                                     <asp:HyperLink ID="lnkEditar" runat="server" Text="<%$ Resources:TextosWeb, ComentarioEditar %>"
-                                        Visible='<%# PuedeEditarComentario(Eval("AutorId")) %>'
+                                        Visible='<%# PuedeEditarComentario(Eval("AutorId"), (bool)Eval("EnRevision")) %>'
                                         NavigateUrl='<%# "~/Pages/Comentarios/Editar.aspx?comentarioId=" + Eval("ComentarioId") %>' />
                                     <asp:Label ID="lblEnRevision" runat="server"
                                         Visible='<%# Eval("enRevision") %>'
@@ -85,7 +85,7 @@
                                         CausesValidation="false"
                                         CommandArgument='<%# Eval("ComentarioId") %>'
                                         OnCommand="EliminarComentario"
-                                        Visible='<%# PuedeEditarComentario(Eval("AutorId")) %>' />
+                                        Visible='<%# PuedeEditarComentario(Eval("AutorId"), (bool)Eval("EnRevision")) %>' />
                                 </div>
                             </li>
                         </ItemTemplate>
